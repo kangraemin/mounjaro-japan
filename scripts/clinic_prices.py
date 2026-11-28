@@ -117,6 +117,19 @@ def update_clinic(c, now):
         p.update({"yen": new, "unit": "4pens", "perPenYen": round(new / 4)})
         p.pop("stale", None)
         res["ok"].append(dose)
+    for drug, pats in (sc.get("drugPatterns") or {}).items():
+        dp = c.setdefault("drugs", {}).setdefault(drug, {})
+        for dose, rx in pats.items():
+            m = re.search(rx, text, re.S) if text else None
+            old = dp.get(dose, {}).get("yen")
+            new = round(num(m.group(1)) * rate) if m else None
+            if new is None or (old and abs(new - old) / old > MAX_DIFF):
+                dp.setdefault(dose, {})["stale"] = True
+                notes.append(f"{drug} {dose}mg {'pattern 불일치' if new is None else f'{new}엔 vs 이전 {old}엔 반영 안 함'}")
+                res["stale"].append(f"{drug}:{dose}")
+                continue
+            dp[dose] = {"yen": new, "unit": "4pens", "includesConsult": True}
+            res["ok"].append(f"{drug}:{dose}")
     c["checkedAt"] = now
     c["stale"] = bool(res["stale"])
     if notes:

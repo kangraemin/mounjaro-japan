@@ -206,22 +206,22 @@
    "url": "https://korea-m.clinic/ko-mounjaro/",
    "pricing": {
     "2.5": {
-     "yen": 13300,
+     "yen": 8000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 3325
+     "perPenYen": 2000
     },
     "5": {
-     "yen": 23400,
+     "yen": 14000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 5850
+     "perPenYen": 3500
     },
     "7.5": {
-     "yen": 32600,
+     "yen": 22000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 8150
+     "perPenYen": 5500
     }
    },
    "consultYen": 0,
@@ -242,16 +242,45 @@
     "url": "https://korea-m.clinic/ko-mounjaro/",
     "unit": "4pens",
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg 1개월 4주분\\(4개\\) 처음 시작 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
-     "5": "(?<![\\d.])5mg 1개월 4주분\\(4개\\) 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
-     "7.5": "7\\.5mg 1개월 4주분\\(4개\\) 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)"
+     "2.5": "(?<![\\d.])2\\.5mg 처음 시작 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
+     "5": "(?<![\\d.])2\\.5mg 처음 시작 1주분.*?(?<![\\d.])5mg 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
+     "7.5": "(?<![\\d.])2\\.5mg 처음 시작 1주분.*?7\\.5mg 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)"
+    },
+    "drugPatterns": {
+     "zepbound": {
+      "2.5": "(?<![\\d.])2\\.5mg 1개월 4주분\\(4개\\) 처음 시작 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
+      "5": "(?<![\\d.])5mg 1개월 4주분\\(4개\\) 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
+      "7.5": "7\\.5mg 1개월 4주분\\(4개\\) 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)"
+     }
     }
    },
-   "noteKo": "11월 27일부터 젭바운드(마운자로와 같은 성분)를 먼저 처방하고 마운자로는 재고가 있을 때만 줍니다. 가격은 젭바운드 1개월분 표 기준입니다. 긴자 클리닉 방문 수령만 됩니다.",
+   "noteKo": "11월 27일부터 젭바운드(마운자로와 같은 성분)를 먼저 처방하고 마운자로는 재고가 있을 때만 줍니다. 긴자 클리닉 방문 수령만 됩니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9F%93%E5%9B%BD%E3%81%BF%E3%81%AB%E3%82%87%E3%82%93%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E9%8A%80%E5%BA%A7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A74-3-9%20%E5%A4%A9%E8%B3%9E%E5%A0%82%E3%83%93%E3%83%AB8%E3%83%BB9%E9%9A%8E",
    "checkedAt": "2026-11-28T14:11:47+09:00",
    "stale": false,
-   "drug": "젭바운드 우선"
+   "drugs": {
+    "zepbound": {
+     "2.5": {
+      "yen": 13300,
+      "unit": "4pens",
+      "includesConsult": true
+     },
+     "5": {
+      "yen": 23400,
+      "unit": "4pens",
+      "includesConsult": true
+     },
+     "7.5": {
+      "yen": 32600,
+      "unit": "4pens",
+      "includesConsult": true
+     }
+    }
+   },
+   "drugNote": {
+    "mounjaro": "재고 있을 때만",
+    "zepbound": "먼저 처방"
+   }
   },
   {
    "id": "hani-clinic",
@@ -537,7 +566,10 @@
    "noteKo": "진찰료·약값·배송비 포함 1회 결제 가격입니다. 진찰은 간단한 한국어·영어로 합니다. 호텔이 냉장 택배를 받아 주는지 확인해야 합니다. 영문 처방서 안내는 페이지에 없습니다.",
    "mapUrl": null,
    "checkedAt": "2026-11-28T14:11:47+09:00",
-   "stale": false
+   "stale": false,
+   "drugNote": {
+    "mounjaro": "약 이름 표기 없음"
+   }
   },
   {
    "id": "mbc-fukuoka",
@@ -894,7 +926,26 @@
    "noteKo": "외국어 안내는 공식 페이지에 없습니다. 진찰비 0엔, 약값만 냅니다. 첫 방문자는 정가에서 5,000엔 할인.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E9%A7%85%E5%89%8D%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E9%99%A2%20%E3%80%92160-0023%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF1-12-1%20%E9%AB%98%E5%80%89%E7%AC%AC%E4%B8%80%E3%83%93%E3%83%AB4F",
    "checkedAt": "2026-11-28T14:11:47+09:00",
-   "stale": false
+   "stale": false,
+   "drugs": {
+    "wegovy": {
+     "0.25": {
+      "yen": 19200,
+      "unit": "4pens",
+      "includesConsult": true
+     },
+     "0.5": {
+      "yen": 37800,
+      "unit": "4pens",
+      "includesConsult": true
+     },
+     "1.0": {
+      "yen": 72040,
+      "unit": "4pens",
+      "includesConsult": true
+     }
+    }
+   }
   },
   {
    "id": "mirai-hakata",
@@ -1128,7 +1179,26 @@
    "noteKo": "외국어 안내는 공식 페이지에 없습니다. 진찰비 0엔, 약값만 냅니다. 첫 방문자는 정가에서 5,000엔 할인.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E9%A7%85%E5%89%8D%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%8D%9A%E5%A4%9A%E9%99%A2%20%E3%80%92812-0013%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B12-2-2%20%E5%8D%9A%E5%A4%9A%E6%9D%B1%E3%83%8F%E3%83%8B%E3%83%BC%E3%83%93%E3%83%AB208",
    "checkedAt": "2026-11-28T14:11:47+09:00",
-   "stale": false
+   "stale": false,
+   "drugs": {
+    "wegovy": {
+     "0.25": {
+      "yen": 19200,
+      "unit": "4pens",
+      "includesConsult": true
+     },
+     "0.5": {
+      "yen": 37800,
+      "unit": "4pens",
+      "includesConsult": true
+     },
+     "1.0": {
+      "yen": 72040,
+      "unit": "4pens",
+      "includesConsult": true
+     }
+    }
+   }
   }
  ],
  "korea": {
@@ -1218,5 +1288,35 @@
    "note": "호텔 배송·한국어 공식 확인 못 함"
   }
  ],
- "priceCheckedAt": "2026-11-28T14:11:47+09:00"
+ "priceCheckedAt": "2026-11-28T14:11:47+09:00",
+ "koreaWegovy": {
+  "0.25": {
+   "min": 210000,
+   "avg": 243810,
+   "src": "https://my-doctor.io/medical-cost/위고비-0.25mg"
+  },
+  "0.5": {
+   "min": 225000,
+   "avg": 261590,
+   "src": "https://my-doctor.io/medical-cost/위고비-0.5mg"
+  },
+  "1.0": {
+   "min": 244000,
+   "avg": 282310,
+   "src": "https://my-doctor.io/medical-cost/위고비-1.0mg"
+  },
+  "1.7": {
+   "min": 310000,
+   "avg": 356890,
+   "src": "https://my-doctor.io/medical-cost/위고비-1.7mg"
+  },
+  "2.4": {
+   "min": 370000,
+   "avg": 407680,
+   "src": "https://my-doctor.io/medical-cost/위고비-2.4mg"
+  }
+ },
+ "koreaNote": {
+  "zepbound": "한국에는 젭바운드가 없어 같은 성분인 마운자로 약국 가격과 비교합니다."
+ }
 }
