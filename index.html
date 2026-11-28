@@ -154,7 +154,7 @@ async function load(){[F,C,S]=await Promise.all([j('data/flights.json'),j('data/
  F=F||{trips:{}};C=C||{clinics:[]};S=S||{};fx=S.fxFallback||fx;
  try{const x=await(await fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW')).json();if(x.rates&&x.rates.KRW)fx=x.rates.KRW}catch(e){}
  fillDrug();fillDose();pickCheapest();render()}
-function fillDrug(){const ok=Object.keys(DRUG).filter(g=>here().some(c=>Object.keys((g==='mounjaro'?c.pricing:(c.drugs||{})[g])||{}).length));if(!ok.includes(drug))drug='mounjaro';
+function fillDrug(){const ok=Object.keys(DRUG).filter(g=>here().some(c=>Object.keys((g==='mounjaro'?c.pricing:(c.drugs||{})[g])||{}).length));if(!ok.includes(drug))drug='mounjaro';$('drug').parentNode.style.display=ok.length>1?'':'none';
  $('drug').innerHTML=ok.map(g=>`<button data-g="${g}" aria-pressed="${g===drug}">${DRUG[g]}</button>`).join('');
  $('drug').querySelectorAll('button').forEach(b=>b.onclick=()=>{drug=b.dataset.g;press($('drug'),b);clinicId=null;fillDose();pickCheapest();render()})}
 function fillDose(){const ds=new Set();here().forEach(c=>Object.keys(prices(c)||{}).forEach(d=>packYen(c,d)&&ds.add(d)));
