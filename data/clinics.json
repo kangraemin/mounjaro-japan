@@ -1,0 +1,311 @@
+{
+ "checked": "2026-11-28",
+ "clinics": [
+  {
+   "id": "hiro-clinic",
+   "name": "히로클리닉 (도쿄역·이케부쿠로)",
+   "city": "tokyo",
+   "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
+   "pricing": {
+    "2.5": {
+     "yen": 17600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4400
+    },
+    "5": {
+     "yen": 25920,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 6480
+    },
+    "7.5": {
+     "yen": 35200,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8800
+    },
+    "10": {
+     "yen": 43600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10900
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": 1650,
+   "hotelDelivery": true,
+   "deliveryDays": "最短当日発送 (冷蔵便)",
+   "korean": true,
+   "foreignerOk": true,
+   "note": "価格は税込・薬代のみ(送料別)。配送料1,650円(定期便660円、北海道・沖縄2,200円)、クリニック受取は無料。ホテル宛て配送は英語版 https://www.hiro-clinic.or.jp/diet/en/ のFAQに『A hotel in Japan can be used as the delivery address(冷蔵受取可否をホテルに事前確認、確実なのはクリニック受取)』とあり。オンライン診療は毎日9-17時(JST)。海外発送なし、支払は円のみ。7.5/10mgは在庫なしの場合あり。ページにより7.5mgが15,400円/本と書かれた箇所あり(別ページ要確認、価格表ページは8,800円)。外国人短期滞在者の受診条件は公式ページに明記なし(null)。 韓国語ページ(/diet/ko/price/)によれば韓国語リアルタイム通訳体制あり(予約画面・問診は日本語)、+82番号で登録可、日本滞在中に全国10院のうち希望の院で受取可。東京(東京駅・池袋)・福岡(博多駅)院あり。",
+   "nameJa": "ヒロクリニック (Hiro Clinic, 全国10院: 東京駅・池袋・博多駅 等, オンライン診療)",
+   "noteKo": "호텔 배송 가능, 배송비 1,650엔. 호텔이 냉장 보관을 받아 주는지 미리 확인해야 합니다. 7.5mg 가격이 페이지마다 달라 가격표 값을 썼습니다."
+  },
+  {
+   "id": "hiro-clinic-hakata",
+   "name": "히로클리닉 (하카타역)",
+   "city": "fukuoka",
+   "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
+   "pricing": {
+    "2.5": {
+     "yen": 17600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4400
+    },
+    "5": {
+     "yen": 25920,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 6480
+    },
+    "7.5": {
+     "yen": 35200,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8800
+    },
+    "10": {
+     "yen": 43600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10900
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": 1650,
+   "hotelDelivery": true,
+   "deliveryDays": "最短当日発送 (冷蔵便)",
+   "korean": true,
+   "foreignerOk": true,
+   "note": "価格は税込・薬代のみ(送料別)。配送料1,650円(定期便660円、北海道・沖縄2,200円)、クリニック受取は無料。ホテル宛て配送は英語版 https://www.hiro-clinic.or.jp/diet/en/ のFAQに『A hotel in Japan can be used as the delivery address(冷蔵受取可否をホテルに事前確認、確実なのはクリニック受取)』とあり。オンライン診療は毎日9-17時(JST)。海外発送なし、支払は円のみ。7.5/10mgは在庫なしの場合あり。ページにより7.5mgが15,400円/本と書かれた箇所あり(別ページ要確認、価格表ページは8,800円)。外国人短期滞在者の受診条件は公式ページに明記なし(null)。 韓国語ページ(/diet/ko/price/)によれば韓国語リアルタイム通訳体制あり(予約画面・問診は日本語)、+82番号で登録可、日本滞在中に全国10院のうち希望の院で受取可。東京(東京駅・池袋)・福岡(博多駅)院あり。",
+   "nameJa": "ヒロクリニック (Hiro Clinic, 全国10院: 東京駅・池袋・博多駅 等, オンライン診療)",
+   "noteKo": "호텔 배송 가능, 배송비 1,650엔. 호텔이 냉장 보관을 받아 주는지 미리 확인해야 합니다. 7.5mg 가격이 페이지마다 달라 가격표 값을 썼습니다."
+  },
+  {
+   "id": "gracia-fukuoka",
+   "name": "그라시아 클리닉 후쿠오카",
+   "city": "fukuoka",
+   "url": "https://gracia-clinic.com/price-fukuoka/3084/",
+   "pricing": {
+    "2.5": {
+     "yen": 27500,
+     "unit": "4pens",
+     "includesConsult": null,
+     "perPenYen": 7700
+    },
+    "5": {
+     "yen": 49000,
+     "unit": "4pens",
+     "includesConsult": null,
+     "perPenYen": 13700
+    },
+    "7.5": {
+     "yen": 61000,
+     "unit": "4pens",
+     "includesConsult": null,
+     "perPenYen": 17000
+    }
+   },
+   "consultYen": null,
+   "deliveryYen": null,
+   "hotelDelivery": null,
+   "deliveryDays": null,
+   "korean": false,
+   "foreignerOk": null,
+   "note": "税込・自費。料金ページに診察料・送料・オンライン診療/配送可否の記載なし。言語切替は英語・中国語・ベトナム語(Google翻訳)、韓国語なし。対面来院が前提と思われるが公式に明記なし。 ",
+   "nameJa": "グラシアクリニック福岡院 (福岡市中央区春吉)",
+   "noteKo": "진료비·배송비·온라인 진료 여부가 공식 페이지에 없습니다. 방문 진료로 보입니다."
+  },
+  {
+   "id": "tokyo-silk",
+   "name": "도쿄 실크 클리닉 (신주쿠·간다)",
+   "city": "tokyo",
+   "url": "https://tokyosilkclinic.com/menu/909/",
+   "pricing": {
+    "2.5": {
+     "yen": 9980,
+     "unit": "4pens",
+     "includesConsult": true
+    },
+    "5": {
+     "yen": 15980,
+     "unit": "4pens",
+     "includesConsult": true
+    },
+    "7.5": {
+     "yen": 23980,
+     "unit": "4pens",
+     "includesConsult": true
+    },
+    "10": {
+     "yen": 29500,
+     "unit": "4pens",
+     "includesConsult": true
+    },
+    "12.5": {
+     "yen": 35000,
+     "unit": "4pens",
+     "includesConsult": true
+    },
+    "15": {
+     "yen": 44000,
+     "unit": "4pens",
+     "includesConsult": true
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": 0,
+   "hotelDelivery": true,
+   "deliveryDays": null,
+   "korean": false,
+   "foreignerOk": true,
+   "note": "オンライン処方価格(診察料・送料込み、税込)。韓国語ページ https://silk-hp.pages.dev/mounjaro/ko (pages.dev、公式かは未確認)。診察は日本語/英語、韓国語はLINE問い合わせのみ。処方なしの場合の診察料5,500円。沖縄・離島は約1,000円追加、優先発送2,000円。ホテルへ冷蔵便可(受取可否はホテルに事前確認)。第三者記事では11/24時点でオンライン予約停止との情報あり(未確認)。",
+   "nameJa": "東京シルククリニック (新宿・神田)",
+   "noteKo": "온라인 처방 가격에 진료비·배송비가 들어 있습니다. 11/24부터 온라인 예약이 닫혔다는 기사가 있지만 확인하지 못했습니다."
+  },
+  {
+   "id": "korean-minyoung-ginza",
+   "name": "한국 미뇽 클리닉 긴자",
+   "city": "tokyo",
+   "url": "https://korea-m.clinic/ko-mounjaro/",
+   "pricing": {
+    "2.5": {
+     "yen": 8000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 2000
+    },
+    "5": {
+     "yen": 14000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 3500
+    },
+    "7.5": {
+     "yen": 22000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 5500
+    },
+    "10": null
+   },
+   "consultYen": 0,
+   "deliveryYen": null,
+   "hotelDelivery": false,
+   "deliveryDays": null,
+   "korean": true,
+   "foreignerOk": true,
+   "note": "税込。10mg以上は価格掲載なし(使用歴確認後に案内)。公式ページに『2026年11月27日から配送(ホテル・営業所・対馬)新規受付中断』とあり現在は院受取のみ。韓国語(KakaoTalkビデオ)診療、日韓両国医師免許。韓国持込用の英文処方書5,500円。日本の住所不要。診察料は無料と記載(含まれるかは本院表記に従う)。",
+   "nameJa": "韓国みにょんクリニック銀座",
+   "noteKo": "한국어 진료가 됩니다. 11/27부터 호텔 배송 신규 접수를 멈춰 병원에서 직접 받아야 합니다."
+  },
+  {
+   "id": "fontana-fukuoka",
+   "name": "폰타나 클리닉 (텐진)",
+   "city": "fukuoka",
+   "url": "https://fontana-clinic.jp/kr-sushijaro-japan-mounjaro/",
+   "pricing": {
+    "2.5": {
+     "yen": 15800,
+     "unit": "1month",
+     "includesConsult": null
+    },
+    "5": {
+     "yen": 25400,
+     "unit": "1month",
+     "includesConsult": null
+    },
+    "7.5": {
+     "yen": 40600,
+     "unit": "1month",
+     "includesConsult": null
+    },
+    "10": {
+     "yen": 48900,
+     "unit": "1month",
+     "includesConsult": null
+    }
+   },
+   "consultYen": null,
+   "deliveryYen": null,
+   "hotelDelivery": true,
+   "deliveryDays": null,
+   "korean": true,
+   "foreignerOk": true,
+   "note": "税込、1か月分(本数は公式ページに明記なし、4本と推定されるが未確認)。診察方法・書類により追加費用の可能性あり。『日本国内のホテルへ配送を依頼できます』、ただしホテルの受取体制により希望日受取不可の場合あり。韓国語スタッフが予約・価格・受取を案内(医師が韓国語かは不明)。",
+   "nameJa": "FONTANA CLINIC (天神)",
+   "noteKo": "가격이 1개월분이라 4개로 보고 계산했습니다. 진료비·배송비는 공식 페이지에 없습니다."
+  }
+ ],
+ "korea": {
+  "2.5": {
+   "min": 272000,
+   "max": 350000,
+   "unit": "4pens",
+   "src": [
+    "https://doctornow.co.kr/content/magazine/35248cf7505d4411a1fc4d9a8173ada9",
+    "https://weekly.khan.co.kr/article/202611140838001"
+   ],
+   "note": "min=닥터나우 최저가(2026-09-08 게재, 11-12 검수, 진료비 별도 약 5,000원), max=언론 보도 '4주분 약 28만~35만 원'. 병원·약국별로 다름"
+  },
+  "5": {
+   "min": 360000,
+   "max": 400000,
+   "unit": "4pens",
+   "src": [
+    "https://doctornow.co.kr/content/magazine/35248cf7505d4411a1fc4d9a8173ada9",
+    "https://www.banksalad.com/articles/보험-건강보험-마운자로가격"
+   ],
+   "note": "min=닥터나우 최저가, max=뱅크샐러드 서울 평균 약 40만 원(2차 출처, 시점 미확인)"
+  },
+  "7.5": {
+   "min": 510000,
+   "max": null,
+   "unit": "4pens",
+   "src": [
+    "https://doctornow.co.kr/content/magazine/35248cf7505d4411a1fc4d9a8173ada9"
+   ],
+   "note": "닥터나우 최저가. 최대값 확인 못 함"
+  },
+  "10": {
+   "min": 510000,
+   "max": null,
+   "unit": "4pens",
+   "src": [
+    "https://doctornow.co.kr/content/magazine/35248cf7505d4411a1fc4d9a8173ada9"
+   ],
+   "note": "닥터나우 최저가. 최대값 확인 못 함"
+  }
+ },
+ "rules": {
+  "summary": [
+   "식약처·관세청 2026-11-11 발표, 2026-11-12부터 자가 치료용 의약품 개인 휴대 반입 허용",
+   "해당 국가 정규 의료체계에서 허가·처방·구매된 의약품이 대상, 원칙 6병까지",
+   "6병 초과 시 용법상 3개월 복용량 이내(주 1회 GLP-1 주사는 12개까지)",
+   "반입한 약을 타인에게 판매·양도하면 약사법 위반(5년 이하 징역 또는 5천만 원 이하 벌금)",
+   "의약품 직구(해외직배송)는 허용 대상 아님. 세관이 처방전·구매 영수증 등 자가치료 증빙을 요구할 수 있음",
+   "반복 반입자는 관세청이 통관 보류 가능, 마약류·무허가 의약품 제외",
+   "해외 구매 약은 부작용 피해구제·회수 대상에서 제외, 냉장(2~8℃) 보관 필요(미냉장 시 30℃ 이하 최대 21일)"
+  ],
+  "note": "'대리구매 금지'라는 문구는 확인한 기사·보도자료 요약에서 찾지 못함(판매·양도 금지만 확인). 식약처 보도자료 원문 PDF는 열람 못 함",
+  "src": [
+   "https://www.mfds.go.kr/brd/99/view.do?seq=50487",
+   "https://dailypharm.com/user/news/344711",
+   "https://dailymedi.com/news/news_view.php?wr_id=942498",
+   "https://www.korea.kr/news/policyNewsView.do?newsId=148975557"
+  ]
+ },
+ "unverified": [
+  {
+   "name": "HANI Clinic",
+   "url": "https://hani-clinic.com/",
+   "note": "韓国語対応と題されるが内容を取得できず全項目未確認"
+  },
+  {
+   "name": "Travelers Hospital (博多)",
+   "note": "韓国語対応だがマンジャロ価格・ホテル配送ページ未確認"
+  }
+ ]
+}
