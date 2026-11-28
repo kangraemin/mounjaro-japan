@@ -25,6 +25,8 @@ chs = get("https://mukmap.kr/api/channels")["channels"]
 names = {c["id"]: c["name"] for c in chs}
 faces = {c["id"]: re.sub(r"=s\d+(-|$)", r"=s120\1", c.get("thumbnail_url") or "") for c in chs}
 pins = [p for p in pl["pins"] if p.get("region") == "일본"]
+from collections import Counter
+vidn = Counter(p.get("vid") for p in pl["pins"] if p.get("vid"))  # 한 영상에 가게가 여럿이면 표지가 다른 가게일 수 있다(먹맵 photosOf와 같은 기준)
 shops = {}
 def near(lat, lng, r):
     out = []
@@ -34,7 +36,7 @@ def near(lat, lng, r):
             pid = str(p["id"])
             shops.setdefault(pid, {"id": p["id"], "n": p["name"], "lat": round(p["lat"], 5), "lng": round(p["lng"], 5),
                                    "cat": p.get("category") or "", "yt": [names.get(pl["channels"][i], "") for i in p["ch"]], "f": faces.get(pl["channels"][p["ch"][0]], "") if p["ch"] else "",
-                                   "v": p.get("vid") or "", "menu": p.get("menu") or "", "line": p.get("line") or "", "rec": p.get("rec") or "", "city": p.get("city") or ""})
+                                   "v": p.get("vid") or "", "solo": vidn.get(p.get("vid")) == 1, "menu": p.get("menu") or "", "line": p.get("line") or "", "rec": p.get("rec") or "", "city": p.get("city") or "", "vd": p.get("verdict") or "", "best": p.get("best") or "", "price": p.get("price") or ""})
             out.append((round(m), pid))
     out.sort()
     return [{"id": pid, "m": m} for m, pid in out[:TOP]]
