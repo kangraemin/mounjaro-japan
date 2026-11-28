@@ -55,12 +55,10 @@ a{color:inherit}
 .more{margin-top:12px}.more summary{cursor:pointer;color:var(--sub);font-size:15px;min-height:44px;line-height:44px}
 .more input[type=text]{width:100%;min-height:44px;border:0;border-radius:10px;padding:0 12px;font:inherit;background:var(--track);color:var(--ink)}
 .more .chk{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--sub);font-size:15px}
-.cl button{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
-.cl li:first-child button{border-top:0}
+.cl a.row{color:inherit;text-decoration:none;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.cl li:first-child a.row{border-top:0}
 .cl .n{font-weight:600}.cl .d{display:block;color:var(--sub);font-size:15px;margin-top:2px}
 .cl .pr{white-space:nowrap;text-align:right}
-.cl button[aria-pressed=true] .n::after{content:" ✓";color:var(--good)}
-.cl .links{display:flex;gap:16px;padding:0 0 14px;font-size:15px}
 .faq details{border-top:1px solid var(--line);padding:14px 0}.faq details:first-of-type{border-top:0}
 .faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--sub);margin:8px 0 0;font-size:15px}
 .note p{color:var(--sub);font-size:13px;margin:8px 4px 0}
@@ -106,7 +104,7 @@ a{color:inherit}
 
 <section class="group">
  <h2 id="cltitle">병원</h2>
- <p class="hint">누르면 그 병원 가격으로 계산합니다.</p>
+ <p class="hint">누르면 그 병원 공식 가격표가 열립니다. 비용 계산은 가장 싼 병원 기준입니다.</p>
  <ul class="cl" id="clinics"></ul>
 </section>
 
@@ -190,8 +188,7 @@ function renderClinics(cur){const rank={'의사 한국어':0,'직원·상담 한
  $('cltitle').textContent=`${NAME[city]} 병원 ${l.length}곳`;
  $('clinics').innerHTML=l.map(c=>{const yv=packYen(c,dose);const on=cur&&cur.id===c.id;
   const kr=c.koreanLevel==='없음'?'한국어 안 됨':(c.koreanLevel||'한국어 확인 필요');const dl=c.hotelDelivery===false?'호텔 택배 안 됨':c.hotelDelivery?'호텔 택배 됨':'호텔 택배 확인 필요';
-  return `<li><button data-c="${c.id}" aria-pressed="${on}" ${yv?'':'disabled'}><span><span class="n">${c.name}</span><span class="d">${kr}, ${dl}</span></span><span class="pr">${yv?'약 '+man(yv*3*fx):'이 용량 없음'}</span></button>${on?`<div class="links">${c.mapUrl?`<a href="${c.mapUrl}" target="_blank" rel="noopener nofollow">지도</a>`:''}<a href="${c.url}" target="_blank" rel="noopener nofollow">공식 가격표</a></div>`:''}</li>`}).join('');
- $('clinics').querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{clinicId=b.dataset.c;pickCheapest();render();window.scrollTo({top:0,behavior:'smooth'})})}
+  return `<li><a class="row" href="${c.url}" target="_blank" rel="noopener nofollow"><span><span class="n">${c.name}</span><span class="d">${kr}, ${dl}</span></span><span class="pr">${yv?'약 '+man(yv*3*fx):'이 용량 없음'}</span></a></li>`}).join('')}
 function renderNotes(){const n=['숙박비는 일본 관광청이 조사한 한국인 관광객 1인 평균 숙박비를 1박으로 나눈 값입니다.','병원 가격은 3개월분(펜 12개) 기준이며 매일 공식 가격표에서 다시 읽습니다.'];(C.rules&&C.rules.summary||[]).forEach(s=>n.push(s));
  n.push('이 페이지는 공개된 가격만 모읍니다. 어느 병원과도 관계가 없으며 처방과 복용은 의사와 상의하세요.');
  $('notes').innerHTML=n.map(s=>`<p>${s}</p>`).join('')+`<p><a href="${S.src||'#'}" target="_blank" rel="noopener">숙박비 통계 출처</a></p>`}
