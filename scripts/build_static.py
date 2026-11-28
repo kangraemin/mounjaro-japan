@@ -30,7 +30,7 @@ for city in ('tokyo', 'fukuoka'):
 stamp = f"{today.year}년 {today.month}월 {today.day}일 기준"
 ans = f"{stamp}입니다. " + ' '.join(lines) + " 가장 싼 병원 가격과 네이버 항공권·스카이스캐너 왕복 최저가로 계산했습니다."
 h = (R/'index.html').read_text()
-block = f'<!--S--><details open><summary><h3>오늘 가장 싸게 다녀오면 얼마인가요?</h3></summary><p>{html.escape(ans)}</p></details><!--/S-->'
+block = f'<!--S--><details open><summary><h3>오늘 가장 싸게 다녀오면 얼마인가요?</h3></summary><ul>{"".join("<li>"+html.escape(s)+"</li>" for s in re.split(r"(?<=다\.)\s+", ans))}</ul></details><!--/S-->'
 h = re.sub(r'<!--S-->.*?<!--/S-->', block, h, flags=re.S) if '<!--S-->' in h else h.replace('<h2>자주 묻는 질문</h2>\n', '<h2>자주 묻는 질문</h2>\n ' + block + '\n', 1)
 (R/'index.html').write_text(h)
 (R/'llms.txt').write_text(f"""# 일본 마운자로 비용 계산기
