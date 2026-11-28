@@ -109,6 +109,7 @@ a{color:inherit}
 <section class="group">
  <h2 id="cltitle">병원</h2>
  <ul class="hint"><li>누르면 그 병원 공식 가격표가 열립니다.</li><li>비용 계산은 가장 싼 병원 기준입니다.</li></ul>
+ <p class="hint"><a id="mukmap" href="https://mukmap.kr/region/%EC%9D%BC%EB%B3%B8" target="_blank" rel="noopener">유튜버가 다녀간 일본 맛집 지도 보기 (먹맵)</a></p>
  <ul class="cl" id="clinics"></ul>
 </section>
 
@@ -189,7 +190,7 @@ function renderChart(){D=days();const box=$('chart');
 function pick(e){const r=$('chart').getBoundingClientRect();const i=Math.max(0,Math.min(D.length-1,Math.floor((e.clientX-r.left)/r.width*D.length)));if(D[i]&&D[i].a!==d1){d1=D[i].a;$('manual').value='';render()}}
 let drag=false;$('chart').addEventListener('pointerdown',e=>{drag=true;$('chart').setPointerCapture(e.pointerId);pick(e)});
 $('chart').addEventListener('pointermove',e=>{if(drag)pick(e)});$('chart').addEventListener('pointerup',()=>drag=false);$('chart').addEventListener('pointercancel',()=>drag=false);
-function renderClinics(cur){const rank={'의사 한국어':0,'직원·상담 한국어':1,'한국어 페이지만':2,'없음':3};
+function renderClinics(cur){const mm=$('mukmap');if(mm){mm.href=city==='fukuoka'?'https://mukmap.kr/region/%EC%9D%BC%EB%B3%B8/%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4%ED%98%84%20%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4%EC%8B%9C':'https://mukmap.kr/region/%EC%9D%BC%EB%B3%B8';mm.textContent=`유튜버가 다녀간 ${NAME[city]} 맛집 지도 보기 (먹맵)`}const rank={'의사 한국어':0,'직원·상담 한국어':1,'한국어 페이지만':2,'없음':3};
  const l=here().slice().sort((a,b)=>((rank[a.koreanLevel]??3)-(rank[b.koreanLevel]??3))||((packYen(a,dose)||1e9)-(packYen(b,dose)||1e9)));
  $('cltitle').textContent=`${NAME[city]} 병원 ${l.length}곳`;
  $('clinics').innerHTML=l.map(c=>{const yv=packYen(c,dose);const on=cur&&cur.id===c.id;
