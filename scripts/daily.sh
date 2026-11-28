@@ -3,4 +3,5 @@
 cd "$(dirname "$0")/.." || exit 1
 /usr/bin/python3 scripts/clinic_prices.py >> data/.clinic.log 2>&1
 /usr/bin/python3 scripts/collect.py >> data/.collect.log 2>&1
-git add data/flights.json data/clinics.json && git commit -qm "data: 항공권·병원 가격 $(date +%F)" && git pull -q --no-rebase --no-edit && git push -q
+/usr/bin/python3 scripts/build_static.py >> data/.collect.log 2>&1
+git add index.html llms.txt feed.xml sitemap.xml data/flights.json data/clinics.json && git commit -qm "data: 항공권·병원 가격 $(date +%F)" && git pull -q --no-rebase --no-edit && git push -q
