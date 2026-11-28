@@ -62,6 +62,8 @@ details.own input{width:100%;min-height:48px;border:1px solid var(--line);border
 .cl p{margin:4px 0 0;color:var(--sub)}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{font-weight:500;cursor:pointer}
 .faq p,.note p{color:var(--sub);margin:8px 0 0}
+.chart{position:relative;margin:12px 0 8px}.chart svg{display:block;width:100%;height:180px}
+.chart .tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translateX(-50%);display:none}
 .ad{margin:40px 0;min-height:100px}
 :focus-visible{outline:2px solid var(--good);outline-offset:2px}
 @media (max-width:420px){.hero{font-size:24px}.hero .num{font-size:38px}}
@@ -86,6 +88,10 @@ details.own input{width:100%;min-height:48px;border:1px solid var(--line);border
 <p class="kr" id="caldesc"></p>
 <div class="cal" id="cal"></div>
 
+<h2 id="chtitle">한 달 가격 흐름</h2>
+<p class="kr" id="chsum"></p>
+<div class="chart" id="chart"></div>
+<ul class="rc" id="dow"></ul>
 <h2>이 날짜 영수증</h2>
 <ul class="rc" id="lines"></ul>
 <div class="links" id="links"></div>
@@ -151,7 +157,7 @@ function render(){
  L.push(`<li class="tot"><span>합계</span><span>${x.tot?won(x.tot):'-'}</span></li>`);$('lines').innerHTML=L.join('');
  if(d1){const[nc,sc]=CODE[city];const A=d1.replace(/-/g,''),B=add(d1,nights).replace(/-/g,'');
   $('links').innerHTML=`<a target="_blank" rel="noopener nofollow" href="https://flight.naver.com/flights/international/ICN-${nc}-${A}/${nc}-ICN-${B}?adult=1&fareType=Y">네이버 항공권에서 보기</a><a target="_blank" rel="noopener nofollow" href="https://www.skyscanner.co.kr/transport/flights/icn/${sc}/${A.slice(2)}/${B.slice(2)}/?adultsv2=1&rtn=1&sortby=cheapest">스카이스캐너에서 보기</a>`}
- renderCal();renderClinics(dose,c);renderNotes();
+ renderCal();renderChart();renderClinics(dose,c);renderNotes();
  const u=[];if(F.updated)u.push('항공권 '+F.updated.slice(0,16).replace('T',' '));if(C.checked)u.push('병원 가격 '+C.checked);u.push('환율 100엔 '+Math.round(fx*100)+'원');$('updated').textContent=u.join(', ')+' 기준';
 }
 function renderCal(){let D=days();const last=D.map(x=>!!x.v).lastIndexOf(true);if(last>=0)D=D.slice(0,last+1);const ok=D.filter(x=>x.v);const lo=ok.length?Math.min(...ok.map(x=>x.v)):null;
@@ -160,6 +166,23 @@ function renderCal(){let D=days();const last=D.map(x=>!!x.v).lastIndexOf(true);i
  h+=['일','월','화','수','목','금','토'].map(w=>`<div class="dow">${w}</div>`).join('')+'<div></div>'.repeat(pad);
  D.forEach(x=>{h+=x.v?`<button data-d="${x.a}" class="${x.v===lo?'low ':''}${x.a===d1?'sel':''}" aria-label="${md(x.a)} 출발 ${won(x.v)}"><b>${Math.round(x.v/1e4)}만</b><span>${md(x.a)}</span></button>`:`<div class="off">${md(x.a)}</div>`});
  $('cal').innerHTML=h;$('cal').querySelectorAll('button').forEach(b=>b.onclick=()=>{d1=b.dataset.d;$('manual').value='';render();window.scrollTo({top:0,behavior:'smooth'})})}
+function renderChart(){const D=days().filter(x=>x.v);const box=$('chart');
+ if(D.length<2){box.innerHTML='';$('chsum').textContent='';$('dow').innerHTML='';return}
+ const vs=D.map(x=>x.v),lo=Math.min(...vs),hi=Math.max(...vs);const L=D.find(x=>x.v===lo),H=D.find(x=>x.v===hi);
+ $('chtitle').textContent=`${NAME[city]} ${nights}박, 출발일별 총액`;
+ $('chsum').textContent=`가장 싼 날은 ${md(L.a)} 출발 ${man(lo)}, 가장 비싼 날은 ${md(H.a)} 출발 ${man(hi)}입니다. 차이는 ${man(hi-lo)}입니다.`;
+ const W=D.length*10,top=24,Hh=150,base=lo*0.75;const y=v=>top+(Hh-top)*(1-(v-base)/(hi-base));
+ let s=`<svg viewBox="0 0 ${W} ${Hh+20}" preserveAspectRatio="none" role="img" aria-label="출발일별 총액 막대그래프">`;
+ D.forEach((x,i)=>{const c=x.v===lo?'var(--good)':x.v===hi?'var(--bad)':'var(--line)';const yy=y(x.v);s+=`<rect data-i="${i}" x="${i*10+1}" y="${yy}" width="8" height="${Hh-yy}" rx="2" fill="${c}"/>`});
+ s+=`<line x1="0" x2="${W}" y1="${Hh}" y2="${Hh}" stroke="var(--sub)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="tip" id="tip"></div>`;
+ box.innerHTML=s+`<div style="display:flex;justify-content:space-between;color:var(--sub);font-size:14px"><span>${md(D[0].a)}</span><span>${md(D[D.length-1].a)}</span></div>`;
+ const tip=$('tip'),svg=box.querySelector('svg');
+ const show=e=>{const r=svg.getBoundingClientRect();const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const i=Math.max(0,Math.min(D.length-1,Math.floor(cx/r.width*D.length)));tip.style.display='block';tip.style.left=Math.min(r.width-60,Math.max(60,cx))+'px';tip.textContent=`${md(D[i].a)} 출발 ${won(D[i].v)}`};
+ svg.addEventListener('pointermove',show);svg.addEventListener('pointerleave',()=>tip.style.display='none');
+ svg.addEventListener('click',e=>{const r=svg.getBoundingClientRect();const i=Math.floor((e.clientX-r.left)/r.width*D.length);d1=D[i].a;$('manual').value='';render();window.scrollTo({top:0,behavior:'smooth'})});
+ const W7=['일','월','화','수','목','금','토'],acc={};D.forEach(x=>{const w=new Date(x.a+'T00:00:00Z').getUTCDay();(acc[w]=acc[w]||[]).push(x.v)});
+ const av=Object.entries(acc).map(([w,a])=>({w:+w,v:a.reduce((s,n)=>s+n,0)/a.length})).sort((a,b)=>a.v-b.v);
+ $('dow').innerHTML=av.map((r,k)=>`<li><span>${W7[r.w]}요일 출발 평균${k===0?' (가장 쌈)':k===av.length-1?' (가장 비쌈)':''}</span><span>${man(r.v)}</span></li>`).join('')}
 function renderClinics(dose,cur){const rank={'의사 한국어':0,'직원·상담 한국어':1,'한국어 페이지만':2,'없음':3};
  const l=here().slice().sort((a,b)=>((rank[a.koreanLevel]??3)-(rank[b.koreanLevel]??3))||((packYen(a,dose)||1e9)-(packYen(b,dose)||1e9)));
  $('cltitle').textContent=`${NAME[city]} 병원 ${l.length}곳`;
