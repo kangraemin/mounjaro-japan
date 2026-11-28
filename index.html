@@ -136,7 +136,7 @@ const ymd=d=>d.toISOString().slice(0,10);
 const addDays=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return ymd(d)};
 const nightsOf=(a,b)=>Math.max(1,Math.round((new Date(b)-new Date(a))/864e5));
 async function j(u){try{const r=await fetch(u+'?t='+Date.now());return r.ok?r.json():null}catch(e){return null}}
-function clinicsHere(){return (C.clinics||[]).filter(c=>c.city===city)}
+function clinicsHere(){return (C.clinics||[]).filter(c=>c.city===city||(c.serves||[]).includes(city))}
 function packYen(c,dose){const p=c.pricing&&c.pricing[dose];if(!p||!p.yen)return null;let y=p.unit==='1pen'?p.yen*4:p.yen;if(p.includesConsult===false&&c.consultYen)y+=c.consultYen;return y}
 const delivers=c=>c.hotelDelivery!==false;
 function bestClinic(dose){return clinicsHere().filter(c=>packYen(c,dose)).sort((a,b)=>(delivers(b)-delivers(a))||packYen(a,dose)-packYen(b,dose))[0]}

@@ -3,7 +3,8 @@
  "clinics": [
   {
    "id": "hiro-clinic",
-   "name": "히로클리닉 (도쿄역·이케부쿠로)",
+   "name": "히로클리닉 (도쿄역 앞)",
+   "nameJa": "ヒロクリニック東京駅前院",
    "city": "tokyo",
    "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
    "pricing": {
@@ -35,139 +36,172 @@
    "consultYen": 0,
    "deliveryYen": 1650,
    "hotelDelivery": true,
-   "deliveryDays": "最短当日発送 (冷蔵便)",
+   "deliveryDays": "최단 당일 발송(냉장 택배), 진료일로부터 일정 조율",
    "korean": true,
-   "foreignerOk": true,
-   "note": "価格は税込・薬代のみ(送料別)。配送料1,650円(定期便660円、北海道・沖縄2,200円)、クリニック受取は無料。ホテル宛て配送は英語版 https://www.hiro-clinic.or.jp/diet/en/ のFAQに『A hotel in Japan can be used as the delivery address(冷蔵受取可否をホテルに事前確認、確実なのはクリニック受取)』とあり。オンライン診療は毎日9-17時(JST)。海外発送なし、支払は円のみ。7.5/10mgは在庫なしの場合あり。ページにより7.5mgが15,400円/本と書かれた箇所あり(別ページ要確認、価格表ページは8,800円)。外国人短期滞在者の受診条件は公式ページに明記なし(null)。 韓国語ページ(/diet/ko/price/)によれば韓国語リアルタイム通訳体制あり(予約画面・問診は日本語)、+82番号で登録可、日本滞在中に全国10院のうち希望の院で受取可。東京(東京駅・池袋)・福岡(博多駅)院あり。",
-   "nameJa": "ヒロクリニック (Hiro Clinic, 全国10院: 東京駅・池袋・博多駅 等, オンライン診療)",
-   "noteKo": "호텔 배송 가능, 배송비 1,650엔. 호텔이 냉장 보관을 받아 주는지 미리 확인해야 합니다. 7.5mg 가격이 페이지마다 달라 가격표 값을 썼습니다."
+   "foreignerOk": null,
+   "remote": true,
+   "remoteHow": "온라인 진료(화상), 매일 9:00~17:00(일본시간), 실시간 한국어 변환 시스템",
+   "koreanLevel": "직원·상담 한국어",
+   "englishRx": "영문 여행용 진단서(마운자로) 11,000엔(세금 포함)",
+   "booking": "공식 웹 예약(24시간) https://www.hiro-clinic.or.jp/diet/ko/ · 공식 LINE 무료 상담",
+   "scrape": {
+    "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
+    "unit": "1pen",
+    "pattern": {
+     "2.5": "(?<![\\d.])2\\.5mg 1개 ([\\d,]+)엔",
+     "5": "(?<![\\d.])5mg 1개 ([\\d,]+)엔",
+     "7.5": "7\\.5mg 1개 ([\\d,]+)엔",
+     "10": "(?<![\\d.])10mg 1개 ([\\d,]+)엔"
+    }
+   },
+   "address": "〒104-0031 東京都中央区京橋１丁目１−９ LEO八重洲ビル８階",
+   "station": "도쿄역 (京橋 LEO八重洲ビル 8F)",
+   "hours": "요일별 상이(10:00〜13:00·14:30〜18:00 등, 공식 전국 클리닉 페이지) · 온라인 9:00~17:00",
+   "noteKo": "호텔 배송 가능(배송비 1,650엔), 호텔이 냉장 수령을 받아 주는지 미리 확인해야 합니다. 진료비 0엔, 한국어 진료 가능. 7.5·10mg은 재고가 없을 수 있습니다.",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AD%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%89%8D%E9%99%A2%20%E3%80%92104-0031%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BA%AC%E6%A9%8B%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%E2%88%92%EF%BC%99%20LEO%E5%85%AB%E9%87%8D%E6%B4%B2%E3%83%93%E3%83%AB%EF%BC%98%E9%9A%8E",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
   },
   {
-   "id": "hiro-clinic-hakata",
-   "name": "히로클리닉 (하카타역)",
-   "city": "fukuoka",
-   "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
+   "id": "japannet-ginza",
+   "name": "재팬넷클리닉 (긴자)",
+   "nameJa": "ジャパンネットクリニック (BeautyOn Clinic Ginza)",
+   "city": "tokyo",
+   "url": "https://japannetclinic.com/",
    "pricing": {
     "2.5": {
-     "yen": 17600,
+     "yen": 11528,
      "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4400
+     "includesConsult": false,
+     "perPenYen": 2882
     },
     "5": {
-     "yen": 25920,
+     "yen": 22297,
      "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 6480
+     "includesConsult": false,
+     "perPenYen": 5574
     },
     "7.5": {
-     "yen": 35200,
+     "yen": 33308,
      "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 8800
+     "includesConsult": false,
+     "perPenYen": 8327
     },
     "10": {
-     "yen": 43600,
+     "yen": 44411,
      "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 10900
+     "includesConsult": false,
+     "perPenYen": 11103
     }
    },
-   "consultYen": 0,
-   "deliveryYen": 1650,
+   "consultYen": 3630,
+   "deliveryYen": 3300,
    "hotelDelivery": true,
-   "deliveryDays": "最短当日発送 (冷蔵便)",
+   "deliveryDays": "도쿄도 내 수령 3일 전·그 외 7일 전까지 입금",
    "korean": true,
    "foreignerOk": true,
-   "note": "価格は税込・薬代のみ(送料別)。配送料1,650円(定期便660円、北海道・沖縄2,200円)、クリニック受取は無料。ホテル宛て配送は英語版 https://www.hiro-clinic.or.jp/diet/en/ のFAQに『A hotel in Japan can be used as the delivery address(冷蔵受取可否をホテルに事前確認、確実なのはクリニック受取)』とあり。オンライン診療は毎日9-17時(JST)。海外発送なし、支払は円のみ。7.5/10mgは在庫なしの場合あり。ページにより7.5mgが15,400円/本と書かれた箇所あり(別ページ要確認、価格表ページは8,800円)。外国人短期滞在者の受診条件は公式ページに明記なし(null)。 韓国語ページ(/diet/ko/price/)によれば韓国語リアルタイム通訳体制あり(予約画面・問診は日本語)、+82番号で登録可、日本滞在中に全国10院のうち希望の院で受取可。東京(東京駅・池袋)・福岡(博多駅)院あり。",
-   "nameJa": "ヒロクリニック (Hiro Clinic, 全国10院: 東京駅・池袋・博多駅 等, オンライン診療)",
-   "noteKo": "호텔 배송 가능, 배송비 1,650엔. 호텔이 냉장 보관을 받아 주는지 미리 확인해야 합니다. 7.5mg 가격이 페이지마다 달라 가격표 값을 썼습니다."
-  },
-  {
-   "id": "gracia-fukuoka",
-   "name": "그라시아 클리닉 후쿠오카",
-   "city": "fukuoka",
-   "url": "https://gracia-clinic.com/price-fukuoka/3084/",
-   "pricing": {
-    "2.5": {
-     "yen": 27500,
-     "unit": "4pens",
-     "includesConsult": null,
-     "perPenYen": 7700
-    },
-    "5": {
-     "yen": 49000,
-     "unit": "4pens",
-     "includesConsult": null,
-     "perPenYen": 13700
-    },
-    "7.5": {
-     "yen": 61000,
-     "unit": "4pens",
-     "includesConsult": null,
-     "perPenYen": 17000
+   "remote": true,
+   "remoteHow": "호텔에서 비대면(화상·전화) 진료, 의사가 순번대로 연락",
+   "koreanLevel": "의사 한국어",
+   "englishRx": "영문처방전 7,370엔(세금 포함, 한국 반입용 필수)",
+   "booking": "카카오톡 ID japanclinic · 전화 080-4300-8569 · 홈페이지 신청 폼 https://japannetclinic.com/",
+   "address": "東京都中央区銀座8-9-7 HULIC & New GINZA 8 11F",
+   "station": "긴자·신바시 인근",
+   "hours": "10:00–20:40 연중무휴(12/2 임시 휴진)",
+   "scrape": {
+    "url": "https://japannetclinic.com/",
+    "unit": "12pens",
+    "pattern": {
+     "2.5": "(?<![\\d.])2\\.5mg ¥([\\d,]+) ¥",
+     "5": "(?<![\\d.])5mg ¥([\\d,]+) ¥",
+     "7.5": "7\\.5mg ¥([\\d,]+) ¥",
+     "10": "(?<![\\d.])10mg ¥([\\d,]+) ¥"
     }
    },
-   "consultYen": null,
-   "deliveryYen": null,
-   "hotelDelivery": null,
-   "deliveryDays": null,
-   "korean": false,
-   "foreignerOk": null,
-   "note": "税込・自費。料金ページに診察料・送料・オンライン診療/配送可否の記載なし。言語切替は英語・中国語・ベトナム語(Google翻訳)、韓国語なし。対面来院が前提と思われるが公式に明記なし。 ",
-   "nameJa": "グラシアクリニック福岡院 (福岡市中央区春吉)",
-   "noteKo": "진료비·배송비·온라인 진료 여부가 공식 페이지에 없습니다. 방문 진료로 보입니다."
+   "noteKo": "한국인 대표원장이 직접 진료. 약값은 3개월분만 공개돼 3으로 나눈 4주분 값입니다. 별도로 초진료 3,630엔, 영문처방전 7,370엔, 호텔 배송 3,300엔이 붙습니다.",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3%E3%83%8D%E3%83%83%E3%83%88%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%28BeautyOn%20Clinic%20Ginza%29%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A78-9-7%20HULIC%20%26%20New%20GINZA%208%2011F",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
   },
   {
    "id": "tokyo-silk",
    "name": "도쿄 실크 클리닉 (신주쿠·간다)",
+   "nameJa": "東京シルククリニック 新宿院・神田院",
    "city": "tokyo",
    "url": "https://tokyosilkclinic.com/menu/909/",
    "pricing": {
     "2.5": {
      "yen": 9980,
      "unit": "4pens",
-     "includesConsult": true
+     "includesConsult": true,
+     "perPenYen": 2495
     },
     "5": {
      "yen": 15980,
      "unit": "4pens",
-     "includesConsult": true
+     "includesConsult": true,
+     "perPenYen": 3995
     },
     "7.5": {
      "yen": 23980,
      "unit": "4pens",
-     "includesConsult": true
+     "includesConsult": true,
+     "perPenYen": 5995
     },
     "10": {
      "yen": 29500,
      "unit": "4pens",
-     "includesConsult": true
+     "includesConsult": true,
+     "perPenYen": 7375
     },
     "12.5": {
      "yen": 35000,
      "unit": "4pens",
-     "includesConsult": true
+     "includesConsult": true,
+     "perPenYen": 8750
     },
     "15": {
      "yen": 44000,
      "unit": "4pens",
-     "includesConsult": true
+     "includesConsult": true,
+     "perPenYen": 11000
     }
    },
    "consultYen": 0,
    "deliveryYen": 0,
    "hotelDelivery": true,
-   "deliveryDays": null,
+   "deliveryDays": "야마토 쿨택배, 체크인 날짜 지정 가능",
    "korean": false,
    "foreignerOk": true,
-   "note": "オンライン処方価格(診察料・送料込み、税込)。韓国語ページ https://silk-hp.pages.dev/mounjaro/ko (pages.dev、公式かは未確認)。診察は日本語/英語、韓国語はLINE問い合わせのみ。処方なしの場合の診察料5,500円。沖縄・離島は約1,000円追加、優先発送2,000円。ホテルへ冷蔵便可(受取可否はホテルに事前確認)。第三者記事では11/24時点でオンライン予約停止との情報あり(未確認)。",
-   "nameJa": "東京シルククリニック (新宿・神田)",
-   "noteKo": "온라인 처방 가격에 진료비·배송비가 들어 있습니다. 11/24부터 온라인 예약이 닫혔다는 기사가 있지만 확인하지 못했습니다."
+   "remote": true,
+   "remoteHow": "온라인 진료(진료는 일본어·영어, 번역 앱 사용 가능)",
+   "koreanLevel": "한국어 페이지만",
+   "englishRx": "영문 증명서 5,500엔(한국 등 추가서류국 8,800엔)",
+   "booking": "온라인 진료·신주쿠·간다 웹 예약(KireiPass) · 공식 LINE(한국어 문의 가능, 번역 확인) https://tokyosilkclinic.com/",
+   "address": "〒160-0022 東京都新宿区新宿1丁目16-16 テェアカテリーナ202",
+   "station": "신주쿠교엔마에역 도보 1분(신주쿠원) · 간다역 동쪽 출구 도보 1분(간다원)",
+   "hours": "11:00~20:00(휴식 14:00~15:00), 일요일 진료, 12/31~1/3 휴진 (한국어 안내 페이지 기준)",
+   "scrape": {
+    "url": "https://tokyosilkclinic.com/menu/909/",
+    "unit": "4pens",
+    "pattern": {
+     "2.5": "オンライン処方 マンジャロ 1ヶ月分処方 2\\.5mg 4本 ￥([\\d,]+)",
+     "5": "オンライン処方 マンジャロ 1ヶ月分処方.*?(?<![\\d.])5mg 4本 ￥([\\d,]+)",
+     "7.5": "オンライン処方 マンジャロ 1ヶ月分処方.*?7\\.5mg 4本 ￥([\\d,]+)",
+     "10": "オンライン処方 マンジャロ 1ヶ月分処方.*?(?<![\\d.])10mg 4本 ￥([\\d,]+)",
+     "12.5": "オンライン処方 マンジャロ 1ヶ月分処方.*?12\\.5mg 4本 ￥([\\d,]+)",
+     "15": "オンライン処方 マンジャロ 1ヶ月分処方.*?(?<![\\d.])15mg 4本 ￥([\\d,]+)"
+    }
+   },
+   "noteKo": "온라인 가격에 진료비·배송비 포함. 호텔 배송 안내는 한국어 안내 페이지(병원 도메인 아님)에 있습니다. 진료는 일본어·영어이고 11/24에 온라인 예약이 멈췄다는 외부 정보는 확인하지 못했습니다.",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%AB%E3%82%AF%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E6%96%B0%E5%AE%BF%E9%99%A2%E3%83%BB%E7%A5%9E%E7%94%B0%E9%99%A2%20%E3%80%92160-0022%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF1%E4%B8%81%E7%9B%AE16-16%20%E3%83%86%E3%82%A7%E3%82%A2%E3%82%AB%E3%83%86%E3%83%AA%E3%83%BC%E3%83%8A202",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
   },
   {
    "id": "korean-minyoung-ginza",
-   "name": "한국 미뇽 클리닉 긴자",
+   "name": "한국 민영 클리닉 (긴자)",
+   "nameJa": "韓国みにょんクリニック銀座",
    "city": "tokyo",
    "url": "https://korea-m.clinic/ko-mounjaro/",
    "pricing": {
@@ -188,55 +222,437 @@
      "unit": "4pens",
      "includesConsult": true,
      "perPenYen": 5500
-    },
-    "10": null
+    }
    },
    "consultYen": 0,
    "deliveryYen": null,
    "hotelDelivery": false,
-   "deliveryDays": null,
+   "deliveryDays": "2026-11-27부터 배송 신규 접수 중단, 클리닉 방문 수령만",
    "korean": true,
    "foreignerOk": true,
-   "note": "税込。10mg以上は価格掲載なし(使用歴確認後に案内)。公式ページに『2026年11月27日から配送(ホテル・営業所・対馬)新規受付中断』とあり現在は院受取のみ。韓国語(KakaoTalkビデオ)診療、日韓両国医師免許。韓国持込用の英文処方書5,500円。日本の住所不要。診察料は無料と記載(含まれるかは本院表記に従う)。",
-   "nameJa": "韓国みにょんクリニック銀座",
-   "noteKo": "한국어 진료가 됩니다. 11/27부터 호텔 배송 신규 접수를 멈춰 병원에서 직접 받아야 합니다."
+   "remote": true,
+   "remoteHow": "카카오톡 영상 진료(약 5분), 일본 주소 불필요",
+   "koreanLevel": "의사 한국어",
+   "englishRx": "영문 처방 서류 5,500엔(한국 반입 시 필수)",
+   "booking": "카카오톡 ID Korea-minyoung · LINE",
+   "address": "東京都中央区銀座4-3-9 天賞堂ビル8・9階",
+   "station": "긴자역 인근",
+   "hours": "공식 페이지에 시간 표기 없음(카톡으로 수령일 확인)",
+   "scrape": {
+    "url": "https://korea-m.clinic/ko-mounjaro/",
+    "unit": "4pens",
+    "pattern": {
+     "2.5": "마운자로 가격.*?(?<![\\d.])2\\.5mg 처음 시작 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
+     "5": "마운자로 가격.*?(?<![\\d.])5mg 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
+     "7.5": "마운자로 가격.*?7\\.5mg 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)"
+    }
+   },
+   "noteKo": "한국어 영상 진료 후 긴자 클리닉에서 직접 수령합니다. 11월 27일부터 호텔 배송은 접수하지 않습니다. 10mg 이상은 사용 이력 확인 후 안내.",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9F%93%E5%9B%BD%E3%81%BF%E3%81%AB%E3%82%87%E3%82%93%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E9%8A%80%E5%BA%A7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A74-3-9%20%E5%A4%A9%E8%B3%9E%E5%A0%82%E3%83%93%E3%83%AB8%E3%83%BB9%E9%9A%8E",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
+  },
+  {
+   "id": "hani-clinic",
+   "name": "하니 클리닉 (온라인·도쿄/후쿠오카 호텔 수령)",
+   "nameJa": "HANI CLINIC (株式会社MedMarge)",
+   "city": "tokyo",
+   "serves": [
+    "tokyo",
+    "fukuoka"
+   ],
+   "url": "https://hani-clinic.com/pricing",
+   "pricing": {
+    "2.5": {
+     "yen": 19822,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4956,
+     "derived": "₩187,000×0.106"
+    },
+    "5": {
+     "yen": 34874,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8718,
+     "derived": "₩658,000(60일분)÷2×0.106"
+    },
+    "7.5": {
+     "yen": 49396,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 12349,
+     "derived": "₩932,000(60일분)÷2×0.106"
+    },
+    "10": {
+     "yen": 62010,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 15502,
+     "derived": "₩1,170,000(60일분)÷2×0.106"
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": 0,
+   "hotelDelivery": true,
+   "deliveryDays": "진료일로부터 최소 4일 뒤 지정 일시에 냉장 배송",
+   "korean": true,
+   "foreignerOk": true,
+   "remote": true,
+   "remoteHow": "카카오톡 통화(연결 어려우면 국제전화), 한국에서 입국 전 진료 가능",
+   "koreanLevel": "의사 한국어",
+   "englishRx": "영문 진단서 제공(금액 공식 페이지 미표기)",
+   "booking": "홈페이지 예약 폼(medical-force) https://hani-clinic.com/ · 의사 카카오톡 친구 추가 · 문의 info@hani-clinic.com",
+   "address": null,
+   "station": "온라인 전문(소재지 비공개)",
+   "hours": "공식 페이지에 시간 표기 없음(예약 폼에서 선택)",
+   "scrape": {
+    "url": "https://hani-clinic.com/pricing",
+    "render": true,
+    "currency": "KRW",
+    "rate": 0.106,
+    "rate_re": "1원 = ([\\d.]+)엔",
+    "unit": "4pens",
+    "pattern": {
+     "2.5": {
+      "re": "2\\.5mg ₩([\\d,]+)",
+      "unit": "30days"
+     },
+     "5": {
+      "re": "(?<![\\d.])5mg - ₩([\\d,]+)",
+      "unit": "8pens"
+     },
+     "7.5": {
+      "re": "7\\.5mg - ₩([\\d,]+)",
+      "unit": "8pens"
+     },
+     "10": {
+      "re": "(?<![\\d.])10mg - ₩([\\d,]+)",
+      "unit": "8pens"
+     }
+    }
+   },
+   "noteKo": "원화로만 가격을 보여 주고 엔화 결제입니다. 엔화는 공식 환산율 1원=0.106엔으로 계산한 값입니다. 5mg 이상은 60일분 가격을 절반으로 나눴습니다. 진료·배송 포함.",
+   "mapUrl": null,
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
   },
   {
    "id": "fontana-fukuoka",
    "name": "폰타나 클리닉 (텐진)",
+   "nameJa": "FONTANA CLINIC 天神",
    "city": "fukuoka",
-   "url": "https://fontana-clinic.jp/kr-sushijaro-japan-mounjaro/",
+   "url": "https://fontana-clinic.jp/kr/",
    "pricing": {
     "2.5": {
      "yen": 15800,
-     "unit": "1month",
-     "includesConsult": null
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 3950
     },
     "5": {
      "yen": 25400,
-     "unit": "1month",
-     "includesConsult": null
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 6350
     },
     "7.5": {
      "yen": 40600,
-     "unit": "1month",
-     "includesConsult": null
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10150
     },
     "10": {
      "yen": 48900,
-     "unit": "1month",
-     "includesConsult": null
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 12225
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": 2500,
+   "hotelDelivery": true,
+   "deliveryDays": "온라인 진료 후 호텔 등 지정 장소로 배송(일정은 예약 시 안내)",
+   "korean": true,
+   "foreignerOk": true,
+   "remote": true,
+   "remoteHow": "온라인 진료(스마트폰), 한국에서 사전 예약 가능",
+   "koreanLevel": "직원·상담 한국어",
+   "englishRx": "일본어·영어 병기 처방전: 온라인 진료·배송 2,500엔에 포함, 대면 시 별도 3,000엔",
+   "booking": "카카오톡 ID fontanaclinic · 온라인 예약 https://fontana-clinic.jp/kr/",
+   "address": "〒810-0021 福岡市中央区今泉1-18-23 CASA FONTANA 2F",
+   "station": "니시테츠 후쿠오카(텐진)역 남쪽 출구 도보 7분",
+   "hours": "공식 한국어 페이지에 시간 표기 없음(예약 화면에서 확인)",
+   "scrape": {
+    "url": "https://fontana-clinic.jp/kr/",
+    "unit": "1month",
+    "pattern": {
+     "2.5": "(?<![\\d.])2\\.5mg ¥([\\d,]+)",
+     "5": "5\\.0mg ¥([\\d,]+)",
+     "7.5": "7\\.5mg ¥([\\d,]+)",
+     "10": "(?<![\\d.])10mg ¥([\\d,]+)"
+    }
+   },
+   "noteKo": "진료비 무료, 온라인 진료 시 배송·처방전 비용 2,500엔. 한국어 직원이 매일 근무하고 카톡으로 상담합니다. 온라인 예약이 자주 마감됩니다.",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=FONTANA%20CLINIC%20%E5%A4%A9%E7%A5%9E%20%E3%80%92810-0021%20%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23%20CASA%20FONTANA%202F",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
+  },
+  {
+   "id": "hiro-clinic-hakata",
+   "name": "히로클리닉 (하카타역 앞)",
+   "nameJa": "ヒロクリニック博多駅前院",
+   "city": "fukuoka",
+   "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
+   "pricing": {
+    "2.5": {
+     "yen": 17600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4400
+    },
+    "5": {
+     "yen": 25920,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 6480
+    },
+    "7.5": {
+     "yen": 35200,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8800
+    },
+    "10": {
+     "yen": 43600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10900
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": 1650,
+   "hotelDelivery": true,
+   "deliveryDays": "최단 당일 발송(냉장 택배), 진료일로부터 일정 조율",
+   "korean": true,
+   "foreignerOk": null,
+   "remote": true,
+   "remoteHow": "온라인 진료(화상), 매일 9:00~17:00(일본시간), 실시간 한국어 변환 시스템",
+   "koreanLevel": "직원·상담 한국어",
+   "englishRx": "영문 여행용 진단서(마운자로) 11,000엔(세금 포함)",
+   "booking": "공식 웹 예약(24시간) https://www.hiro-clinic.or.jp/diet/ko/ · 공식 LINE 무료 상담",
+   "scrape": {
+    "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
+    "unit": "1pen",
+    "pattern": {
+     "2.5": "(?<![\\d.])2\\.5mg 1개 ([\\d,]+)엔",
+     "5": "(?<![\\d.])5mg 1개 ([\\d,]+)엔",
+     "7.5": "7\\.5mg 1개 ([\\d,]+)엔",
+     "10": "(?<![\\d.])10mg 1개 ([\\d,]+)엔"
+    }
+   },
+   "address": "〒812-0013 福岡県福岡市博多区博多駅東２丁目１６−１９ OAK博多ビル501",
+   "station": "하카타역",
+   "hours": "요일별 상이(화·수 휴진, 공식 전국 클리닉 페이지) · 온라인 9:00~17:00",
+   "noteKo": "도쿄 히로클리닉과 같은 가격표입니다. 하카타역 앞 원은 영어 진료도 가능합니다. 호텔 배송비 1,650엔, 클리닉 수령은 무료.",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AD%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E9%99%A2%20%E3%80%92812-0013%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B1%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%96%E2%88%92%EF%BC%91%EF%BC%99%20OAK%E5%8D%9A%E5%A4%9A%E3%83%93%E3%83%AB501",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
+  },
+  {
+   "id": "kabukuri",
+   "name": "카부쿠리 (온라인·도쿄/후쿠오카 호텔 수령)",
+   "nameJa": "カブクリ Kabukuri Online Clinic",
+   "city": "fukuoka",
+   "serves": [
+    "tokyo",
+    "fukuoka"
+   ],
+   "url": "https://kabukuri-cl.com/g8v0ca/",
+   "pricing": {
+    "2.5": {
+     "yen": 11980,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 2995
+    },
+    "5": {
+     "yen": 22480,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 5620
+    },
+    "7.5": {
+     "yen": 31980,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 7995
+    },
+    "10": {
+     "yen": 42280,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10570
+    },
+    "12.5": {
+     "yen": 49780,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 12445
+    },
+    "15": {
+     "yen": 55580,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 13895
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": 0,
+   "hotelDelivery": true,
+   "deliveryDays": "냉장 택배, 도쿄 수령일 3일 전·규슈 4일 전까지 진료·결제",
+   "korean": false,
+   "foreignerOk": true,
+   "remote": true,
+   "remoteHow": "전화 진료(한국 번호 국제전화, 안 되면 LINE 통화), 일본 번호 불필요, 8:00~24:00",
+   "koreanLevel": "직원·상담 한국어",
+   "englishRx": null,
+   "booking": "홈페이지 예약 https://kabukuri-cl.com/g8v0ca/ (예약 후 문의는 LINE 한국어)",
+   "address": null,
+   "station": "온라인 전문(제휴 의료기관 山梨在宅リハビリクリニック, 야마나시현 고후시)",
+   "hours": "진찰 8:00~24:00 연중무휴(예약제)",
+   "scrape": {
+    "url": "https://kabukuri-cl.com/g8v0ca/",
+    "unit": "4pens",
+    "pattern": {
+     "2.5": "(?<![\\d.])2\\.5mg ([\\d,]+)엔／5mg",
+     "5": "(?<![\\d.])／5mg ([\\d,]+)엔",
+     "7.5": "7\\.5mg ([\\d,]+)엔／10mg",
+     "10": "／10mg ([\\d,]+)엔／12\\.5mg",
+     "12.5": "12\\.5mg ([\\d,]+)엔／15mg",
+     "15": "／15mg ([\\d,]+)엔"
+    }
+   },
+   "noteKo": "진찰료·약값·배송비 포함 1회 결제 가격입니다. 진찰은 간단한 한국어·영어로 합니다. 호텔이 냉장 택배를 받아 주는지 확인해야 합니다. 영문 처방서 안내는 페이지에 없습니다.",
+   "mapUrl": null,
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
+  },
+  {
+   "id": "mbc-fukuoka",
+   "name": "메디컬 미용 클리닉 후쿠오카 (다이묘)",
+   "nameJa": "メディカル美容クリニック福岡 (LIZNE)",
+   "city": "fukuoka",
+   "url": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+   "pricing": {
+    "2.5": {
+     "yen": 13000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 3250
+    },
+    "5": {
+     "yen": 22000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 5500
+    },
+    "7.5": {
+     "yen": 32000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8000
+    },
+    "10": {
+     "yen": 40000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10000
+    }
+   },
+   "consultYen": 0,
+   "deliveryYen": null,
+   "hotelDelivery": null,
+   "deliveryDays": "일본 국내만 쿨편, 송료 별도(금액·호텔 가능 여부는 LINE 사전 문의)",
+   "korean": false,
+   "foreignerOk": true,
+   "remote": true,
+   "remoteHow": "공식 LINE으로 온라인 진료·배송 신청(해외에서 온 분도 이용 가능)",
+   "koreanLevel": "없음",
+   "englishRx": null,
+   "booking": "공식 LINE(「マンジャロオンライン診療希望」「配送希望」 메시지)",
+   "address": "〒810-0041 福岡県福岡市中央区大名１丁目１４−８ バルビゾン93 6F",
+   "station": "텐진·다이묘 지역(공식 페이지에 역 표기 없음)",
+   "hours": "10:00～18:00",
+   "scrape": {
+    "url": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+    "unit": "4pens",
+    "pattern": {
+     "2.5": "(?<![\\d.])2\\.5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
+     "5": "(?<![\\d.])5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
+     "7.5": "7\\.5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
+     "10": "(?<![\\d.])10mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円"
+    }
+   },
+   "noteKo": "공식 페이지에 호텔 배송 명시는 없고 일본 국내 쿨편(송료 별도)만 있어 LINE으로 사전 확인이 필요합니다. 진료비 무료, 일본어 대응.",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E7%BE%8E%E5%AE%B9%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E7%A6%8F%E5%B2%A1%20%28LIZNE%29%20%E3%80%92810-0041%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E5%90%8D%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%94%E2%88%92%EF%BC%98%20%E3%83%90%E3%83%AB%E3%83%93%E3%82%BE%E3%83%B393%206F",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
+  },
+  {
+   "id": "gracia-fukuoka",
+   "name": "그라시아 클리닉 후쿠오카",
+   "city": "fukuoka",
+   "url": "https://gracia-clinic.com/price-fukuoka/3084/",
+   "pricing": {
+    "2.5": {
+     "yen": 27500,
+     "unit": "4pens",
+     "includesConsult": null,
+     "perPenYen": 6875
+    },
+    "5": {
+     "yen": 49000,
+     "unit": "4pens",
+     "includesConsult": null,
+     "perPenYen": 12250
+    },
+    "7.5": {
+     "yen": 61000,
+     "unit": "4pens",
+     "includesConsult": null,
+     "perPenYen": 15250
     }
    },
    "consultYen": null,
    "deliveryYen": null,
-   "hotelDelivery": true,
+   "hotelDelivery": null,
    "deliveryDays": null,
-   "korean": true,
-   "foreignerOk": true,
-   "note": "税込、1か月分(本数は公式ページに明記なし、4本と推定されるが未確認)。診察方法・書類により追加費用の可能性あり。『日本国内のホテルへ配送を依頼できます』、ただしホテルの受取体制により希望日受取不可の場合あり。韓国語スタッフが予約・価格・受取を案内(医師が韓国語かは不明)。",
-   "nameJa": "FONTANA CLINIC (天神)",
-   "noteKo": "가격이 1개월분이라 4개로 보고 계산했습니다. 진료비·배송비는 공식 페이지에 없습니다."
+   "korean": false,
+   "foreignerOk": null,
+   "note": "税込・自費。料金ページに診察料・送料・オンライン診療/配送可否の記載なし。言語切替は英語・中国語・ベトナム語(Google翻訳)、韓国語なし。対面来院が前提と思われるが公式に明記なし。 ",
+   "nameJa": "グラシアクリニック福岡院 (福岡市中央区春吉)",
+   "noteKo": "공식 가격표에 진료비·호텔 배송·온라인 진료 표기가 없어 방문 진료로 보입니다. 한국어 대응도 확인되지 않았습니다.",
+   "remote": null,
+   "remoteHow": "공식 페이지에 온라인 진료 표기 없음(LINE·WEB 예약만)",
+   "koreanLevel": "없음",
+   "englishRx": null,
+   "booking": "공식 WEB·LINE 예약 https://gracia-clinic.com/price-fukuoka/3084/ · 전화 092-791-8675",
+   "address": "福岡県福岡市中央区春吉3-5-7",
+   "station": "공식 페이지에 역 표기 없음(텐진 남쪽 하루요시)",
+   "hours": "10:00〜19:00",
+   "scrape": {
+    "url": "https://gracia-clinic.com/price-fukuoka/3084/",
+    "unit": "4pens",
+    "pattern": {
+     "2.5": "マンジャロ 1本 1ヶ月分\\(4本\\) 2\\.5mg ￥[\\d,]+ ￥([\\d,]+)",
+     "5": "マンジャロ 1本.*?(?<![\\d.])5mg ￥[\\d,]+ ￥([\\d,]+)",
+     "7.5": "マンジャロ 1本.*?7\\.5mg ¥[\\d,]+ ¥([\\d,]+)"
+    }
+   },
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%82%B7%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E7%A6%8F%E5%B2%A1%E9%99%A2%20%28%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%98%A5%E5%90%89%29%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%98%A5%E5%90%893-5-7",
+   "checkedAt": "2026-11-28T13:54:12+09:00",
+   "stale": false
   }
  ],
  "korea": {
@@ -299,13 +715,13 @@
  },
  "unverified": [
   {
-   "name": "HANI Clinic",
-   "url": "https://hani-clinic.com/",
-   "note": "韓国語対応と題されるが内容を取得できず全項目未確認"
+   "name": "Travelers Hospital (博多)",
+   "note": "마운자로 가격·호텔 배송 공식 페이지를 찾지 못함"
   },
   {
-   "name": "Travelers Hospital (博多)",
-   "note": "韓国語対応だがマンジャロ価格・ホテル配送ページ未確認"
+   "name": "DMM 온라인 클리닉",
+   "note": "호텔 배송·한국어 공식 확인 못 함"
   }
- ]
+ ],
+ "priceCheckedAt": "2026-11-28T13:54:12+09:00"
 }
