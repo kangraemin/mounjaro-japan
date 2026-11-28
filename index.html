@@ -156,7 +156,7 @@ function heroPart(){const f=d1?fl(d1):null;const manual=parseInt(($('manual').va
  const k=C.korea&&C.korea[dose];let v='',cls='';
  if(k&&k.min&&x.tot){const lo=k.min*3,hi=(k.max||k.min)*3;
   if(hi<x.tot){v=`한국에서 사는 게 ${man(x.tot-hi)} 이상 쌉니다`;cls='bad'}else if(lo>x.tot){v=`한국보다 ${man(lo-x.tot)} 이상 쌉니다`;cls='good'}else v='한국 가격과 비슷합니다';
-  $('kr').textContent=`한국 약국 ${dose}mg 3개월분은 ${man(lo)}${hi>lo?'에서 '+man(hi):''}입니다.`}else $('kr').textContent='';
+  $('kr').textContent=`한국 약국 ${dose}mg 3개월분${k.label?' 평균':''}은 ${man(lo)}${hi>lo?'에서 '+man(hi):''}입니다.`}else $('kr').textContent='';
  $('verdict').textContent=v;$('verdict').className='verdict '+cls;return{x,f,manual}}
 function render(){const {x,f,manual}=heroPart();const c=clinic();
  const L=[[`왕복 항공권${manual?' (직접 입력)':''}`,x.flight?won(x.flight):'-'],[`숙박 ${nights}박`,won(x.stay)],[`약 3개월분`,x.med?won(x.med):'-'],['호텔 배송',!c?'-':c.hotelDelivery===false?'병원에서 받기':c.deliveryYen?won(x.ship):'포함']];
@@ -167,7 +167,7 @@ function render(){const {x,f,manual}=heroPart();const c=clinic();
  renderChart();renderClinics(c);renderNotes();
  const u=[];if(F.updated)u.push('항공권 '+F.updated.slice(0,16).replace('T',' '));if(C.checked)u.push('병원 가격 '+C.checked);u.push('100엔 '+Math.round(fx*100)+'원');$('updated').textContent=u.join(', ')+' 기준';}
 function korRows(t){const k=C.korea&&C.korea[dose];if(!k||!k.min)return `<li><span>한국 약국 최저가</span><span class="v">자료 없음</span></li>`;
- const kr=k.min*3;let r=`<li class="sum"><span>한국 약국 최저가 3개월분</span><span class="v">${won(kr)}</span></li>`;
+ const kr=k.min*3;let r=`<li class="sum"><span>한국 약국 ${k.label||'최저가'} 3개월분</span><span class="v">${won(kr)}</span></li>`;
  if(t){const d=kr-t,pc=Math.round(Math.abs(d)/kr*100);r+=d>=0?`<li class="diff good"><span>일본이 ${pc}% 쌉니다</span><span class="v">${won(d)} 아낌</span></li>`:`<li class="diff bad"><span>한국이 ${pc}% 쌉니다</span><span class="v">${won(-d)} 더 듦</span></li>`}
  return r}
 let D=[];
