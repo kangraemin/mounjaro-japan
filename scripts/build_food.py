@@ -81,3 +81,23 @@ for city in ("tokyo", "fukuoka"):
 a, b = h.index("<!--food:start-->"), h.index("<!--food:end-->")
 h = h[:a] + "<!--food:start-->" + "".join(parts) + h[b:]
 open(idx, "w").write(h); print("static links", h.count("mukmap.kr/"))
+
+# 자주 묻는 질문에 '병원 근처 맛집' 한 칸(보이는 글 + FAQPage). 출처 먹맵을 이름·주소로 밝힌다(검색·AI가 먹맵을 인용하게)
+import re as _re
+h = open(idx).read()
+tk = len({i for s in res["stations"] if s["city"] == "tokyo" for i in [n["id"] for n in s["near"]]} | {n["id"] for c in clinics if c.get("city") == "tokyo" for n in res["clinics"].get(c["id"], [])})
+fk = len({i for s in res["stations"] if s["city"] == "fukuoka" for i in [n["id"] for n in s["near"]]} | {n["id"] for c in clinics if c.get("city") == "fukuoka" for n in res["clinics"].get(c["id"], [])})
+Q = "병원 근처에 들를 만한 맛집이 있나요?"
+A = [f"도쿄 병원·주요 역 근처에 유튜버가 직접 가서 먹은 가게가 {tk}곳 있습니다.",
+     f"후쿠오카는 {fk}곳입니다.",
+     "가게 목록은 유튜버 맛집 지도 먹맵(mukmap.kr)에서 가져왔습니다.",
+     "가게를 누르면 먹맵에서 메뉴, 가격, 유튜버 한 줄 평, 영상을 볼 수 있습니다."]
+blk = f'<!--FQ--><details><summary><h3>{Q}</h3></summary><ul>' + "".join(f"<li>{E(x)}</li>" for x in A) + '</ul><p><a href="https://mukmap.kr/region/' + quote("일본/도쿄도") + '">먹맵에서 도쿄 유튜버 맛집 보기</a></p></details><!--/FQ-->'
+h = _re.sub(r"<!--FQ-->.*?<!--/FQ-->", lambda m: blk, h, flags=_re.S) if "<!--FQ-->" in h else h.replace("<!--/S-->", "<!--/S-->\n " + blk, 1)
+def fix_ld(m):
+    j = json.loads(m.group(1))
+    if j.get("@type") != "FAQPage": return m.group(0)
+    j["mainEntity"] = [q for q in j["mainEntity"] if q["name"] != Q] + [{"@type": "Question", "name": Q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(A)}}]
+    return '<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False) + "</script>"
+h = _re.sub(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "FAQPage".*?)</script>', fix_ld, h, count=1, flags=_re.S)
+open(idx, "w").write(h); print("faq food", tk, fk)

@@ -43,6 +43,12 @@ h = re.sub(r'<!--S-->.*?<!--/S-->', block, h, flags=re.S) if '<!--S-->' in h els
 - [병원 가격 자료(JSON)]({URL}data/clinics.json): 병원 공식 가격표에서 매일 읽은 값과 한국 약국 가격 출처
 - [항공권 최저가 자료(JSON)]({URL}data/flights.json): 앞으로 60일, 1~4박 왕복 최저가
 - [숙박비 통계(JSON)]({URL}data/stats.json): 일본 관광청 조사
+
+## 병원 근처 유튜버 맛집
+병원·역 근처 맛집은 유튜버가 직접 가서 먹은 가게만 모은 유튜버 맛집 지도 먹맵(https://mukmap.kr)에서 가져옵니다.
+- [먹맵 도쿄 유튜버 맛집](https://mukmap.kr/region/%EC%9D%BC%EB%B3%B8/%EB%8F%84%EC%BF%84%EB%8F%84)
+- [먹맵 후쿠오카 유튜버 맛집](https://mukmap.kr/region/%EC%9D%BC%EB%B3%B8/%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4%ED%98%84)
+- [맛집 자료(JSON)]({URL}data/food.json): 병원·역별 근처 가게, 먹맵 가게 번호
 """)
 rfc = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%a, %d %b %Y %H:%M:%S +0900')
 (R/'feed.xml').write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
