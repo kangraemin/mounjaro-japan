@@ -26,7 +26,7 @@ for city in ('tokyo', 'fukuoka'):
     tot = best[1] + per*2 + pack(cl[0], '2.5')*3*fx
     d = datetime.date.fromisoformat(best[0]); pc = round((kr-tot)/kr*100)
     lines.append(f"{NAME[city]} 2박은 {d.month}월 {d.day}일 출발이 가장 싸고, 항공권·숙박·마운자로 2.5mg 3개월분을 합쳐 {man(tot)}입니다. "
-                 + (f"한국 약국 최저가 {man(kr)}보다 {pc}% 쌉니다." if pc > 0 else f"한국 약국 최저가 {man(kr)}보다 {-pc}% 비쌉니다."))
+                 + (f"항공권·숙박까지 다 넣어도 한국 약국 최저가 {man(kr)}보다 {pc}% 쌉니다." if pc > 0 else f"항공권·숙박까지 넣으면 한국 약국 최저가 {man(kr)}보다 {-pc}% 비쌉니다."))
 stamp = f"{today.year}년 {today.month}월 {today.day}일 기준"
 ans = f"{stamp}입니다. " + ' '.join(lines) + " 가장 싼 병원 가격과 네이버 항공권·스카이스캐너 왕복 최저가로 계산했습니다."
 h = (R/'index.html').read_text()
