@@ -78,6 +78,7 @@ a{color:inherit}
 .chips button{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--track);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:600}
 .fl a{display:block;text-decoration:none;padding:12px 0;border-top:1px solid var(--line)}.fl li:first-child a{border-top:0}.fl .n{font-weight:600}.fl .d{display:block;color:var(--sub);font-size:15px;margin-top:2px}
 .pin-c{background:var(--ink);color:var(--card);border-radius:8px;padding:3px 7px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 2px var(--card);transform:translate(-50%,-50%);display:inline-block}
+.pin-k{width:14px;height:14px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px #fff}
 .pin-s{width:14px;height:14px;border-radius:7px;background:var(--good);box-shadow:0 0 0 2px #fff}.pin-s.on{width:20px;height:20px;border-radius:10px;background:var(--bad)}
 .leaflet-container{font:inherit}
 #foodstatic h3{font-size:15px;margin:14px 0 4px}#foodstatic ul{padding-left:18px;color:var(--sub);font-size:15px;margin:0}#foodstatic li{margin:4px 0}#foodstatic a{color:var(--ink)}
@@ -130,7 +131,7 @@ a{color:inherit}
 
 <section class="group" id="eat">
  <h2 id="eattitle">병원 근처 유튜버 맛집</h2>
- <ul class="hint"><li>진료 받으러 간 김에 들를 만한 곳입니다.</li><li>유튜버가 실제로 가서 먹은 가게만 찍었습니다.</li><li>지도는 두 손가락으로 움직입니다.</li></ul>
+ <ul class="hint"><li>진료 받으러 간 김에 들를 만한 곳입니다.</li><li>유튜버가 실제로 가서 먹은 가게만 찍었습니다.</li><li>초록 점은 맛집, 검은 네모는 병원입니다.</li><li>지도는 두 손가락으로 움직입니다.</li></ul>
  <div class="chips" id="places"></div>
  <div class="fm" id="fmap"></div>
  <ul class="fl" id="foods"></ul>
@@ -261,10 +262,11 @@ function renderFood(){if(!FM)return;const P=placesHere();if(!P.length){$('eat').
  if(!P.find(p=>p.id===place))place=P[0].id;const cur=P.find(p=>p.id===place);
  $('places').innerHTML=P.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===place}">${esc(p.name)} ${p.near.length}</button>`).join('');
  $('places').querySelectorAll('button').forEach(b=>b.onclick=()=>{place=b.dataset.p;renderFood()});
+ {const on=$('places').querySelector('[aria-pressed=true]');if(on)$('places').scrollLeft=on.offsetLeft-16;}
  $('eattitle').textContent=`${cur.name} 근처 유튜버 맛집 ${cur.near.length}곳`;
  FL.clearLayers();const ids=new Set(cur.near.map(n=>n.id));
  const pts=[[cur.lat,cur.lng]];const dk=(a,b,c,d)=>Math.hypot((a-c)*111,(b-d)*91);
- here().filter(c=>c.lat&&dk(c.lat,c.lng,cur.lat,cur.lng)<1.2).forEach(c=>{pts.push([c.lat,c.lng]);L.marker([c.lat,c.lng],{icon:L.divIcon({className:'',html:`<span class="pin-c">${esc(c.name.replace(/\s*\(.*\)/,''))}</span>`,iconSize:[0,0]}),zIndexOffset:1000}).addTo(FL).on('click',()=>{if(FD.clinics[c.id]&&FD.clinics[c.id].length){place='c:'+c.id;renderFood()}})});
+ here().filter(c=>c.lat&&dk(c.lat,c.lng,cur.lat,cur.lng)<1.2).forEach(c=>{const me=place==='c:'+c.id;if(me)pts.push([c.lat,c.lng]);L.marker([c.lat,c.lng],{icon:me?L.divIcon({className:'',html:`<span class="pin-c">${esc(c.name.replace(/\s*\(.*\)/,''))}</span>`,iconSize:[0,0]}):L.divIcon({className:'',html:'<div class="pin-k"></div>',iconSize:[14,14]}),zIndexOffset:me?1000:-100,title:c.name}).bindTooltip(esc(c.name)).addTo(FL).on('click',()=>{if(FD.clinics[c.id]&&FD.clinics[c.id].length){place='c:'+c.id;renderFood()}})});
  cur.near.forEach(n=>{const s=FD.shops[n.id];pts.push([s.lat,s.lng]);L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="pin-s"></div>',iconSize:[14,14]})}).addTo(FL).bindPopup(`<b>${esc(s.n)}</b><br>${esc(s.yt.join(', '))}<br><a href="https://mukmap.kr/restaurant/${s.id}" target="_blank" rel="noopener">먹맵에서 보기</a>`)});
  FM.fitBounds(pts,{paddingTopLeft:[80,30],paddingBottomRight:[80,30],maxZoom:16});
  const L2=[...cur.near].sort((a,b)=>((FD.shops[b.id].rec==='강추')-(FD.shops[a.id].rec==='강추'))||a.m-b.m).slice(0,8);
