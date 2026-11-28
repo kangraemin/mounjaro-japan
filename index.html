@@ -80,6 +80,7 @@ a{color:inherit}
 .cal .d.lo span{color:var(--good);font-weight:600}.cal .d.on{background:var(--ink);color:var(--card)}.cal .d.on span{color:var(--card)}.cal .d:disabled{color:var(--bar)}
 .fm{height:380px;border-radius:12px;margin:14px 0 8px;background:var(--track);z-index:0}
 .chips{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+#fmapgo{position:absolute;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px;text-decoration:none}#fmapgo span{background:#fff;color:var(--ink);font-size:15px;font-weight:600;padding:10px 16px;border-radius:20px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 #fmap .leaflet-control-attribution{font-size:11px;line-height:1.4;padding:0 4px}ul.hint{word-break:keep-all}
 .chips button{flex:none;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.chips button[aria-pressed=true]{border-color:#1a6fd6;background:#eaf3ff;color:#1a6fd6;font-weight:600}
 .fl a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:12px 0;border-top:1px solid var(--line)}.fl .th{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}.fl .tx{min-width:0;flex:1}.fl .d{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl .say{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;margin-top:2px}.fl .nw{white-space:nowrap}.fl .th0{display:flex;align-items:center;justify-content:center}.fl .th0 img{width:44px;height:44px;border-radius:50%;border:2px solid #fff}.fl .who{min-width:0}.fl .wn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl,.fl a,.row{word-break:keep-all}.fl .who{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:14px;margin-top:4px}.fl .who img{width:20px;height:20px;border-radius:50%}.pop{display:block;color:var(--ink);text-decoration:none;font-size:14px}.pop img{display:block;width:200px;height:112px;object-fit:cover;border-radius:6px;margin-bottom:6px}.pop span{display:block;color:#555;margin-top:2px}.pop .ff,.fl .ff{display:flex;align-items:center;justify-content:center;background:var(--track);border-radius:6px;width:200px;height:112px;margin:0 0 6px}.pop .ff img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0}.fl .ff{width:112px;height:63px;border-radius:8px;margin:0}.fl .ff img{width:44px;height:44px;border-radius:50%;object-fit:cover}.pop .go{color:#1B1D1F;font-weight:600;text-decoration:underline;margin-top:6px}.eatlink{display:inline-block;margin-top:10px;min-height:24px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.eatlink small{font-weight:400;color:var(--sub);font-size:14px}.eatlink span{margin-left:4px;flex:1;min-width:0}.eatlink small{white-space:nowrap}.fl li:first-child a{border-top:0}.fl .n{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl .d{display:block;color:var(--sub);font-size:15px;margin-top:2px}
@@ -136,7 +137,7 @@ a{color:inherit}
 
 <section class="group" id="eat">
  <h2 id="eattitle">병원 근처 유튜버 맛집</h2>
- <ul class="hint"><li>진료 받으러 간 김에 들를 만한 곳입니다.</li><li>유튜버가 실제로 가서 먹은 가게만 찍었습니다.</li><li>얼굴 사진은 그 유튜버가 다녀간 맛집이고, 검은 점은 병원입니다.</li><li>숫자가 붙은 얼굴을 누르면 가까이 보입니다.</li><li>지도는 두 손가락으로 움직입니다.</li></ul>
+ <ul class="hint"><li>진료 받으러 간 김에 들를 만한 곳입니다.</li><li>유튜버가 실제로 가서 먹은 가게만 찍었습니다.</li><li>얼굴 사진은 그 유튜버가 다녀간 맛집이고, 검은 점은 병원입니다.</li><li>지도를 누르면 먹맵에서 크게 볼 수 있습니다.</li></ul>
  <div class="chips" id="places"></div>
  <div class="fm" id="fmap"></div>
  <ul class="fl" id="foods"></ul>
@@ -271,12 +272,14 @@ const placesHere=()=>{if(!FD)return[];const cl=here().filter(c=>c.lat&&(FD.clini
  const st=FD.stations.filter(s=>s.city===city&&s.near.length).map(s=>({id:'s:'+s.id,name:s.name,lat:s.lat,lng:s.lng,near:s.near}));
  return [...st,...cl.sort((a,b)=>b.near.length-a.near.length)]};
 async function initFood(){FD=await j('data/food.json');if(!FD||!window.L){$('eat').style.display='none';return}
- FM=L.map('fmap',{dragging:!L.Browser.mobile,tap:false,scrollWheelZoom:false,zoomControl:true}).setView([35.68,139.75],14);
+ FM=L.map('fmap',{dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,scrollWheelZoom:false,zoomControl:false}).setView([35.68,139.75],14);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(FM);
- FL=L.layerGroup().addTo(FM);SL=L.layerGroup().addTo(FM);FM.on('zoomend',drawShops);renderFood()}
+ FL=L.layerGroup().addTo(FM);SL=L.layerGroup().addTo(FM);FM.on('zoomend',drawShops);
+ const go=document.createElement('a');go.id='fmapgo';go.target='_blank';go.rel='noopener';go.innerHTML='<span>먹맵에서 크게 보기 ›</span>';$('fmap').appendChild(go);
+ FM.on('moveend',()=>{const c=FM.getCenter();go.href=`https://mukmap.kr/?at=${c.lat.toFixed(5)},${c.lng.toFixed(5)}&z=${Math.max(13,FM.getZoom())}`});renderFood()}
 function goPlace(id){place=id;const P=placesHere(),cur=P.find(p=>p.id===id);if(!cur)return;
- $('places').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));
- drawClinics();FM.flyTo([cur.lat,cur.lng],15,{duration:.6});
+ $('places').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===id);if(b.dataset.p===id){const P0=$('places'),l=b.offsetLeft-P0.offsetLeft;if(l<P0.scrollLeft||l+b.offsetWidth>P0.scrollLeft+P0.clientWidth)P0.scrollTo({left:Math.max(0,l-8),behavior:'smooth'})}});
+ drawClinics();FM.setView([cur.lat,cur.lng],15,{animate:false});
  $('mukmap2').href=`https://mukmap.kr/?at=${cur.lat},${cur.lng}&z=16`;$('mukmap2').textContent=`먹맵 지도에서 ${cur.name} 근처 더 보기`}
 function drawClinics(){FL.clearLayers();here().filter(c=>c.lat).forEach(c=>{const me=place==='c:'+c.id;L.marker([c.lat,c.lng],{icon:me?L.divIcon({className:'',html:`<span class="pin-c">${esc(c.name.replace(/\s*\(.*\)/,''))}</span>`,iconSize:[0,0]}):L.divIcon({className:'',html:'<div class="pin-k"></div>',iconSize:[16,16]}),zIndexOffset:me?1000:-100,title:c.name}).bindTooltip(esc(c.name)).addTo(FL).on('click',()=>{if(FD.clinics[c.id]&&FD.clinics[c.id].length)goPlace('c:'+c.id)})})}
 function renderFood(){if(!FM)return;const P=placesHere();if(!P.length){$('eat').style.display='none';return}$('eat').style.display='';
