@@ -49,6 +49,7 @@ a{color:inherit}
 .list li:first-child{border-top:0}
 .list .v{white-space:nowrap}
 .list li.sum{font-weight:700}
+.list li.diff{font-weight:700}.list li.diff.good{color:var(--good)}.list li.diff.bad{color:var(--bad)}
 .btns{display:flex;gap:8px;margin-top:16px}
 .btns a{flex:1;text-align:center;min-height:44px;line-height:44px;border-radius:12px;background:var(--track);text-decoration:none;font-size:15px;font-weight:600}
 .more{margin-top:12px}.more summary{cursor:pointer;color:var(--sub);font-size:15px;min-height:44px;line-height:44px}
@@ -160,11 +161,15 @@ function heroPart(){const f=d1?fl(d1):null;const manual=parseInt(($('manual').va
 function render(){const {x,f,manual}=heroPart();const c=clinic();
  const L=[[`왕복 항공권${manual?' (직접 입력)':''}`,x.flight?won(x.flight):'-'],[`숙박 ${nights}박`,won(x.stay)],[`약 3개월분`,x.med?won(x.med):'-'],['호텔 배송',!c?'-':c.hotelDelivery===false?'병원에서 받기':c.deliveryYen?won(x.ship):'포함']];
  if(x.food)L.push([`식비 ${nights+1}일`,won(x.food)]);
- $('lines').innerHTML=L.map(r=>`<li><span>${r[0]}</span><span class="v">${r[1]}</span></li>`).join('')+`<li class="sum"><span>합계</span><span class="v">${x.tot?won(x.tot):'-'}</span></li>`;
+ $('lines').innerHTML=L.map(r=>`<li><span>${r[0]}</span><span class="v">${r[1]}</span></li>`).join('')+`<li class="sum"><span>일본에서 사 오기 합계</span><span class="v">${x.tot?won(x.tot):'-'}</span></li>`+korRows(x.tot);
  if(d1){const[nc,sc]=CODE[city];const A=d1.replace(/-/g,''),B=add(d1,nights).replace(/-/g,'');
   $('links').innerHTML=`<a target="_blank" rel="noopener nofollow" href="https://flight.naver.com/flights/international/ICN-${nc}-${A}/${nc}-ICN-${B}?adult=1&fareType=Y">네이버 항공권</a><a target="_blank" rel="noopener nofollow" href="https://www.skyscanner.co.kr/transport/flights/icn/${sc}/${A.slice(2)}/${B.slice(2)}/?adultsv2=1&rtn=1&sortby=cheapest">스카이스캐너</a>`}
  renderChart();renderClinics(c);renderNotes();
  const u=[];if(F.updated)u.push('항공권 '+F.updated.slice(0,16).replace('T',' '));if(C.checked)u.push('병원 가격 '+C.checked);u.push('100엔 '+Math.round(fx*100)+'원');$('updated').textContent=u.join(', ')+' 기준';}
+function korRows(t){const k=C.korea&&C.korea[dose];if(!k||!k.min)return `<li><span>한국 약국 최저가</span><span class="v">자료 없음</span></li>`;
+ const kr=k.min*3;let r=`<li class="sum"><span>한국 약국 최저가 3개월분</span><span class="v">${won(kr)}</span></li>`;
+ if(t){const d=kr-t,pc=Math.round(Math.abs(d)/kr*100);r+=d>=0?`<li class="diff good"><span>일본이 ${pc}% 쌉니다</span><span class="v">${won(d)} 아낌</span></li>`:`<li class="diff bad"><span>한국이 ${pc}% 쌉니다</span><span class="v">${won(-d)} 더 듦</span></li>`}
+ return r}
 let D=[];
 function renderChart(){D=days();const box=$('chart');
  if(D.length<2){box.innerHTML='';$('axis').innerHTML='';$('chsum').textContent='';return}
