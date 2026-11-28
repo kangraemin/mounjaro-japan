@@ -71,7 +71,7 @@ for city in ("tokyo", "fukuoka"):
         if not items: continue
         seen.update(n["id"] for n in items)
         li = "".join(f'<li><a href="https://mukmap.kr/restaurant/{shops[n["id"]]["id"]}">{E(shops[n["id"]]["n"])}</a> {E(", ".join(shops[n["id"]]["yt"]))}</li>' for n in items)
-        body.append(f'<h3>{E(name)} 근처</h3><p><a href="https://mukmap.kr/?at={lat},{lng}">{E(name)} 근처 유튜버 맛집 지도</a></p><ul>{li}</ul>')
+        body.append(f'<h3>{E(name)} 근처</h3><p><a href="https://mukmap.kr/?at={lat},{lng}&amp;z=16&amp;mark={lat},{lng}&amp;label={quote(name)}">{E(name)} 근처 유튜버 맛집 지도</a></p><ul>{li}</ul>')
     if body:
         cs = [shops[i] for i in seen]
         rl = "".join(f'<li><a href="https://mukmap.kr/region/{quote("일본/" + r)}">{E(r)} 유튜버 맛집</a></li>' for r in sorted({x["city"] for x in cs if x.get("city")}) if ok("https://mukmap.kr/region/" + quote("일본/" + r)))
