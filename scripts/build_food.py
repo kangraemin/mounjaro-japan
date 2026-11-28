@@ -1,7 +1,7 @@
 """병원 근처·주요 역 근처 유튜버 맛집(먹맵 mukmap.kr 공개 핀) → data/food.json
   python3 scripts/build_food.py
 병원 좌표는 clinics.json의 lat/lng(국토지리원 주소 검색으로 넣음)."""
-import json, math, urllib.request, os
+import re, json, math, urllib.request, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R_CLINIC, R_STATION, TOP = 800, 600, 30
 STATIONS = [  # 역 좌표(대략 역 중심)
@@ -21,7 +21,9 @@ def dist(a, b, c, d):
     x = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2
     return 2 * r * math.asin(math.sqrt(x))
 pl = get("https://mukmap.kr/api/pins")
-names = {c["id"]: c["name"] for c in get("https://mukmap.kr/api/channels")["channels"]}
+chs = get("https://mukmap.kr/api/channels")["channels"]
+names = {c["id"]: c["name"] for c in chs}
+faces = {c["id"]: re.sub(r"=s\d+(-|$)", r"=s120\1", c.get("thumbnail_url") or "") for c in chs}
 pins = [p for p in pl["pins"] if p.get("region") == "일본"]
 shops = {}
 def near(lat, lng, r):
@@ -31,7 +33,7 @@ def near(lat, lng, r):
         if m <= r:
             pid = str(p["id"])
             shops.setdefault(pid, {"id": p["id"], "n": p["name"], "lat": round(p["lat"], 5), "lng": round(p["lng"], 5),
-                                   "cat": p.get("category") or "", "yt": [names.get(pl["channels"][i], "") for i in p["ch"]],
+                                   "cat": p.get("category") or "", "yt": [names.get(pl["channels"][i], "") for i in p["ch"]], "f": faces.get(pl["channels"][p["ch"][0]], "") if p["ch"] else "",
                                    "v": p.get("vid") or "", "menu": p.get("menu") or "", "line": p.get("line") or "", "rec": p.get("rec") or "", "city": p.get("city") or ""})
             out.append((round(m), pid))
     out.sort()
