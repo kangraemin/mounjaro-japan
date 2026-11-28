@@ -211,10 +211,10 @@ const press=(g,b)=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-
 function pickCheapest(){const ok=days();d1=ok.length?ok.reduce((m,x)=>x.v<m.v?x:m).a:null}
 function heroPart(){const f=d1?fl(d1):null;const manual=parseInt(($('manual').value||'').replace(/\D/g,''));const x=cost(manual||(f&&f.min));
  $('when').textContent=d1?`${NAME[city]} ${nights}박, ${md(d1)} 출발`:`${NAME[city]} ${nights}박`;
- $('jp').textContent=x.tot?'약 '+man(x.tot):'가격 모으는 중';
+ $('jp').textContent=x.tot?'3개월분 약 '+man(x.tot):'가격 모으는 중';
  const k=kor();let v='',cls='';
  if(k&&k.min&&x.tot){const lo=k.min*3,hi=(k.max||k.min)*3;
-  if(hi<x.tot){v=`한국에서 사는 게 ${man(x.tot-hi)} 이상 쌉니다`;cls='bad'}else if(lo>x.tot){v=`한국보다 ${man(lo-x.tot)} 이상 쌉니다`;cls='good'}else v='한국 가격과 비슷합니다';
+  if(hi<x.tot){v=`3개월분 기준 한국에서 사는 게 ${man(x.tot-hi)} 이상 쌉니다`;cls='bad'}else if(lo>x.tot){v=`3개월분 기준 한국보다 ${man(lo-x.tot)} 이상 쌉니다`;cls='good'}else v='3개월분 기준 한국 가격과 비슷합니다';
   $('kr').textContent=`${drug==='zepbound'?'한국엔 젭바운드가 없습니다. 같은 성분인 마운자로 ':'한국 약국 '+DRUG[drug]+' '}${dose}mg 3개월분${k.label?' 평균':''}은 ${man(lo)}${hi>lo?'에서 '+man(hi):''}입니다.`}else $('kr').textContent='';
  $('verdict').textContent=v;$('verdict').className='verdict '+cls;return{x,f,manual}}
 function render(){const {x,f,manual}=heroPart();const c=clinic();
@@ -237,7 +237,7 @@ function renderCal(){const box=$('cal');if(!D.length){box.innerHTML='';return}
  const [Y,Mo]=calM.split('-').map(Number),first=new Date(Date.UTC(Y,Mo-1,1)).getUTCDay(),nd=new Date(Date.UTC(Y,Mo,0)).getUTCDate(),mi=M.indexOf(calM);
  let g=['일','월','화','수','목','금','토'].map(w=>`<div class="w">${w}</div>`).join('')+'<div></div>'.repeat(first);
  for(let d=1;d<=nd;d++){const a=`${calM}-${String(d).padStart(2,'0')}`,v=by[a];
-  g+=v?`<button class="d${v===lo?' lo':''}${a===d1?' on':''}" data-a="${a}" aria-pressed="${a===d1}" aria-label="${Mo}월 ${d}일 출발 ${man(v)}">${d}<span>${Math.round(v/1e4)}만</span></button>`:`<button class="d" disabled>${d}<span>&nbsp;</span></button>`}
+  g+=v?`<button class="d${v===lo?' lo':''}${a===d1?' on':''}" data-a="${a}" aria-pressed="${a===d1}" aria-label="${Mo}월 ${d}일 출발 3개월분 총비용 ${man(v)}">${d}<span>${Math.round(v/1e4)}만</span></button>`:`<button class="d" disabled>${d}<span>&nbsp;</span></button>`}
  box.innerHTML=`<div class="mh"><button id="cp" aria-label="이전 달" ${mi>0?'':'disabled'}>‹</button><b>${Y}년 ${Mo}월</b><button id="cn" aria-label="다음 달" ${mi<M.length-1?'':'disabled'}>›</button></div><div class="g">${g}</div>`;
  $('cp').onclick=()=>{calM=M[mi-1];renderCal()};$('cn').onclick=()=>{calM=M[mi+1];renderCal()};
  box.querySelectorAll('.d[data-a]').forEach(b=>b.onclick=()=>{d1=b.dataset.a;calM=d1.slice(0,7);$('manual').value='';render()})}
@@ -246,7 +246,7 @@ function renderChart(){D=days();const box=$('chart');
  const vs=D.map(x=>x.v),lo=Math.min(...vs),hi=Math.max(...vs);const L=D.find(x=>x.v===lo),H=D.find(x=>x.v===hi);
  const W7=['일','월','화','수','목','금','토'],acc={};D.forEach(x=>{const w=new Date(x.a+'T00:00:00Z').getUTCDay();(acc[w]=acc[w]||[]).push(x.v)});
  const bw=Object.entries(acc).map(([w,a])=>[+w,a.reduce((s,n)=>s+n,0)/a.length]).sort((a,b)=>a[1]-b[1])[0];
- $('chsum').textContent=`${sd(L.a)} 출발이 가장 싸고 ${sd(H.a)} 출발보다 ${man(hi-lo)} 덜 듭니다. 요일로는 ${W7[bw[0]]}요일 출발이 평균 가장 쌉니다.`;
+ $('chsum').textContent=`날짜 아래 숫자는 항공권·숙박·약 3개월분까지 다 더한 총비용입니다. ${sd(L.a)} 출발이 가장 싸고 ${sd(H.a)} 출발보다 ${man(hi-lo)} 덜 듭니다. 요일로는 ${W7[bw[0]]}요일 출발이 평균 가장 쌉니다.`;
  const n=D.length,W=n*12,Hh=150,base=lo*0.7,y=v=>Hh*(1-(v-base)/(hi-base))*0.85+8;
  let s=`<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="출발일별 총액, 끌어서 날짜 고르기">`;
  D.forEach((x,i)=>{const sel=x.a===d1;const c=sel?'var(--ink)':x.v===lo?'var(--good)':'var(--bar)';const yy=y(x.v);s+=`<rect x="${i*12+2}" y="${yy}" width="8" height="${Hh-yy}" rx="3" fill="${c}"/>`});
