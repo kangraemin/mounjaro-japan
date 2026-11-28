@@ -89,6 +89,17 @@ a{color:inherit}
 .mk{position:relative;width:36px;height:44px;cursor:pointer}.mk-c{width:40px;height:40px}.mk .fc{border-radius:50%;overflow:hidden;border:2px solid #fff;box-sizing:border-box;background:#E5E8EB;box-shadow:0 2px 8px rgba(27,29,31,.25)}.mk .fc img{width:100%;height:100%;object-fit:cover;display:block}.mk .tl{position:absolute;left:12px;top:34px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #fff}.mk .bd{position:absolute;top:-4px;right:-8px;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#1B1D1F;color:#fff;border:2px solid #fff;font:700 11px/16px sans-serif;text-align:center}
 .leaflet-container{font:inherit}
 #foodstatic h3{font-size:15px;margin:14px 0 4px}#foodstatic ul{padding-left:18px;color:var(--sub);font-size:15px;margin:0}#foodstatic li{margin:4px 0}#foodstatic a{color:var(--ink)}
+.fl a{display:block;padding:18px 0}
+.fl .hd2{display:flex;gap:12px;align-items:flex-start}
+.fl .th{width:128px;height:72px}
+.fl .n{white-space:normal;font-size:17px;font-weight:700}
+.fl .cat{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:14px;margin-top:2px}
+.fl .rc{font-weight:600;color:#1a6fd6;background:#eaf3ff;border-radius:4px;padding:1px 6px;font-size:13px}
+.fl .say{display:block;-webkit-line-clamp:unset;margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
+.fl .kv{margin:8px 0 0;font-size:14px}
+.fl .kv div{display:flex;gap:10px;margin-top:3px}
+.fl .kv dt{flex:none;width:64px;color:var(--sub)}
+.fl .kv dd{margin:0;min-width:0}
 </style>
 </head>
 <body>
@@ -137,7 +148,7 @@ a{color:inherit}
 
 <section class="group" id="eat">
  <h2 id="eattitle">병원 근처 유튜버 맛집</h2>
- <ul class="hint"><li>진료 받으러 간 김에 들를 만한 곳입니다.</li><li>유튜버가 실제로 가서 먹은 가게만 찍었습니다.</li><li>얼굴 사진은 그 유튜버가 다녀간 맛집이고, 검은 점은 병원입니다.</li><li>지도를 누르면 먹맵에서 크게 볼 수 있습니다.</li></ul>
+ <ul class="hint"><li>진료 받으러 간 김에 들를 만한 곳입니다.</li><li>유튜버가 실제로 가서 먹은 가게만 찍었습니다.</li><li>얼굴 사진은 그 유튜버가 다녀간 맛집이고, 검은 점은 병원입니다.</li><li>지도를 누르면 그 자리가 먹맵에서 열립니다.</li></ul>
  <div class="chips" id="places"></div>
  <div class="fm" id="fmap"></div>
  <ul class="fl" id="foods"></ul>
@@ -275,7 +286,7 @@ async function initFood(){FD=await j('data/food.json');if(!FD||!window.L){$('eat
  FM=L.map('fmap',{dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,scrollWheelZoom:false,zoomControl:false}).setView([35.68,139.75],14);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(FM);
  FL=L.layerGroup().addTo(FM);SL=L.layerGroup().addTo(FM);FM.on('zoomend',drawShops);
- const go=document.createElement('a');go.id='fmapgo';go.target='_blank';go.rel='noopener';go.innerHTML='<span>먹맵에서 크게 보기 ›</span>';$('fmap').appendChild(go);
+ const fm=$('fmap'),go=document.createElement('a');go.id='fmapgo';go.target='_blank';go.rel='noopener';go.setAttribute('aria-label','먹맵 지도에서 이 위치 열기');go.addEventListener('click',e=>{const r=fm.getBoundingClientRect(),ll=FM.containerPointToLatLng([e.clientX-r.left,e.clientY-r.top]);go.href=`https://mukmap.kr/?at=${ll.lat.toFixed(5)},${ll.lng.toFixed(5)}&z=${Math.max(15,FM.getZoom()+1)}`});const wr=document.createElement('div');wr.style.position='relative';fm.parentNode.insertBefore(wr,fm);wr.appendChild(fm);wr.appendChild(go);
  FM.on('moveend',()=>{const c=FM.getCenter();go.href=`https://mukmap.kr/?at=${c.lat.toFixed(5)},${c.lng.toFixed(5)}&z=${Math.max(13,FM.getZoom())}`});renderFood()}
 function goPlace(id){place=id;const P=placesHere(),cur=P.find(p=>p.id===id);if(!cur)return;
  $('places').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===id);if(b.dataset.p===id){const P0=$('places'),l=b.offsetLeft-P0.offsetLeft;if(l<P0.scrollLeft||l+b.offsetWidth>P0.scrollLeft+P0.clientWidth)P0.scrollTo({left:Math.max(0,l-8),behavior:'smooth'})}});
@@ -294,7 +305,7 @@ function renderFood(){if(!FM)return;const P=placesHere();if(!P.length){$('eat').
  const KO=x=>x.yt.some(y=>/[가-힣]/.test(y));
  const L2=[...all.keys()].sort((a,b)=>{const A=FD.shops[a],B=FD.shops[b];return ((!!B.solo)-(!!A.solo))||(KO(B)-KO(A))||((B.rec==='강추')-(A.rec==='강추'))||all.get(a).m-all.get(b).m}).slice(0,10);
  $('foods').innerHTML=L2.map(id=>{const s=FD.shops[id],o=all.get(id);const w=Math.max(1,Math.round(o.m/80));const say=s.vd||s.line||'';
-  return `<li><a href="https://mukmap.kr/restaurant/${s.id}" target="_blank" rel="noopener">${s.v?`<img class="th" src="https://i.ytimg.com/vi/${esc(s.v)}/mqdefault.jpg" alt="${esc(s.n)} 유튜브 영상 장면" loading="lazy" width="112" height="63">`:''}<span class="tx"><span class="n">${esc(s.n)}</span>${say?`<span class="say">${esc(say)}</span>`:''}<span class="d">${esc(o.at)}에서 걸어서 ${w}분, ${esc(s.yt[0]||'')}${s.yt.length>1?` 외 ${s.yt.length-1}명`:''}</span></span></a></li>`}).join('');
+  return `<li><a href="https://mukmap.kr/restaurant/${s.id}" target="_blank" rel="noopener"><div class="hd2"><img class="th" src="https://i.ytimg.com/vi/${esc(s.v)}/mqdefault.jpg" alt="${esc(s.n)} 유튜브 영상 장면" loading="lazy" width="128" height="72"><span class="tx"><span class="n">${esc(s.n)}</span><span class="cat">${esc(s.cat||'')}</span><span class="who"><img src="${esc(s.f)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="wn">${esc(s.yt.join(', '))}</span></span></span></div>${say?`<p class="say">“${esc(say)}”</p>`:''}<dl class="kv">${s.best?`<div><dt>추천 메뉴</dt><dd>${esc(s.best)}</dd></div>`:''}${s.price?`<div><dt>가격</dt><dd>${esc(s.price)}</dd></div>`:''}<div><dt>거리</dt><dd>${esc(o.at)}에서 걸어서&nbsp;${w}분</dd></div></dl></a></li>`}).join('');
  const c0=P[0];$('mukmap2').href=`https://mukmap.kr/?at=${c0.lat},${c0.lng}&z=13`;$('mukmap2').textContent=`먹맵 지도에서 ${NAME[city]} 맛집 더 보기`;document.querySelectorAll('#foodstatic details').forEach(d=>d.style.display=d.dataset.city===city?'':'none')}
 
 load().then(initFood);
