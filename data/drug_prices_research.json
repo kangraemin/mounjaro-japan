@@ -1,0 +1,1502 @@
+{
+ "_meta": {
+  "checked": "2026-11-28",
+  "rule": "공식 클리닉 페이지만. yen=세금 포함. weeks=그 가격이 덮는 주 수(4=4펜). 묶음만 있으면 pack 가격 그대로+weeks",
+  "doses": {
+   "tirzepatide": [
+    "2.5",
+    "5",
+    "7.5",
+    "10",
+    "12.5",
+    "15"
+   ],
+   "wegovy": [
+    "0.25",
+    "0.5",
+    "1.0",
+    "1.7",
+    "2.4"
+   ]
+  }
+ },
+ "korean-minyoung-ginza": {
+  "url": "https://korea-m.clinic/ko-mounjaro/",
+  "mounjaro": {
+   "offered": "재고 있을 때만",
+   "2.5": {
+    "yen": 8000,
+    "weeks": 4,
+    "src": "https://korea-m.clinic/ko-mounjaro/",
+    "quote": "마운자로 가격 재고가 있을 때만 … 2.5mg 처음 시작 1주분 ¥2,000 … ¥8,000 세금 별도 ¥7,273"
+   },
+   "5": {
+    "yen": 14000,
+    "weeks": 4,
+    "src": "https://korea-m.clinic/ko-mounjaro/",
+    "quote": "5mg 1주분 ¥3,500 … ¥14,000 세금 별도 ¥12,727"
+   },
+   "7.5": {
+    "yen": 22000,
+    "weeks": 4,
+    "src": "https://korea-m.clinic/ko-mounjaro/",
+    "quote": "7.5mg 1주분 ¥5,500 … ¥22,000 세금 별도 ¥20,000"
+   },
+   "packs": [
+    {
+     "desc": "2개월(8주)분",
+     "2.5": 15000,
+     "5": 27000,
+     "7.5": 43000,
+     "weeks": 8,
+     "quote": "2개월(8주)분 약값 2.5mg ¥15,000·5mg ¥27,000·7.5mg ¥43,000"
+    },
+    {
+     "desc": "3개월(12주)분, 영문 처방 서류 ¥5,500 포함",
+     "2.5": 28000,
+     "5": 46000,
+     "7.5": 70000,
+     "weeks": 12,
+     "quote": "3개월(12주)분 2.5mg ¥28,000·5mg ¥46,000·7.5mg ¥70,000(세금·영문 처방 서류 포함, 진찰료 무료)",
+     "jpOnly": {
+      "2.5": 22500,
+      "5": 40500,
+      "7.5": 64500
+     }
+    },
+    {
+     "desc": "스타터 3개월 세트 2.5mg 4개+5mg 8개",
+     "yen": 34800,
+     "weeks": 12
+    }
+   ],
+   "10+": "10mg 이상은 사용 이력을 확인한 후 진찰 시 안내 (가격 미공개)"
+  },
+  "zepbound": {
+   "offered": "우선 처방",
+   "2.5": {
+    "yen": 13300,
+    "weeks": 4,
+    "src": "https://korea-m.clinic/ko-mounjaro/",
+    "quote": "젭바운드: 1개월(4주)분 2.5mg ¥13,300·5mg ¥23,400·7.5mg ¥32,600"
+   },
+   "5": {
+    "yen": 23400,
+    "weeks": 4,
+    "src": "https://korea-m.clinic/ko-mounjaro/",
+    "quote": "5mg 1개월 1주분 ¥5,850 세금 별도 ¥5,318 ¥23,400"
+   },
+   "7.5": {
+    "yen": 32600,
+    "weeks": 4,
+    "src": "https://korea-m.clinic/ko-mounjaro/",
+    "quote": "7.5mg 1개월 1주분 ¥8,150 … ¥32,600 세금 별도 ¥29,636"
+   },
+   "packs": [
+    {
+     "desc": "3개월(12주)분",
+     "2.5": 38400,
+     "5": 68600,
+     "7.5": 96200,
+     "weeks": 12
+    },
+    {
+     "desc": "6개월(24주)분",
+     "2.5": 73700,
+     "5": 134100,
+     "7.5": 182700,
+     "weeks": 24,
+     "quote": "6개월(24주)분 2.5mg ¥73,700·5mg ¥134,100·7.5mg ¥182,700(세금 포함 약값. 진찰료 무료. 영문 처방 서류 ¥5,500 별도)"
+    }
+   ],
+   "10+": "10mg 이상 가격 미공개"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "페이지에 위고비 언급 없음"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "진찰료(초진·재진)는 무료",
+   "priceBasis": "약값만(세금 포함), 4개=4주분",
+   "extra": "영문 처방 서류 ¥5,500(한국 반입 시), 호텔 냉장 배송 ¥5,500(시뮬레이터 표기)이나 11/27부터 배송 신규 접수 중단",
+   "notice": "2026년 11월 27일부터 젭바운드 우선 처방 · 마운자로는 재고와 진찰 결과에 따라 결정. 견적은 진료 후 따로. clinics.json의 13,300/23,400/32,600은 젭바운드 값이고 마운자로는 8,000/14,000/22,000"
+  }
+ },
+ "hiro-clinic": {
+  "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 17600,
+    "weeks": 4,
+    "perPen": 4400,
+    "src": "https://www.hiro-clinic.or.jp/diet/price/",
+    "quote": "マンジャロ 注射・週1回 通常価格 送料1,650円 … 2.5mg 4,400円 (1本)"
+   },
+   "5": {
+    "yen": 25920,
+    "weeks": 4,
+    "perPen": 6480,
+    "src": "https://www.hiro-clinic.or.jp/diet/price/",
+    "quote": "5mg 6,480円 (1本)"
+   },
+   "7.5": {
+    "yen": 35200,
+    "weeks": 4,
+    "perPen": 8800,
+    "src": "https://www.hiro-clinic.or.jp/diet/price/",
+    "quote": "7.5mg 8,800円 (1本)"
+   },
+   "10": {
+    "yen": 43600,
+    "weeks": 4,
+    "perPen": 10900,
+    "src": "https://www.hiro-clinic.or.jp/diet/price/",
+    "quote": "10mg 10,900円 (1本)"
+   },
+   "12.5": null,
+   "15": null
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "가격표(일본어·한국어)에 ゼップバウンド 없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "가격표에 ウゴービ 없음"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "診察料は 初診・再診とも0円 です。",
+   "priceBasis": "1펜 가격만 게시 → yen=1펜×4(계산값)",
+   "delivery": "通常価格 送料1,650円 / おとくな定期便 送料660円",
+   "notice": "【マンジャロ7.5mg・10mgをご希望の方へ】 マンジャロ7.5mg・10mgはクリニックに在庫がない場合がございます。"
+  }
+ },
+ "hiro-clinic-hakata": {
+  "sameAs": "hiro-clinic",
+  "url": "https://www.hiro-clinic.or.jp/diet/price/",
+  "notes": {
+   "priceBasis": "히로클리닉 전국 공통 가격표(같은 페이지). 마운자로만, 젭바운드·위고비 없음"
+  }
+ },
+ "tokyo-silk": {
+  "url": "https://tokyosilkclinic.com/menu/909/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 9980,
+    "weeks": 4,
+    "src": "https://tokyosilkclinic.com/menu/909/",
+    "quote": "オンライン処方 マンジャロ 1ヶ月分処方 2.5mg 4本 ￥9,980"
+   },
+   "5": {
+    "yen": 15980,
+    "weeks": 4,
+    "src": "https://tokyosilkclinic.com/menu/909/",
+    "quote": "5mg 4本 ￥15,980"
+   },
+   "7.5": {
+    "yen": 23980,
+    "weeks": 4,
+    "src": "https://tokyosilkclinic.com/menu/909/",
+    "quote": "7.5mg 4本 ￥23,980"
+   },
+   "10": {
+    "yen": 29500,
+    "weeks": 4,
+    "src": "https://tokyosilkclinic.com/menu/909/",
+    "quote": "10mg 4本 ￥29,500"
+   },
+   "12.5": {
+    "yen": 35000,
+    "weeks": 4,
+    "src": "https://tokyosilkclinic.com/menu/909/",
+    "quote": "12.5mg 4本 ￥35,000"
+   },
+   "15": {
+    "yen": 44000,
+    "weeks": 4,
+    "src": "https://tokyosilkclinic.com/menu/909/",
+    "quote": "15mg 4本 ￥44,000 ※診察料送料込みの料金になります"
+   },
+   "tiers": {
+    "online_2to5months_per4": {
+     "2.5": 8980,
+     "5": 14980,
+     "7.5": 22980,
+     "10": 28500,
+     "12.5": 34000,
+     "15": 43000
+    },
+    "online_6months_per4": {
+     "2.5": 7280,
+     "5": 13190,
+     "7.5": 20320,
+     "10": 26380,
+     "12.5": 33000,
+     "15": 40640
+    },
+    "innai_1month": {
+     "2.5": 8000,
+     "5": 14000,
+     "7.5": 22000,
+     "10": 28000,
+     "12.5": 34000,
+     "15": 42000,
+     "quote": "院内処方 マンジャロ 1ヶ月分処方 2.5mg 4本 ￥8,000 … 15mg 4本 ￥42,000"
+    },
+    "innai_2to5months_per4": {
+     "2.5": 7500,
+     "5": 13500,
+     "7.5": 21500,
+     "10": 27000,
+     "12.5": 33000,
+     "15": 41000
+    },
+    "innai_6months_per4": {
+     "2.5": 7000,
+     "5": 13000,
+     "7.5": 19900,
+     "10": 26000,
+     "12.5": 32000
+    }
+   }
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "메뉴 페이지에 ゼップバウンド 없음(マンジャロ・リベルサスのみ取扱)"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "ウゴービ 없음"
+  },
+  "notes": {
+   "consultYen": "온라인 가격에 포함",
+   "consultQuote": "※診察料送料込みの料金になります(オンライン処方)",
+   "priceBasis": "4本=1ヶ月分, 세금 포함 표기 없음(일본 소비자 표시 관행상 세금 포함으로 보이나 페이지에 '税込' 문구는 미확인)",
+   "notice": "품절·젭바운드 공지 없음"
+  }
+ },
+ "japannet-ginza": {
+  "url": "https://japannetclinic.com/",
+  "mounjaro": {
+   "offered": true,
+   "packOnly": true,
+   "2.5": {
+    "yen": 34584,
+    "weeks": 12,
+    "src": "https://japannetclinic.com/",
+    "quote": "마운자로 3개월 기준 요금 3개월 = 12펜 … 2.5mg ¥34,584",
+    "per4wk": 11528,
+    "per4wkQuote": "2.5 mg ¥10,480 /월 부가세포함 ¥11,528 / 월 총액 ¥31,440"
+   },
+   "5": {
+    "yen": 66891,
+    "weeks": 12,
+    "src": "https://japannetclinic.com/",
+    "quote": "5mg ¥66,891",
+    "per4wk": 22297
+   },
+   "7.5": {
+    "yen": 99924,
+    "weeks": 12,
+    "src": "https://japannetclinic.com/",
+    "quote": "7.5mg ¥99,924",
+    "per4wk": 33308
+   },
+   "10": {
+    "yen": 133232,
+    "weeks": 12,
+    "src": "https://japannetclinic.com/",
+    "quote": "10mg ¥133,232",
+    "per4wk": 44411,
+    "stock": "10mg 현장 수령분은 현재 품절입니다. 11월 30일 재입고 예정이며, 온라인 예약은 가능합니다."
+   },
+   "12.5": {
+    "yen": 166540,
+    "weeks": 12,
+    "src": "https://japannetclinic.com/",
+    "quote": "12.5mg ¥166,540",
+    "per4wk": 55513
+   },
+   "15": {
+    "yen": 200673,
+    "weeks": 12,
+    "src": "https://japannetclinic.com/",
+    "quote": "15mg ¥200,673",
+    "per4wk": 66891,
+    "warn": "월별 플랜 표의 15mg 줄(¥60,810/월·부가세포함 ¥66,891)은 5mg 3개월 총액과 같은 숫자라 표 오류로 보임. 하단 문구는 '취급 용량은 2.5·5·7.5·10·12.5mg 다섯 종류'라 15mg 취급 자체가 모순"
+   },
+   "packs": [
+    {
+     "desc": "6개월분 한번에, 부가세포함 월액",
+     "2.5": 10978,
+     "5": 20548,
+     "7.5": 29370,
+     "10": 39160,
+     "12.5": 48950,
+     "weeks": 4,
+     "note": "6개월 총액=월액×6"
+    },
+    {
+     "desc": "12개월분 한번에, 부가세포함 월액",
+     "2.5": 10428,
+     "5": 19514,
+     "7.5": 27896,
+     "10": 37195,
+     "12.5": 46493,
+     "weeks": 4
+    }
+   ]
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "'동일 성분 젭바운드가 2023년 미국 FDA에서 비만증 치료제로 승인' 설명만, 판매 없음. 신청 폼 약 선택지는 마운자로·리벨서스뿐"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "위고비 언급 없음"
+  },
+  "notes": {
+   "consultYen": 3630,
+   "consultQuote": "초진료: 세전 ¥3,300 / 세금 포함 ¥3,630",
+   "priceBasis": "3개월(12펜) 묶음이 최소 단위. 1개월=4펜이라 per4wk는 '월' 표기값(부가세포함)",
+   "extra": "영문처방전 ¥7,370, 호텔배송비 ¥3,300, 재진료 ¥1,500/회(세전)",
+   "notice": "마운자로 재고 안내: 2.5·5·7.5·12.5·15mg 재고 있음 / 10mg 현장 수령분 품절(11/30 재입고 예정)"
+  }
+ },
+ "hani-clinic": {
+  "url": "https://hani-clinic.com/pricing",
+  "mounjaro": {
+   "offered": true,
+   "currency": "KRW 표기, 엔화 결제(1원=0.106엔 환산)",
+   "2.5": {
+    "yen": 19822,
+    "weeks": 4.29,
+    "krw": 187000,
+    "derived": true,
+    "src": "https://hani-clinic.com/pricing",
+    "quote": "2.5mg 30일분 ₩187,000 (＊결제는 일본 엔화 … 1원 = 0.106엔)",
+    "packs": [
+     {
+      "days": 30,
+      "krw": 187000,
+      "yenDerived": 19822
+     },
+     {
+      "days": 60,
+      "krw": 366000,
+      "yenDerived": 38796
+     },
+     {
+      "days": 90,
+      "krw": 636000,
+      "yenDerived": 67416
+     },
+     {
+      "days": 180,
+      "krw": 1056000,
+      "yenDerived": 111936
+     }
+    ]
+   },
+   "5": {
+    "yen": 69748,
+    "weeks": 8.57,
+    "krw": 658000,
+    "derived": true,
+    "src": "https://hani-clinic.com/pricing",
+    "quote": "5mg 60일분 ₩658,000 (＊결제는 일본 엔화 … 1원 = 0.106엔)",
+    "packs": [
+     {
+      "days": 60,
+      "krw": 658000,
+      "yenDerived": 69748
+     },
+     {
+      "days": 90,
+      "krw": 1145000,
+      "yenDerived": 121370
+     },
+     {
+      "days": 180,
+      "krw": 1900000,
+      "yenDerived": 201400
+     }
+    ]
+   },
+   "7.5": {
+    "yen": 98792,
+    "weeks": 8.57,
+    "krw": 932000,
+    "derived": true,
+    "src": "https://hani-clinic.com/pricing",
+    "quote": "7.5mg 60일분 ₩932,000 (＊결제는 일본 엔화 … 1원 = 0.106엔)",
+    "packs": [
+     {
+      "days": 60,
+      "krw": 932000,
+      "yenDerived": 98792
+     },
+     {
+      "days": 90,
+      "krw": 1622000,
+      "yenDerived": 171932
+     },
+     {
+      "days": 180,
+      "krw": 2692000,
+      "yenDerived": 285352
+     }
+    ]
+   },
+   "10": {
+    "yen": 124020,
+    "weeks": 8.57,
+    "krw": 1170000,
+    "derived": true,
+    "src": "https://hani-clinic.com/pricing",
+    "quote": "10mg 60일분 ₩1,170,000 (＊결제는 일본 엔화 … 1원 = 0.106엔)",
+    "packs": [
+     {
+      "days": 60,
+      "krw": 1170000,
+      "yenDerived": 124020
+     },
+     {
+      "days": 90,
+      "krw": 2035000,
+      "yenDerived": 215710
+     },
+     {
+      "days": 180,
+      "krw": 3378000,
+      "yenDerived": 358068
+     }
+    ]
+   },
+   "12.5": null,
+   "15": null
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "요금표·홈에 젭바운드 없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "위고비 없음"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "초진비, 재진비, 배송비, 세금이 포함된 가격이며, 추가 금액은 없어요.",
+   "priceBasis": "30일분은 2.5mg만. 5mg 이상은 60일분이 최소(4주 단가 아님 — 60일=8.57주). 엔화는 표기 환산율로 계산한 값",
+   "notice": "품절·젭바운드 공지 없음"
+  }
+ },
+ "fontana-fukuoka": {
+  "url": "https://fontana-clinic.jp/kr/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 15800,
+    "weeks": 4,
+    "src": "https://fontana-clinic.jp/kr/",
+    "quote": "마운자로 가격표 (부가세 포함) … 2.5mg ¥15,800 (1개월분) · 3개월 ¥46,200 · 6개월 ¥90,000",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 46200
+     },
+     {
+      "weeks": 24,
+      "yen": 90000
+     }
+    ]
+   },
+   "5": {
+    "yen": 25400,
+    "weeks": 4,
+    "src": "https://fontana-clinic.jp/kr/",
+    "quote": "마운자로 가격표 (부가세 포함) … 5mg ¥25,400 (1개월분) · 3개월 ¥72,000 · 6개월 ¥141,000",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 72000
+     },
+     {
+      "weeks": 24,
+      "yen": 141000
+     }
+    ]
+   },
+   "7.5": {
+    "yen": 40600,
+    "weeks": 4,
+    "src": "https://fontana-clinic.jp/kr/",
+    "quote": "마운자로 가격표 (부가세 포함) … 7.5mg ¥40,600 (1개월분) · 3개월 ¥116,100 · 6개월 ¥231,000",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 116100
+     },
+     {
+      "weeks": 24,
+      "yen": 231000
+     }
+    ]
+   },
+   "10": {
+    "yen": 48900,
+    "weeks": 4,
+    "src": "https://fontana-clinic.jp/kr/",
+    "quote": "마운자로 가격표 (부가세 포함) … 10mg ¥48,900 (1개월분) · 3개월 ¥139,500 · 6개월 ¥278,400",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 139500
+     },
+     {
+      "weeks": 24,
+      "yen": 278400
+     }
+    ]
+   },
+   "12.5": {
+    "yen": 60000,
+    "weeks": 4,
+    "src": "https://fontana-clinic.jp/kr/",
+    "quote": "마운자로 가격표 (부가세 포함) … 12.5mg ¥60,000 (1개월분) · 3개월 ¥171,000 · 6개월 ¥336,000",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 171000
+     },
+     {
+      "weeks": 24,
+      "yen": 336000
+     }
+    ]
+   },
+   "15": {
+    "yen": 68300,
+    "weeks": 4,
+    "src": "https://fontana-clinic.jp/kr/",
+    "quote": "마운자로 가격표 (부가세 포함) … 15mg ¥68,300 (1개월분) · 3개월 ¥193,500 · 6개월 ¥384,000",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 193500
+     },
+     {
+      "weeks": 24,
+      "yen": 384000
+     }
+    ]
+   }
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "한국어 페이지·일본어 가격표(https://fontana-clinic.jp/price/)에 ゼップバウンド 없음"
+  },
+  "wegovy": {
+   "offered": "미확인",
+   "note": "가격표에 위고비 없음. 칼럼 제목 '일본 마운자로·위고비 FAQ 100가지'만 있음"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "초진료·재진료 무료",
+   "priceBasis": "※ 모든 가격은 부가세 포함입니다. 1개월분은 4펜 기준입니다.",
+   "extra": "clinics.json의 '온라인 진료 시 배송·처방전 비용 2,500엔'은 현재 /kr/ 페이지에서 문구 확인 안 됨",
+   "notice": "품절·젭바운드 공지 없음. 5mg 표기는 '5.0mg'"
+  }
+ },
+ "kabukuri": {
+  "url": "https://kabukuri-cl.com/g8v0ca/",
+  "tirzepatideUnbranded": {
+   "brand": "페이지에 상품명(マンジャロ/ゼップバウンド) 표기 없음 — 'GIP/GLP-1 수용체 작용제, 주 1회, 2.5mg~15mg'만 적힘(=티르제파타이드)",
+   "2.5": {
+    "yen": 11980,
+    "weeks": 4,
+    "src": "https://kabukuri-cl.com/g8v0ca/",
+    "quote": "2.5mg 4개 1개월분 11,980엔",
+    "packs": [
+     {
+      "weeks": 8,
+      "yen": 23480
+     },
+     {
+      "weeks": 12,
+      "yen": 31980
+     }
+    ]
+   },
+   "5": {
+    "yen": 22480,
+    "weeks": 4,
+    "src": "https://kabukuri-cl.com/g8v0ca/",
+    "quote": "5mg 4개 1개월분 22,480엔",
+    "packs": [
+     {
+      "weeks": 8,
+      "yen": 44580
+     },
+     {
+      "weeks": 12,
+      "yen": 62880
+     }
+    ]
+   },
+   "7.5": {
+    "yen": 31980,
+    "weeks": 4,
+    "src": "https://kabukuri-cl.com/g8v0ca/",
+    "quote": "7.5mg 4개 1개월분 31,980엔",
+    "packs": [
+     {
+      "weeks": 8,
+      "yen": 61980
+     },
+     {
+      "weeks": 12,
+      "yen": 89880
+     }
+    ]
+   },
+   "10": {
+    "yen": 42280,
+    "weeks": 4,
+    "src": "https://kabukuri-cl.com/g8v0ca/",
+    "quote": "10mg 4개 1개월분 42,280엔",
+    "packs": [
+     {
+      "weeks": 8,
+      "yen": 77980
+     },
+     {
+      "weeks": 12,
+      "yen": 105980
+     }
+    ]
+   },
+   "12.5": {
+    "yen": 49780,
+    "weeks": 4,
+    "src": "https://kabukuri-cl.com/g8v0ca/",
+    "quote": "12.5mg 4개 1개월분 49,780엔",
+    "packs": [
+     {
+      "weeks": 8,
+      "yen": 91680
+     },
+     {
+      "weeks": 12,
+      "yen": 124580
+     }
+    ]
+   },
+   "15": {
+    "yen": 55580,
+    "weeks": 4,
+    "src": "https://kabukuri-cl.com/g8v0ca/",
+    "quote": "용량별 1개월(4개)당 표준 비용: … 15mg 55,580엔(모두 세금 포함)",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 151800,
+      "note": "15mg 12개는 '표준 비용 11,980엔~151,800엔' 상한값에서 추정(탭 렌더 미확인)"
+     }
+    ]
+   }
+  },
+  "mounjaro": {
+   "offered": "브랜드 미표기",
+   "note": "가격은 tirzepatideUnbranded 참고. 마운자로인지 젭바운드인지 페이지에서 확인 불가"
+  },
+  "zepbound": {
+   "offered": "브랜드 미표기"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "없음"
+  },
+  "notes": {
+   "consultYen": "포함",
+   "consultQuote": "진찰료·약값·배송비가 모두 포함된 가격입니다(세금 포함)",
+   "priceBasis": "4개=1개월분, 1회 결제",
+   "notice": "쓰시마 히타카쓰 영업소 수령 중단 공지. 품절 공지 없음"
+  }
+ },
+ "mbc-fukuoka": {
+  "url": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 13000,
+    "weeks": 4,
+    "perPen": 3250,
+    "src": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+    "quote": "価格表 2.5mg 1本あたり 3,250円(税込) / 1か月分（4本） 13,000円(税込)"
+   },
+   "5": {
+    "yen": 22000,
+    "weeks": 4,
+    "perPen": 5500,
+    "src": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+    "quote": "価格表 5mg 1本あたり 5,500円(税込) / 1か月分（4本） 22,000円(税込)"
+   },
+   "7.5": {
+    "yen": 32000,
+    "weeks": 4,
+    "perPen": 8000,
+    "src": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+    "quote": "価格表 7.5mg 1本あたり 8,000円(税込) / 1か月分（4本） 32,000円(税込)"
+   },
+   "10": {
+    "yen": 40000,
+    "weeks": 4,
+    "perPen": 10000,
+    "src": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+    "quote": "価格表 10mg 1本あたり 10,000円(税込) / 1か月分（4本） 40,000円(税込)"
+   },
+   "12.5": {
+    "yen": 50000,
+    "weeks": 4,
+    "perPen": 12500,
+    "src": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+    "quote": "価格表 12.5mg 1本あたり 12,500円(税込) / 1か月分（4本） 50,000円(税込)"
+   },
+   "15": {
+    "yen": 65000,
+    "weeks": 4,
+    "perPen": 16250,
+    "src": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
+    "quote": "価格表 15mg 1本あたり 16,250円(税込) / 1か月分（4本） 65,000円(税込)"
+   }
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "GLP-1 메뉴 페이지에 ゼップバウンド 없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "ウゴービ 없음"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "当院では、マンジャロ処方に伴う 診察料は無料 です。",
+   "priceBasis": "1か月分（4本） 税込",
+   "extra": "血液検査 必要時 ￥3,300, 送料別途(クール便), 最大6カ月分",
+   "notice": "clinics.json에 없는 12.5mg 50,000円·15mg 65,000円도 게시됨. 품절 공지 없음"
+  }
+ },
+ "gracia-fukuoka": {
+  "url": "https://gracia-clinic.com/price-fukuoka/3084/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 27500,
+    "weeks": 4,
+    "perPen": 7700,
+    "src": "https://gracia-clinic.com/price-fukuoka/3084/",
+    "quote": "※すべて価格は税込です マンジャロ 2.5mg 1本 ¥7,700 / 1ヶ月分(4本) ¥27,500"
+   },
+   "5": {
+    "yen": 49000,
+    "weeks": 4,
+    "perPen": 13700,
+    "src": "https://gracia-clinic.com/price-fukuoka/3084/",
+    "quote": "※すべて価格は税込です マンジャロ 5mg 1本 ¥13,700 / 1ヶ月分(4本) ¥49,000"
+   },
+   "7.5": {
+    "yen": 61000,
+    "weeks": 4,
+    "perPen": 17000,
+    "src": "https://gracia-clinic.com/price-fukuoka/3084/",
+    "quote": "※すべて価格は税込です マンジャロ 7.5mg 1本 ¥17,000 / 1ヶ月分(4本) ¥61,000"
+   },
+   "10": null,
+   "12.5": null,
+   "15": null
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "福岡院 전체 요금표(https://gracia-clinic.com/price-fukuoka) メディカルダイエット 항목에 ゼップバウンド 없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "전체 요금표에 ウゴービ 없음(リベルサス・サノレックス・カナグル・マンジャロのみ)"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "カウンセリング料 ¥0 / 診察料 ¥0 (福岡院 料金表)",
+   "priceBasis": "1ヶ月分(4本) 税込",
+   "notice": "품절 공지 없음"
+  }
+ },
+ "pertica-ginza": {
+  "url": "https://pertica-c.com/ko/mounjaro.html",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 16800,
+    "weeks": 4,
+    "src": "https://pertica-c.com/ko/mounjaro.html",
+    "quote": "일본 마운자로 가격 (세금 포함 총액) … 2.5mg 내원 3개월분 38,400엔 / 온라인 3개월분 42,800엔 / 내원 1개월분(펜 4개) 16,800엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 38400,
+      "type": "내원"
+     },
+     {
+      "weeks": 12,
+      "yen": 42800,
+      "type": "온라인(초진 2,200+냉장 택배 2,200 포함)"
+     }
+    ]
+   },
+   "5": {
+    "yen": 29800,
+    "weeks": 4,
+    "src": "https://pertica-c.com/ko/mounjaro.html",
+    "quote": "일본 마운자로 가격 (세금 포함 총액) … 5mg 내원 3개월분 68,400엔 / 온라인 3개월분 72,800엔 / 내원 1개월분(펜 4개) 29,800엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 68400,
+      "type": "내원"
+     },
+     {
+      "weeks": 12,
+      "yen": 72800,
+      "type": "온라인(초진 2,200+냉장 택배 2,200 포함)"
+     }
+    ]
+   },
+   "7.5": {
+    "yen": 41800,
+    "weeks": 4,
+    "src": "https://pertica-c.com/ko/mounjaro.html",
+    "quote": "일본 마운자로 가격 (세금 포함 총액) … 7.5mg 내원 3개월분 98,400엔 / 온라인 3개월분 102,800엔 / 내원 1개월분(펜 4개) 41,800엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 98400,
+      "type": "내원"
+     },
+     {
+      "weeks": 12,
+      "yen": 102800,
+      "type": "온라인(초진 2,200+냉장 택배 2,200 포함)"
+     }
+    ]
+   },
+   "10": {
+    "yen": 52800,
+    "weeks": 4,
+    "src": "https://pertica-c.com/ko/mounjaro.html",
+    "quote": "일본 마운자로 가격 (세금 포함 총액) … 10mg 내원 3개월분 125,400엔 / 온라인 3개월분 129,800엔 / 내원 1개월분(펜 4개) 52,800엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 125400,
+      "type": "내원"
+     },
+     {
+      "weeks": 12,
+      "yen": 129800,
+      "type": "온라인(초진 2,200+냉장 택배 2,200 포함)"
+     }
+    ]
+   },
+   "12.5": {
+    "yen": 63800,
+    "weeks": 4,
+    "src": "https://pertica-c.com/ko/mounjaro.html",
+    "quote": "일본 마운자로 가격 (세금 포함 총액) … 12.5mg 내원 3개월분 152,400엔 / 온라인 3개월분 156,800엔 / 내원 1개월분(펜 4개) 63,800엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 152400,
+      "type": "내원"
+     },
+     {
+      "weeks": 12,
+      "yen": 156800,
+      "type": "온라인(초진 2,200+냉장 택배 2,200 포함)"
+     }
+    ]
+   },
+   "15": {
+    "yen": 74800,
+    "weeks": 4,
+    "src": "https://pertica-c.com/ko/mounjaro.html",
+    "quote": "일본 마운자로 가격 (세금 포함 총액) … 15mg 내원 3개월분 179,400엔 / 온라인 3개월분 183,800엔 / 내원 1개월분(펜 4개) 74,800엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 179400,
+      "type": "내원"
+     },
+     {
+      "weeks": 12,
+      "yen": 183800,
+      "type": "온라인(초진 2,200+냉장 택배 2,200 포함)"
+     }
+    ]
+   },
+   "subscription": {
+    "desc": "定期便(일본어 페이지) 2.5mg 월 13,800円 税込・送料無料",
+    "src": "https://pertica-c.com/",
+    "quote": "はじめての 方は 定期便 月 13,800 円 税込・ 送料無料・ 停止OK・ 2.5mgの 場合"
+   },
+   "mixCombo3mo": {
+    "note": "3개월 혼합 세트는 달마다 2.5mg 12,800 / 5mg 22,800 / 7.5mg 32,800 / 10mg 41,800엔으로 계산",
+    "quote": "2.5mg → 5mg → 7.5mg 68,400엔 12,800엔＋22,800엔＋32,800엔"
+   }
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "한국어·일본어 페이지에 ゼップバウンド 없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "없음"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "내원: 진료비 0엔, 위 금액이 총액입니다. 온라인: 초진 진료비 2,200엔 + 냉장 택배비 2,200엔이 포함된 총액입니다.",
+   "priceBasis": "1개월분 = 1회용 펜 4개, 세금 포함",
+   "notice": "'10mg·12.5mg·15mg 고용량도 3개월분(펜 12개) 바로 준비'. clinics.json엔 12.5·15mg 빠져 있음"
+  }
+ },
+ "almond-ichigaya": {
+  "url": "https://almond.clinic/mounjaro-kr/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 16500,
+    "weeks": 4,
+    "src": "https://almond.clinic/mounjaro-kr/",
+    "quote": "마운자로(Mounjaro) 2.5mg 16,500엔 / 월 · 3개월 46,500엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 46500
+     }
+    ]
+   },
+   "5": {
+    "yen": 28000,
+    "weeks": 4,
+    "src": "https://almond.clinic/mounjaro-kr/",
+    "quote": "마운자로(Mounjaro) 5mg 28,000엔 / 월 · 3개월 81,000엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 81000
+     }
+    ]
+   },
+   "7.5": {
+    "yen": 40000,
+    "weeks": 4,
+    "src": "https://almond.clinic/mounjaro-kr/",
+    "quote": "마운자로(Mounjaro) 7.5mg 40,000엔 / 월 · 3개월 117,000엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 117000
+     }
+    ]
+   },
+   "10": {
+    "yen": 49000,
+    "weeks": 4,
+    "src": "https://almond.clinic/mounjaro-kr/",
+    "quote": "마운자로(Mounjaro) 10mg 49,000엔 / 월 · 3개월 144,000엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 144000
+     }
+    ]
+   },
+   "12.5": {
+    "yen": 58000,
+    "weeks": 4,
+    "src": "https://almond.clinic/mounjaro-kr/",
+    "quote": "마운자로(Mounjaro) 12.5mg 58,000엔 / 월 · 3개월 171,000엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 171000
+     }
+    ]
+   },
+   "15": {
+    "yen": 68000,
+    "weeks": 4,
+    "src": "https://almond.clinic/mounjaro-kr/",
+    "quote": "마운자로(Mounjaro) 15mg 68,000엔 / 월 · 3개월 201,000엔",
+    "packs": [
+     {
+      "weeks": 12,
+      "yen": 201000
+     }
+    ]
+   },
+   "packs": [
+    {
+     "desc": "스타터 3개월 2.5mg×4+5mg×8",
+     "yen": 69500,
+     "weeks": 12
+    }
+   ]
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "한국어 마운자로 페이지에 판매 없음(칼럼 링크 '마운자로·젭바운드·위고비·오젬픽의 차이'만)"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "판매 표기 없음(칼럼 언급만)"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "16,500엔 / 월 · 1개월분 (4개) · 진료비: 0엔 (무료) · 표시 가격은 세금 포함 최종 금액입니다",
+   "extra": "온라인 처방 배송비 1,000엔, 영문 처방증명서 3,000엔",
+   "notice": "접수 중 전 용량(2.5~15mg) 재고 있음. clinics.json엔 12.5·15mg 빠져 있음"
+  }
+ },
+ "oshima-shibuya": {
+  "url": "https://shibuya-hifuka.jp/mounjaro/ko/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 9460,
+    "weeks": 4,
+    "src": "https://shibuya-hifuka.jp/mounjaro/ko/",
+    "quote": "마운자로 요금(신가격) 약값(1개월·4개) 2.5mg 2개월째까지 세금 포함 ￥9,460",
+    "from3rdMonthBulk": 6930
+   },
+   "5": {
+    "yen": 24420,
+    "weeks": 4,
+    "src": "https://shibuya-hifuka.jp/mounjaro/ko/",
+    "quote": "마운자로 요금(신가격) 약값(1개월·4개) 5mg 2개월째까지 세금 포함 ￥24,420",
+    "from3rdMonthBulk": 18150
+   },
+   "7.5": {
+    "yen": 27280,
+    "weeks": 4,
+    "src": "https://shibuya-hifuka.jp/mounjaro/ko/",
+    "quote": "마운자로 요금(신가격) 약값(1개월·4개) 7.5mg 세금 포함 ￥27,280"
+   },
+   "10": {
+    "yen": 34980,
+    "weeks": 4,
+    "src": "https://shibuya-hifuka.jp/mounjaro/ko/",
+    "quote": "마운자로 요금(신가격) 약값(1개월·4개) 10mg 세금 포함 ￥34,980"
+   },
+   "12.5": {
+    "yen": 42680,
+    "weeks": 4,
+    "src": "https://shibuya-hifuka.jp/mounjaro/ko/",
+    "quote": "마운자로 요금(신가격) 약값(1개월·4개) 12.5mg 세금 포함 ￥42,680"
+   },
+   "15": {
+    "yen": 50380,
+    "weeks": 4,
+    "src": "https://shibuya-hifuka.jp/mounjaro/ko/",
+    "quote": "마운자로 요금(신가격) 약값(1개월·4개) 15mg 세금 포함 ￥50,380"
+   }
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "'젭바운드와 동일 성분입니다' 설명만, 젭바운드 판매 없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "없음"
+  },
+  "notes": {
+   "consultYen": 1100,
+   "consultQuote": "진찰료 ￥1,000(세금 포함 ￥1,100)",
+   "priceBasis": "약값은 1개월분·4개당, 진찰료·배송료 별도",
+   "extra": "냉장 택배 ￥2,200(세금 포함)",
+   "notice": "2026년 7월 31일~ 가격 개정(인하). 5mg 24,420은 2개월째까지 가격으로 7.5mg 27,280과 차이가 작음(원문 그대로). clinics.json엔 12.5mg 42,680·15mg 50,380 빠져 있음"
+  }
+ },
+ "eastcl-shinjuku": {
+  "url": "https://www.eastcl.com/shinjuku/medical-diet/",
+  "mounjaro": {
+   "offered": true,
+   "brandNote": "가격표 줄 이름은 '注射GIP/GLP-1薬'이고 설명란이 '注射GIP/GLP-1薬（マンジャロ）'",
+   "2.5": {
+    "yen": 19200,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/shinjuku/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 2.5mg 4キット 19,200円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "5": {
+    "yen": 37800,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/shinjuku/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 5mg 4キット 37,800円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "7.5": {
+    "yen": 68200,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/shinjuku/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 7.5mg 4キット 68,200円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "10": {
+    "yen": 97600,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/shinjuku/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 10mg 4キット 97,600円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "12.5": null,
+   "15": null
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "ゼップバウンド 없음"
+  },
+  "wegovy": {
+   "offered": true,
+   "brandNote": "가격표 줄 이름 '注射GLP-1薬', 설명란 '注射GLP-1薬（ウゴービ）'",
+   "0.25": {
+    "yen": 19200,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/shinjuku/medical-diet/",
+    "quote": "注射GLP-1薬 0.25mg 1ヵ月 19,200円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "0.5": {
+    "yen": 37800,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/shinjuku/medical-diet/",
+    "quote": "注射GLP-1薬 0.5mg 1ヵ月 37,800円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "1.0": {
+    "yen": 72040,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/shinjuku/medical-diet/",
+    "quote": "注射GLP-1薬 1.0mg 1ヵ月 72,040円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "1.7": null,
+   "2.4": null,
+   "warn": "0.25·0.5mg 가격이 마운자로 2.5·5mg와 똑같은 숫자(19,200·37,800)로 게시됨 — 원문 그대로. 1.7·2.4mg 미게시"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "診察費0円！ 費用はお薬代のみで治療可能 / ※医師の診察後にお薬の購入がない場合、診察料として3,300円を頂く場合がございます。",
+   "priceBasis": "お薬 約1ヶ月分 価格（税込）, 4キット",
+   "notice": "初回 5,000円 割引. 신주쿠·하카타 같은 가격표. clinics.json엔 10mg 97,600 빠짐"
+  }
+ },
+ "eastcl-hakata": {
+  "url": "https://www.eastcl.com/hakata/medical-diet/",
+  "mounjaro": {
+   "offered": true,
+   "brandNote": "가격표 줄 이름은 '注射GIP/GLP-1薬'이고 설명란이 '注射GIP/GLP-1薬（マンジャロ）'",
+   "2.5": {
+    "yen": 19200,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/hakata/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 2.5mg 4キット 19,200円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "5": {
+    "yen": 37800,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/hakata/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 5mg 4キット 37,800円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "7.5": {
+    "yen": 68200,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/hakata/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 7.5mg 4キット 68,200円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "10": {
+    "yen": 97600,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/hakata/medical-diet/",
+    "quote": "注射GIP/GLP-1薬 10mg 4キット 97,600円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "12.5": null,
+   "15": null
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "ゼップバウンド 없음"
+  },
+  "wegovy": {
+   "offered": true,
+   "brandNote": "가격표 줄 이름 '注射GLP-1薬', 설명란 '注射GLP-1薬（ウゴービ）'",
+   "0.25": {
+    "yen": 19200,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/hakata/medical-diet/",
+    "quote": "注射GLP-1薬 0.25mg 1ヵ月 19,200円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "0.5": {
+    "yen": 37800,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/hakata/medical-diet/",
+    "quote": "注射GLP-1薬 0.5mg 1ヵ月 37,800円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "1.0": {
+    "yen": 72040,
+    "weeks": 4,
+    "src": "https://www.eastcl.com/hakata/medical-diet/",
+    "quote": "注射GLP-1薬 1.0mg 1ヵ月 72,040円 (税込) ※初回の方は定価より5,000円割引適応"
+   },
+   "1.7": null,
+   "2.4": null,
+   "warn": "0.25·0.5mg 가격이 마운자로 2.5·5mg와 똑같은 숫자(19,200·37,800)로 게시됨 — 원문 그대로. 1.7·2.4mg 미게시"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "診察費0円！ 費用はお薬代のみで治療可能 / ※医師の診察後にお薬の購入がない場合、診察料として3,300円を頂く場合がございます。",
+   "priceBasis": "お薬 約1ヶ月分 価格（税込）, 4キット",
+   "notice": "初回 5,000円 割引. 신주쿠·하카타 같은 가격표. clinics.json엔 10mg 97,600 빠짐"
+  }
+ },
+ "mirai-hakata": {
+  "url": "https://miraimedical.com/treatment/online/diet/kr/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 12000,
+    "weeks": 4,
+    "src": "https://miraimedical.com/treatment/online/diet/kr/",
+    "quote": "병원 내 처방 보통(VAT 포함) 마운자로 2.5mg 4펜(1개월분) 12,000円"
+   },
+   "5": {
+    "yen": 22000,
+    "weeks": 4,
+    "src": "https://miraimedical.com/treatment/online/diet/kr/",
+    "quote": "병원 내 처방 보통(VAT 포함) 마운자로 5mg 4펜(1개월분) 22,000円"
+   },
+   "7.5": {
+    "yen": 30000,
+    "weeks": 4,
+    "src": "https://miraimedical.com/treatment/online/diet/kr/",
+    "quote": "병원 내 처방 보통(VAT 포함) 마운자로 7.5mg 4펜(1개월분) 30,000円"
+   },
+   "10": {
+    "yen": 38000,
+    "weeks": 4,
+    "src": "https://miraimedical.com/treatment/online/diet/kr/",
+    "quote": "병원 내 처방 보통(VAT 포함) 마운자로 10mg 4펜(1개월분) 38,000円"
+   },
+   "12.5": {
+    "yen": 46000,
+    "weeks": 4,
+    "src": "https://miraimedical.com/treatment/online/diet/kr/",
+    "quote": "병원 내 처방 보통(VAT 포함) 마운자로 12.5mg 4펜(1개월분) 46,000円"
+   },
+   "15": null
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "없음"
+  },
+  "notes": {
+   "consultYen": 1650,
+   "consultQuote": "초회 상담료 1,650円 / 상담료(2회차 이후) 990円",
+   "extra": "진단서 비용 3,300円(VAT 포함)",
+   "priceBasis": "4펜=1개월분, VAT 포함, 원내 처방",
+   "notice": "clinics.json엔 12.5mg 46,000 빠짐. 품절 공지 없음"
+  }
+ },
+ "modena-tenjin": {
+  "url": "https://modena-clinic.com/mounjaro-kr/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 12500,
+    "weeks": 4,
+    "perPen": 3850,
+    "src": "https://modena-clinic.com/mounjaro-kr/",
+    "quote": "마운자로 2.5mg 4펜(1개월분) ¥12,500(부가세 포함) / 1펜 ¥3,850"
+   },
+   "5": {
+    "yen": 22800,
+    "weeks": 4,
+    "perPen": 6600,
+    "src": "https://modena-clinic.com/mounjaro-kr/",
+    "quote": "마운자로 5mg 4펜(1개월분) ¥22,800(부가세 포함) / 1펜 ¥6,600"
+   },
+   "7.5": {
+    "yen": 32300,
+    "weeks": 4,
+    "perPen": 9350,
+    "src": "https://modena-clinic.com/mounjaro-kr/",
+    "quote": "마운자로 7.5mg 4펜(1개월분) ¥32,300(부가세 포함) / 1펜 ¥9,350"
+   },
+   "10": {
+    "yen": 40500,
+    "weeks": 4,
+    "perPen": 12100,
+    "src": "https://modena-clinic.com/mounjaro-kr/",
+    "quote": "마운자로 10mg 4펜(1개월분) ¥40,500(부가세 포함) / 1펜 ¥12,100"
+   },
+   "12.5": {
+    "yen": 48000,
+    "weeks": 4,
+    "perPen": 14850,
+    "src": "https://modena-clinic.com/mounjaro-kr/",
+    "quote": "마운자로 12.5mg 4펜(1개월분) ¥48,000(부가세 포함) / 1펜 ¥14,850"
+   },
+   "15": {
+    "yen": 57500,
+    "weeks": 4,
+    "perPen": 17600,
+    "src": "https://modena-clinic.com/mounjaro-kr/",
+    "quote": "마운자로 15mg 4펜(1개월분) ¥57,500(부가세 포함) / 1펜 ¥17,600"
+   }
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "위고비 없음. 대신 오젬픽(세마글루타이드, 위고비와 같은 성분) 판매: '오젬픽 ¥24,200 ／1펜 최대 8주분 / 2펜 ¥47,850'",
+   "ozempic": {
+    "yen": 24200,
+    "pens": 1,
+    "weeks": "최대 8주분",
+    "src": "https://modena-clinic.com/mounjaro-kr/",
+    "quote": "오젬픽은 1펜 24,200엔(최대 8주분)"
+   }
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "초진료 · 진찰료는 받지 않으며, 결제하시는 것은 약물 비용뿐입니다.",
+   "extra": "채혈 희망 시 4,950엔, 보냉백 1~2펜 220엔",
+   "priceBasis": "4펜=1개월분, 부가세 포함, 원내 처방",
+   "notice": "【중요】 현재 마운자로 문의가 매우 많아, WEB 예약은 당분간 중지 … 약 예약·보관 신청은 공식 LINE으로만 / 약은 수량이 한정되어 있습니다. clinics.json엔 12.5·15mg 빠짐"
+  }
+ },
+ "cococell-hakata": {
+  "url": "https://cococell-clinic.or.jp/mounjaro-ko/",
+  "mounjaro": {
+   "offered": true,
+   "2.5": {
+    "yen": 17600,
+    "weeks": 4,
+    "src": "https://cococell-clinic.or.jp/mounjaro-ko/",
+    "quote": "마운자로 2.5mg 4개(4주분) ¥17,600 (금액은 모두 일본 엔, 소비세 포함)"
+   },
+   "5": {
+    "yen": 29700,
+    "weeks": 4,
+    "src": "https://cococell-clinic.or.jp/mounjaro-ko/",
+    "quote": "마운자로 5mg 4개(4주분) ¥29,700 (금액은 모두 일본 엔, 소비세 포함)"
+   },
+   "7.5": {
+    "yen": 39600,
+    "weeks": 4,
+    "src": "https://cococell-clinic.or.jp/mounjaro-ko/",
+    "quote": "마운자로 7.5mg 4개(4주분) ¥39,600 (금액은 모두 일본 엔, 소비세 포함)"
+   },
+   "10": null,
+   "12.5": null,
+   "15": null
+  },
+  "zepbound": {
+   "offered": false,
+   "note": "젭바운드는 '비만증 승인 약' 설명만, 판매 가격 없음"
+  },
+  "wegovy": {
+   "offered": false,
+   "note": "위고비도 설명만, 판매 가격 없음"
+  },
+  "notes": {
+   "consultYen": 0,
+   "consultQuote": "진찰료 — 무료",
+   "priceBasis": "4개(4주분), 소비세 포함",
+   "notice": "재고가 한정되어 있어, 내원 전날까지 예약해 주시는 것을 권장합니다. 당일 예약의 경우 원하시는 용량을 준비하지 못할 수 있습니다."
+  }
+ },
+ "korea": {
+  "mounjaro": {
+   "note": "clinics.json의 korea 그대로 사용. 참고: 나만의닥터 마운자로 2.5mg 1팩(4펜) 약국 약제비 평균 296,400원·최저 269,000원(2,526곳, 2026-11-27)",
+   "src": "https://my-doctor.io/medical-cost/마운자로-2.5mg"
+  },
+  "zepbound": {
+   "soldInKorea": false,
+   "note": "한국에는 젭바운드 제품이 없음. 릴리는 미국에서만 당뇨=마운자로·비만=젭바운드로 나눴고 한국은 마운자로 한 품목에 비만(만성 체중 관리) 적응증까지 허가. 한국 비교 가격은 마운자로 값을 쓴다",
+   "src": [
+    "https://my-doctor.io/healthLab/info/3242/젭바운드-마운자로-차이",
+    "https://www.kukinews.com/article/view/kuk202508140188"
+   ],
+   "quote": "의약품안전나라에서 '젭바운드'로 검색하면 조회되는 품목이 없습니다 / 릴리는 미국 시장에서만 … 비만 치료제는 '젭바운드'로 출시하고, 한국을 포함한 다른 나라에는 마운자로 한 품목으로",
+   "check": "나만의닥터 '젭바운드-2.5mg' 가격 페이지는 404"
+  },
+  "wegovy": {
+   "0.25": {
+    "minKrw": 210000,
+    "avgKrw": 243810,
+    "weeks": 4,
+    "pens": 1,
+    "places": 1740,
+    "src": "https://my-doctor.io/medical-cost/위고비-0.25mg",
+    "quote": "나만의닥터에서 수집한 전국 위고비 1펜 가격(1,740곳 기준, 2026-11-27)은 약국 약제비 평균 243,810원, 최저 210,000원이며, 병원 처방비 평균 약 21,000원, 최저 5,000원입니다."
+   },
+   "0.5": {
+    "minKrw": 225000,
+    "avgKrw": 261590,
+    "weeks": 4,
+    "pens": 1,
+    "places": 1745,
+    "src": "https://my-doctor.io/medical-cost/위고비-0.5mg",
+    "quote": "나만의닥터에서 수집한 전국 위고비 1펜 가격(1,745곳 기준, 2026-11-27)은 약국 약제비 평균 261,590원, 최저 225,000원이며, 병원 처방비 평균 약 21,000원, 최저 5,000원입니다."
+   },
+   "1.0": {
+    "minKrw": 244000,
+    "avgKrw": 282310,
+    "weeks": 4,
+    "pens": 1,
+    "places": 1727,
+    "src": "https://my-doctor.io/medical-cost/위고비-1.0mg",
+    "quote": "나만의닥터에서 수집한 전국 위고비 1펜 가격(1,727곳 기준, 2026-11-27)은 약국 약제비 평균 282,310원, 최저 244,000원이며, 병원 처방비 평균 약 21,000원, 최저 5,000원입니다."
+   },
+   "1.7": {
+    "minKrw": 310000,
+    "avgKrw": 356890,
+    "weeks": 4,
+    "pens": 1,
+    "places": 1683,
+    "src": "https://my-doctor.io/medical-cost/위고비-1.7mg",
+    "quote": "나만의닥터에서 수집한 전국 위고비 1펜 가격(1,683곳 기준, 2026-11-27)은 약국 약제비 평균 356,890원, 최저 310,000원이며, 병원 처방비 평균 약 21,000원, 최저 5,000원입니다."
+   },
+   "2.4": {
+    "minKrw": 370000,
+    "avgKrw": 407680,
+    "weeks": 4,
+    "pens": 1,
+    "places": 1706,
+    "src": "https://my-doctor.io/medical-cost/위고비-2.4mg",
+    "quote": "나만의닥터에서 수집한 전국 위고비 1펜 가격(1,706곳 기준, 2026-11-27)은 약국 약제비 평균 407,680원, 최저 370,000원이며, 병원 처방비 평균 약 21,000원, 최저 5,000원입니다."
+   },
+   "unitNote": "국내 위고비는 용량별 프리필드펜 1개 = 4회 = 4주분. 아래 가격은 약국 약제비만(병원 처방비 별도, 평균 약 2.1만 원)",
+   "unitSrc": "https://magazine.hankyung.com/business/article/202410118944b",
+   "unitQuote": "출하가격, 4주분 1펜에 37만2025원 / 위고비는 한 펜당 4회 쓸 수 있으며, 일주일에 한 번 투여할 수 있어 한 펜으로 4주간 사용할 수 있다",
+   "crossCheck": {
+    "src": "https://doctornow.co.kr/content/magazine/e28f70b548614b878ca4912a1c95744f",
+    "quote": "위고비 1펜 용량별 실제 구입 가격 (2026년 6월 기준) 최저 0.25mg 21만원, 0.5mg 22.5만원, 1mg 24.5만원, 1.7mg 32만원, 2.4mg 37만원"
+   }
+  }
+ }
+}
