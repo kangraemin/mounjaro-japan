@@ -68,6 +68,10 @@ a{color:inherit}
 .note p{color:var(--sub);font-size:13px;margin:8px 4px 0}
 .ad{margin-top:20px;min-height:100px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cal{margin:14px 0 4px}.cal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.cal .mh b{font-size:17px}.cal .mh button{width:44px;height:44px;border:0;border-radius:22px;background:var(--track);color:var(--ink);font-size:18px}.cal .mh button:disabled{opacity:.3}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.cal .w{font-size:13px;color:var(--sub);padding:4px 0}
+.cal .d{border:0;background:transparent;color:var(--ink);border-radius:10px;padding:6px 0;min-height:48px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}.cal .d span{font-size:13px;color:var(--sub)}
+.cal .d.lo span{color:var(--good);font-weight:600}.cal .d.on{background:var(--ink);color:var(--card)}.cal .d.on span{color:var(--card)}.cal .d:disabled{color:var(--bar)}
 </style>
 </head>
 <body>
@@ -87,6 +91,7 @@ a{color:inherit}
 <section class="group">
  <h2 id="chtitle">출발일 고르기</h2>
  <p class="hint" id="chsum"></p>
+ <div class="cal" id="cal"></div>
  <div class="chart" id="chart"></div>
  <div class="axis" id="axis"></div>
  <div class="opts">
@@ -184,8 +189,19 @@ function korRows(t){const k=kor();if(!k||!k.min)return `<li><span>한국 약국 
  if(t){const d=kr-t,pc=Math.round(Math.abs(d)/kr*100);r+=d>=0?`<li class="diff good"><span>일본이 ${pc}% 쌉니다</span><span class="v">${won(d)} 아낌</span></li>`:`<li class="diff bad"><span>한국이 ${pc}% 쌉니다</span><span class="v">${won(-d)} 더 듦</span></li>`}
  return r}
 let D=[];
+let calM=null;
+function renderCal(){const box=$('cal');if(!D.length){box.innerHTML='';return}
+ const M=[...new Set(D.map(x=>x.a.slice(0,7)))];const cur=d1?d1.slice(0,7):M[0];if(!calM||!M.includes(calM))calM=cur;
+ const by={};D.forEach(x=>by[x.a]=x.v);const lo=Math.min(...D.filter(x=>x.a.startsWith(calM)).map(x=>x.v));
+ const [Y,Mo]=calM.split('-').map(Number),first=new Date(Date.UTC(Y,Mo-1,1)).getUTCDay(),nd=new Date(Date.UTC(Y,Mo,0)).getUTCDate(),mi=M.indexOf(calM);
+ let g=['일','월','화','수','목','금','토'].map(w=>`<div class="w">${w}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let d=1;d<=nd;d++){const a=`${calM}-${String(d).padStart(2,'0')}`,v=by[a];
+  g+=v?`<button class="d${v===lo?' lo':''}${a===d1?' on':''}" data-a="${a}" aria-pressed="${a===d1}" aria-label="${Mo}월 ${d}일 출발 ${man(v)}">${d}<span>${Math.round(v/1e4)}만</span></button>`:`<button class="d" disabled>${d}<span>&nbsp;</span></button>`}
+ box.innerHTML=`<div class="mh"><button id="cp" aria-label="이전 달" ${mi>0?'':'disabled'}>‹</button><b>${Y}년 ${Mo}월</b><button id="cn" aria-label="다음 달" ${mi<M.length-1?'':'disabled'}>›</button></div><div class="g">${g}</div>`;
+ $('cp').onclick=()=>{calM=M[mi-1];renderCal()};$('cn').onclick=()=>{calM=M[mi+1];renderCal()};
+ box.querySelectorAll('.d[data-a]').forEach(b=>b.onclick=()=>{d1=b.dataset.a;calM=d1.slice(0,7);$('manual').value='';render()})}
 function renderChart(){D=days();const box=$('chart');
- if(D.length<2){box.innerHTML='';$('axis').innerHTML='';$('chsum').textContent='';return}
+ renderCal();if(D.length<2){box.innerHTML='';$('axis').innerHTML='';$('chsum').textContent='';return}
  const vs=D.map(x=>x.v),lo=Math.min(...vs),hi=Math.max(...vs);const L=D.find(x=>x.v===lo),H=D.find(x=>x.v===hi);
  const W7=['일','월','화','수','목','금','토'],acc={};D.forEach(x=>{const w=new Date(x.a+'T00:00:00Z').getUTCDay();(acc[w]=acc[w]||[]).push(x.v)});
  const bw=Object.entries(acc).map(([w,a])=>[+w,a.reduce((s,n)=>s+n,0)/a.length]).sort((a,b)=>a[1]-b[1])[0];
@@ -195,7 +211,7 @@ function renderChart(){D=days();const box=$('chart');
  D.forEach((x,i)=>{const sel=x.a===d1;const c=sel?'var(--ink)':x.v===lo?'var(--good)':'var(--bar)';const yy=y(x.v);s+=`<rect x="${i*12+2}" y="${yy}" width="8" height="${Hh-yy}" rx="3" fill="${c}"/>`});
  box.innerHTML=s+'</svg>';
  $('axis').innerHTML=`<span>${sd(D[0].a)}</span><span>${sd(D[n-1].a)}</span>`}
-function pick(e){const r=$('chart').getBoundingClientRect();const i=Math.max(0,Math.min(D.length-1,Math.floor((e.clientX-r.left)/r.width*D.length)));if(D[i]&&D[i].a!==d1){d1=D[i].a;$('manual').value='';render()}}
+function pick(e){const r=$('chart').getBoundingClientRect();const i=Math.max(0,Math.min(D.length-1,Math.floor((e.clientX-r.left)/r.width*D.length)));if(D[i]&&D[i].a!==d1){d1=D[i].a;calM=d1.slice(0,7);$('manual').value='';render()}}
 let drag=false;$('chart').addEventListener('pointerdown',e=>{drag=true;$('chart').setPointerCapture(e.pointerId);pick(e)});
 $('chart').addEventListener('pointermove',e=>{if(drag)pick(e)});$('chart').addEventListener('pointerup',()=>drag=false);$('chart').addEventListener('pointercancel',()=>drag=false);
 function renderClinics(cur){const mm=$('mukmap');if(mm){mm.href=city==='fukuoka'?'https://mukmap.kr/region/%EC%9D%BC%EB%B3%B8/%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4%ED%98%84%20%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4%EC%8B%9C':'https://mukmap.kr/region/%EC%9D%BC%EB%B3%B8';mm.textContent=`유튜버가 다녀간 ${NAME[city]} 맛집 지도 보기 (먹맵)`}const rank={'의사 한국어':0,'직원·상담 한국어':1,'한국어 페이지만':2,'없음':3};
