@@ -103,6 +103,7 @@ a{color:inherit}
 .cl .tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
 .cl .tg{font-size:13px;line-height:1;padding:5px 7px;border-radius:4px;background:var(--track);color:var(--sub);white-space:nowrap}
 .cl .tg.on{background:#eaf3ff;color:#1a6fd6}
+.brk{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--sub);word-break:keep-all}
 </style>
 </head>
 <body>
@@ -115,6 +116,7 @@ a{color:inherit}
 <section class="top">
  <h1 class="when" id="when">일본에서 마운자로 3개월분 사 오기</h1>
  <p class="big" id="jp">-</p>
+ <p class="brk" id="jpsub"></p>
  <p class="verdict" id="verdict"></p>
  <p class="kr" id="kr"></p>
 </section>
@@ -212,6 +214,7 @@ function pickCheapest(){const ok=days();d1=ok.length?ok.reduce((m,x)=>x.v<m.v?x:
 function heroPart(){const f=d1?fl(d1):null;const manual=parseInt(($('manual').value||'').replace(/\D/g,''));const x=cost(manual||(f&&f.min));
  $('when').textContent=d1?`${NAME[city]} ${nights}박, ${md(d1)} 출발`:`${NAME[city]} ${nights}박`;
  $('jp').textContent=x.tot?'3개월분 약 '+man(x.tot):'가격 모으는 중';
+ $('jpsub').textContent=x.tot?['왕복 항공권 '+man(x.flight),'숙박 '+nights+'박 '+man(x.stay),'약 3개월분 '+man(x.med+x.ship)].concat(x.food?['식비 '+man(x.food)]:[]).join(' + ')+'을 다 더한 값입니다.':'';
  const k=kor();let v='',cls='';
  if(k&&k.min&&x.tot){const lo=k.min*3,hi=(k.max||k.min)*3;
   if(hi<x.tot){v=`3개월분 기준 한국에서 사는 게 ${man(x.tot-hi)} 이상 쌉니다`;cls='bad'}else if(lo>x.tot){v=`3개월분 기준 한국보다 ${man(lo-x.tot)} 이상 쌉니다`;cls='good'}else v='3개월분 기준 한국 가격과 비슷합니다';
