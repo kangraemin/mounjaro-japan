@@ -81,7 +81,7 @@ a{color:inherit}
 .fm{height:380px;border-radius:12px;margin:14px 0 8px;background:var(--track);z-index:0}
 .chips{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 #fmapgo{position:absolute;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px;text-decoration:none}#fmapgo span{background:#fff;color:var(--ink);font-size:15px;font-weight:600;padding:10px 16px;border-radius:20px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-#fmap .leaflet-control-attribution{font-size:11px;line-height:1.4;padding:0 4px}ul.hint{word-break:keep-all}
+#fmap .leaflet-control-attribution{font-size:11px;line-height:1.4;padding:0 4px}ul.hint{word-break:keep-all}.gattr{margin:6px 0 0;font-size:11px;color:#6b6b6b;text-align:right}
 .chips button{flex:none;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.chips button[aria-pressed=true]{border-color:#1a6fd6;background:#eaf3ff;color:#1a6fd6;font-weight:600}
 .fl a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:12px 0;border-top:1px solid var(--line)}.fl .th{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}.fl .tx{min-width:0;flex:1}.fl .d{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl .say{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;margin-top:2px}.fl .nw{white-space:nowrap}.fl .th0{display:flex;align-items:center;justify-content:center}.fl .th0 img{width:44px;height:44px;border-radius:50%;border:2px solid #fff}.fl .who{min-width:0}.fl .wn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl,.fl a,.row{word-break:keep-all}.fl .who{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:14px;margin-top:4px}.fl .who img{width:20px;height:20px;border-radius:50%}.pop{display:block;color:var(--ink);text-decoration:none;font-size:14px}.pop img{display:block;width:200px;height:112px;object-fit:cover;border-radius:6px;margin-bottom:6px}.pop span{display:block;color:#555;margin-top:2px}.pop .ff,.fl .ff{display:flex;align-items:center;justify-content:center;background:var(--track);border-radius:6px;width:200px;height:112px;margin:0 0 6px}.pop .ff img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0}.fl .ff{width:112px;height:63px;border-radius:8px;margin:0}.fl .ff img{width:44px;height:44px;border-radius:50%;object-fit:cover}.pop .go{color:#1B1D1F;font-weight:600;text-decoration:underline;margin-top:6px}.eatlink{display:inline-block;margin-top:10px;min-height:24px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.eatlink small{font-weight:400;color:var(--sub);font-size:14px}.eatlink span{margin-left:4px;flex:1;min-width:0}.eatlink small{white-space:nowrap}.fl li:first-child a{border-top:0}.fl .n{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl .d{display:block;color:var(--sub);font-size:15px;margin-top:2px}
 .pin-c{background:#1B1D1F;color:#fff;border-radius:10px;padding:2px 8px;font:700 12px/16px sans-serif;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 8px rgba(27,29,31,.25);transform:translate(-50%,-50%);display:inline-block}
@@ -147,6 +147,7 @@ a{color:inherit}
  <h2 id="cltitle">병원</h2>
  <ul class="hint"><li>누르면 그 병원 공식 가격표가 열립니다.</li><li>비용 계산은 가장 싼 병원 기준입니다.</li></ul>
  <ul class="cl" id="clinics"></ul>
+ <p class="gattr" id="gattr" hidden>병원 위치 지도 © Google</p>
 </section>
 
 <section class="group" id="eat">
@@ -179,6 +180,10 @@ const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const man=n=>Math.round(n/1e4).toLocaleString('ko-KR')+'만 원';
 const MK=(lat,lng,z,name,mlat,mlng)=>`https://mukmap.kr/?at=${lat},${lng}&z=${z}`+(name?`&mark=${mlat??lat},${mlng??lng}&label=${encodeURIComponent(name)}`:'');
 const curMark=()=>{const p=place?placesHere().find(q=>q.id===place):null;return p?[p.name,p.lat,p.lng]:[]};
+// 지도는 구글 지도 조각(Map Tiles API, 먹맵 구글 프로젝트, 이 사이트 주소에서만 쓰이게 막은 키). 그림으로 저장하는 건 약관 금지라 매번 불러온다. 세션을 못 받으면 OSM
+const GK='AIzaSyCLKQHiXMiK2u0IbszAv3_jHS0bfKaBGYE';let GS=null,GC='';const TU=(z,x,y)=>GS?`https://tile.googleapis.com/v1/2dtiles/${z}/${x}/${y}?session=${GS}&key=${GK}`:`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+const gSess=(async()=>{try{const o=JSON.parse(localStorage.getItem('gts1')||'null');if(o&&o.e>Date.now()/1000+86400){GS=o.s;return}}catch(e){}
+ try{const d=await(await fetch(`https://tile.googleapis.com/v1/createSession?key=${GK}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mapType:'roadmap',language:'ko-KR',region:'JP',scale:'scaleFactor2x',highDpi:true})})).json();if(d.session){GS=d.session;try{localStorage.setItem('gts1',JSON.stringify({s:d.session,e:+d.expiry}))}catch(e){}}}catch(e){}})();
 let F={trips:{}},C={clinics:[],korea:{}},S={},fx=8.3671,city='tokyo',nights=2,d1=null,clinicId=null,dose='2.5',drug='mounjaro';
 const DRUG={mounjaro:'마운자로',zepbound:'젭바운드'};
 const prices=c=>drug==='mounjaro'?c.pricing:((c.drugs||{})[drug]);
@@ -201,7 +206,7 @@ function days(){const out=[];const s=add(ymd(new Date()),1);for(let i=0;i<63;i++
 async function load(){[F,C,S]=await Promise.all([j('data/flights.json'),j('data/clinics.json'),j('data/stats.json')]);
  F=F||{trips:{}};C=C||{clinics:[]};S=S||{};fx=S.fxFallback||fx;
  try{const x=await(await fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW')).json();if(x.rates&&x.rates.KRW)fx=x.rates.KRW}catch(e){}
- fillDrug();fillDose();pickCheapest();render()}
+ fillDrug();fillDose();pickCheapest();render();gSess.then(()=>{if(GS){render();$('gattr').hidden=false}})}
 function fillDrug(){const ok=Object.keys(DRUG).filter(g=>here().some(c=>Object.keys((g==='mounjaro'?c.pricing:(c.drugs||{})[g])||{}).length));if(!ok.includes(drug))drug='mounjaro';$('drug').parentNode.style.display=ok.length>1?'':'none';
  $('drug').innerHTML=ok.map(g=>`<button data-g="${g}" aria-pressed="${g===drug}">${DRUG[g]}</button>`).join('');
  $('drug').querySelectorAll('button').forEach(b=>b.onclick=()=>{drug=b.dataset.g;press($('drug'),b);clinicId=null;fillDose();pickCheapest();render()})}
@@ -266,7 +271,7 @@ function renderClinics(cur){const mm=$('mukmap');if(mm){mm.href=city==='fukuoka'
   if(c.drugNote&&c.drugNote[drug])T.push([c.drugNote[drug],'no']);
   const nm=c.name.replace(/\s*\(.*\)/,'').trim(),lo0=c.lat?(c.station||'').replace(/\s*\(.*\)/,''):'병원에 안 가고 전화·영상으로 진료',lo=/없음|표기|확인/.test(lo0)?'':lo0.replace(/ 도보 /g,'\u00a0도보\u00a0');
   const ctr=city==='fukuoka'?[33.59,130.40]:[35.68,139.76],at=c.lat?[c.lat,c.lng]:ctr,tz=c.lat?16:11;
-  const tile=(()=>{const z=tz,n=2**z,S=128,la=at[0]*Math.PI/180,x=(at[1]+180)/360*n,y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n,tx=Math.floor(x),ty=Math.floor(y),ox=36-(x-tx)*S,oy=36-(y-ty)*S,u=[],p=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){u.push(`url(https://tile.openstreetmap.org/${z}/${tx+dx}/${ty+dy}.png)`);p.push(`${(ox+dx*S).toFixed(1)}px ${(oy+dy*S).toFixed(1)}px`)}return `background-image:${u.join(',')};background-position:${p.join(',')};background-size:${S}px ${S}px`})();
+  const tile=(()=>{const z=tz,n=2**z,S=128,la=at[0]*Math.PI/180,x=(at[1]+180)/360*n,y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n,tx=Math.floor(x),ty=Math.floor(y),ox=36-(x-tx)*S,oy=36-(y-ty)*S,u=[],p=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){u.push(`url(${TU(z,tx+dx,ty+dy)})`);p.push(`${(ox+dx*S).toFixed(1)}px ${(oy+dy*S).toFixed(1)}px`)}return `background-image:${u.join(',')};background-position:${p.join(',')};background-size:${S}px ${S}px`})();
   T.unshift([!c.lat?'온라인 진료만':c.remote?'방문·온라인':'방문만','ok']);if(c.lat&&!c.remote)T.push(['택배 안 됨','no']);const F=T.map(t=>`<span class="tg${t[1]==='ok'?' on':''}">${t[0]}</span>`).join('');
   return `<li><a class="row" href="${c.url}" target="_blank" rel="noopener nofollow"><span class="av" aria-hidden="true"${tile?` style="${tile}"`:''}>${c.lat?'<i></i>':'<b class="ol">택배</b>'}</span><span class="bx"><span class="n">${nm}</span>${lo?`<span class="lo">${lo}</span>`:''}</span></a>${F?`<div class="tgs">${F}</div>`:''}<div class="pb">${c.lat?`<a class="eatlink" href="${MK(c.lat,c.lng,14,c.name)}" target="_blank" rel="noopener">근처 맛집 보기 ›</a>`:'<span></span>'}<a href="${c.url}" target="_blank" rel="noopener nofollow" style="color:inherit;text-decoration:none;text-align:right"><span class="pl">3개월</span><span class="pr">${yv?'약 '+man(yv*3*fx):'이 용량 없음'}</span></a></div></li>`}).join('')}
 function renderNotes(){const n=['숙박비는 일본 관광청이 조사한 한국인 관광객 1인 평균 숙박비를 1박으로 나눈 값입니다.','병원 가격은 3개월분(펜 12개) 기준이며 매일 공식 가격표에서 다시 읽습니다.'];(C.rules&&C.rules.summary||[]).forEach(s=>n.push(s));
@@ -287,12 +292,13 @@ const esc=t=>String(t||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&g
 const placesHere=()=>{if(!FD)return[];const cl=here().filter(c=>c.lat&&(FD.clinics[c.id]||[]).length).map(c=>({id:'c:'+c.id,name:c.name.replace(/\s*\(.*\)/,''),lat:c.lat,lng:c.lng,near:FD.clinics[c.id]}));
  const st=FD.stations.filter(s=>s.city===city&&s.near.length).map(s=>({id:'s:'+s.id,name:s.name,lat:s.lat,lng:s.lng,near:s.near}));
  return [...st,...cl.sort((a,b)=>b.near.length-a.near.length)]};
-async function initFood(){FD=await j('data/food.json');if(!FD||!window.L){$('eat').style.display='none';return}
+async function initFood(){[FD]=await Promise.all([j('data/food.json'),gSess]);if(!FD||!window.L){$('eat').style.display='none';return}
  FM=L.map('fmap',{dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false,scrollWheelZoom:false,zoomControl:false}).setView([35.68,139.75],14);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(FM);
+ L.tileLayer(GS?`https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session=${GS}&key=${GK}`:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:GS?'Google Maps':'&copy; OpenStreetMap'}).addTo(FM);if(GS){FM.attributionControl.setPrefix(false);FM.on('moveend',gAttr);gAttr()}
  FL=L.layerGroup().addTo(FM);SL=L.layerGroup().addTo(FM);FM.on('zoomend',drawShops);
  const fm=$('fmap'),go=document.createElement('a');go.id='fmapgo';go.target='_blank';go.rel='noopener';go.setAttribute('aria-label','먹맵 지도에서 이 위치 열기');go.addEventListener('click',e=>{const r=fm.getBoundingClientRect(),ll=FM.containerPointToLatLng([e.clientX-r.left,e.clientY-r.top]);go.href=MK(ll.lat.toFixed(5),ll.lng.toFixed(5),14,...curMark())});const wr=document.createElement('div');wr.style.position='relative';fm.parentNode.insertBefore(wr,fm);wr.appendChild(fm);wr.appendChild(go);
  FM.on('moveend',()=>{const c=FM.getCenter();go.href=MK(c.lat.toFixed(5),c.lng.toFixed(5),14,...curMark())});renderFood()}
+async function gAttr(){const b=FM.getBounds();try{const d=await(await fetch(`https://tile.googleapis.com/tile/v1/viewport?session=${GS}&key=${GK}&zoom=${FM.getZoom()}&north=${b.getNorth()}&south=${b.getSouth()}&east=${b.getEast()}&west=${b.getWest()}`)).json();if(d.copyright&&d.copyright!==GC){FM.attributionControl.removeAttribution('Google Maps'+(GC?' · '+esc(GC):''));GC=d.copyright;FM.attributionControl.addAttribution('Google Maps · '+esc(GC))}}catch(e){}}
 function goPlace(id){place=id;const P=placesHere(),cur=P.find(p=>p.id===id);if(!cur)return;
  $('places').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===id);if(b.dataset.p===id){const P0=$('places'),l=b.offsetLeft-P0.offsetLeft;if(l<P0.scrollLeft||l+b.offsetWidth>P0.scrollLeft+P0.clientWidth)P0.scrollTo({left:Math.max(0,l-8),behavior:'smooth'})}});
  drawClinics();FM.setView([cur.lat,cur.lng],15,{animate:false});
