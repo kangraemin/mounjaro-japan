@@ -59,7 +59,7 @@
    "hours": "요일별 상이(10:00〜13:00·14:30〜18:00 등, 공식 전국 클리닉 페이지) · 온라인 9:00~17:00",
    "noteKo": "호텔 배송 가능(배송비 1,650엔), 호텔이 냉장 수령을 받아 주는지 미리 확인해야 합니다. 진료비 0엔, 한국어 진료 가능. 7.5·10mg은 재고가 없을 수 있습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AD%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%89%8D%E9%99%A2%20%E3%80%92104-0031%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BA%AC%E6%A9%8B%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%E2%88%92%EF%BC%99%20LEO%E5%85%AB%E9%87%8D%E6%B4%B2%E3%83%93%E3%83%AB%EF%BC%98%E9%9A%8E",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 35.679001,
    "lng": 139.771317
@@ -122,7 +122,7 @@
    },
    "noteKo": "한국인 대표원장이 직접 진료. 약값은 3개월분만 공개돼 3으로 나눈 4주분 값입니다. 별도로 초진료 3,630엔, 영문처방전 7,370엔, 호텔 배송 3,300엔이 붙습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3%E3%83%8D%E3%83%83%E3%83%88%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%28BeautyOn%20Clinic%20Ginza%29%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A78-9-7%20HULIC%20%26%20New%20GINZA%208%2011F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 35.667793,
    "lng": 139.761993
@@ -138,37 +138,43 @@
      "yen": 9980,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 2495
+     "perPenYen": 2495,
+     "stale": true
     },
     "5": {
      "yen": 15980,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 3995
+     "perPenYen": 3995,
+     "stale": true
     },
     "7.5": {
      "yen": 23980,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 5995
+     "perPenYen": 5995,
+     "stale": true
     },
     "10": {
      "yen": 29500,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 7375
+     "perPenYen": 7375,
+     "stale": true
     },
     "12.5": {
      "yen": 35000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 8750
+     "perPenYen": 8750,
+     "stale": true
     },
     "15": {
      "yen": 44000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 11000
+     "perPenYen": 11000,
+     "stale": true
     }
    },
    "consultYen": 0,
@@ -199,10 +205,11 @@
    },
    "noteKo": "온라인 가격에 진료비·배송비 포함. 호텔 배송 안내는 한국어 안내 페이지(병원 도메인 아님)에 있습니다. 진료는 일본어·영어이고 11/24에 온라인 예약이 멈췄다는 외부 정보는 확인하지 못했습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%AB%E3%82%AF%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E6%96%B0%E5%AE%BF%E9%99%A2%E3%83%BB%E7%A5%9E%E7%94%B0%E9%99%A2%20%E3%80%92160-0022%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF1%E4%B8%81%E7%9B%AE16-16%20%E3%83%86%E3%82%A7%E3%82%A2%E3%82%AB%E3%83%86%E3%83%AA%E3%83%BC%E3%83%8A202",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
-   "stale": false,
+   "checkedAt": "2026-12-01T18:55:58+09:00",
+   "stale": true,
    "lat": 35.689465,
-   "lng": 139.711029
+   "lng": 139.711029,
+   "staleNote": "2.5mg pattern 불일치; 5mg pattern 불일치; 7.5mg pattern 불일치; 10mg pattern 불일치; 12.5mg pattern 불일치; 15mg pattern 불일치"
   },
   {
    "id": "korean-minyoung-ginza",
@@ -262,7 +269,7 @@
    },
    "noteKo": "11월 27일부터 젭바운드(마운자로와 같은 성분)를 먼저 처방하고 마운자로는 재고가 있을 때만 줍니다. 긴자 클리닉 방문 수령만 됩니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9F%93%E5%9B%BD%E3%81%BF%E3%81%AB%E3%82%87%E3%82%93%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E9%8A%80%E5%BA%A7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A74-3-9%20%E5%A4%A9%E8%B3%9E%E5%A0%82%E3%83%93%E3%83%AB8%E3%83%BB9%E9%9A%8E",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "drugs": {
     "zepbound": {
@@ -372,7 +379,7 @@
    },
    "noteKo": "원화로만 가격을 보여 주고 엔화 결제입니다. 엔화는 공식 환산율 1원=0.106엔으로 계산한 값입니다. 5mg 이상은 60일분 가격을 절반으로 나눴습니다. 진료·배송 포함.",
    "mapUrl": null,
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false
   },
   {
@@ -433,7 +440,7 @@
    },
    "noteKo": "진료비 무료, 온라인 진료 시 배송·처방전 비용 2,500엔. 한국어 직원이 매일 근무하고 카톡으로 상담합니다. 온라인 예약이 자주 마감됩니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=FONTANA%20CLINIC%20%E5%A4%A9%E7%A5%9E%20%E3%80%92810-0021%20%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23%20CASA%20FONTANA%202F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 33.585072,
    "lng": 130.397873
@@ -496,7 +503,7 @@
    "hours": "요일별 상이(화·수 휴진, 공식 전국 클리닉 페이지) · 온라인 9:00~17:00",
    "noteKo": "도쿄 히로클리닉과 같은 가격표입니다. 하카타역 앞 원은 영어 진료도 가능합니다. 호텔 배송비 1,650엔, 클리닉 수령은 무료.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AD%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E9%99%A2%20%E3%80%92812-0013%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B1%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%96%E2%88%92%EF%BC%91%EF%BC%99%20OAK%E5%8D%9A%E5%A4%9A%E3%83%93%E3%83%AB501",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 33.589268,
    "lng": 130.425995
@@ -577,7 +584,7 @@
    },
    "noteKo": "진찰료·약값·배송비 포함 1회 결제 가격입니다. 진찰은 간단한 한국어·영어로 합니다. 호텔이 냉장 택배를 받아 주는지 확인해야 합니다. 영문 처방서 안내는 페이지에 없습니다.",
    "mapUrl": null,
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "drugNote": {
     "mounjaro": "약 이름 표기 없음"
@@ -641,7 +648,7 @@
    },
    "noteKo": "공식 페이지에 호텔 배송 명시는 없고 일본 국내 쿨편(송료 별도)만 있어 LINE으로 사전 확인이 필요합니다. 진료비 무료, 일본어 대응.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E7%BE%8E%E5%AE%B9%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E7%A6%8F%E5%B2%A1%20%28LIZNE%29%20%E3%80%92810-0041%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E5%90%8D%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%94%E2%88%92%EF%BC%98%20%E3%83%90%E3%83%AB%E3%83%93%E3%82%BE%E3%83%B393%206F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 33.587379,
    "lng": 130.396194
@@ -698,7 +705,7 @@
     }
    },
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%82%B7%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E7%A6%8F%E5%B2%A1%E9%99%A2%20%28%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%98%A5%E5%90%89%29%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%98%A5%E5%90%893-5-7",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 33.589321,
    "lng": 130.407913
@@ -762,7 +769,7 @@
    "hours": "10:30〜19:30 (마지막 접수 19:00), 1월 1일 외 연중무휴",
    "noteKo": "표의 가격은 대면 1개월분(4펜), 진료비 별도. 온라인 진료는 초진 2,200엔과 냉장 택배 2,200엔이 붙고 3개월분 묶음이 더 저렴합니다. LINE 한국어 상담 가능.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pertica%20Clinica%20%26%20Labca%20Ginza%20%E3%80%92104-0061%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A76%E4%B8%81%E7%9B%AE2-3%20Daiwa%E9%8A%80%E5%BA%A7%E3%83%93%E3%83%AB%20%E3%82%A2%E3%83%8D%E3%83%83%E3%82%AF%E3%82%B92F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 35.671917,
    "lng": 139.761139
@@ -826,7 +833,7 @@
    "hours": "10:00〜18:00, 수요일 휴진",
    "noteKo": "진찰료 0엔, 한국어 통역 직원이 진료일마다 있습니다. 카카오톡·LINE 상담 가능. 3개월분 묶음 가격은 공식 페이지 참고.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%BC%E3%83%A2%E3%83%B3%E3%83%89%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%B8%82%E3%83%B6%E8%B0%B7%20%E3%80%92162-0844%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%B8%82%E8%B0%B7%E5%85%AB%E5%B9%A1%E7%94%BA11-1%20%E5%B8%82%E3%83%B6%E8%B0%B7%E5%85%AB%E5%B9%A1%E7%94%BA%E3%83%93%E3%83%AB%204F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 35.692486,
    "lng": 139.734192
@@ -842,25 +849,27 @@
      "yen": 9460,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 2365
+     "perPenYen": 2365,
+     "stale": true
     },
     "5": {
      "yen": 24420,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 6105
+     "perPenYen": 6105,
+     "stale": true
     },
     "7.5": {
-     "yen": 27280,
+     "yen": 32780,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 6820
+     "perPenYen": 8195
     },
     "10": {
-     "yen": 34980,
+     "yen": 40480,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 8745
+     "perPenYen": 10120
     }
    },
    "consultYen": 1100,
@@ -890,10 +899,11 @@
    "hours": "월·수·목·금 11:00〜13:30, 15:00〜19:30 / 토·일 9:00〜12:30, 14:00〜17:30",
    "noteKo": "한국어는 페이지 번역뿐이고 진료는 일본어 또는 간단한 영어입니다. 2.5mg 9,460엔과 5mg 24,420엔은 1~2개월째 가격이고 대량 구매 가격은 더 낮습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E9%A7%85%E5%89%8D%E3%81%8A%E3%81%8A%E3%81%97%E3%81%BE%E7%9A%AE%E8%86%9A%E7%A7%91%20%E3%80%92150-0031%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%A1%9C%E4%B8%98%E7%94%BA25-18%20NT%E6%B8%8B%E8%B0%B7%E3%83%93%E3%83%AB3F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
-   "stale": false,
+   "checkedAt": "2026-12-01T18:55:58+09:00",
+   "stale": true,
    "lat": 35.656971,
-   "lng": 139.70047
+   "lng": 139.70047,
+   "staleNote": "2.5mg pattern 불일치; 5mg pattern 불일치"
   },
   {
    "id": "eastcl-shinjuku",
@@ -947,7 +957,7 @@
    "hours": "월~금 10:00〜13:30, 14:30〜20:00 / 토·일·공휴일 10:00〜13:30, 14:30〜19:00, 연중무휴",
    "noteKo": "외국어 안내는 공식 페이지에 없습니다. 진찰비 0엔, 약값만 냅니다. 첫 방문자는 정가에서 5,000엔 할인.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E9%A7%85%E5%89%8D%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E9%99%A2%20%E3%80%92160-0023%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF1-12-1%20%E9%AB%98%E5%80%89%E7%AC%AC%E4%B8%80%E3%83%93%E3%83%AB4F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 35.689949,
    "lng": 139.697449
@@ -1011,7 +1021,7 @@
    "hours": "10:00〜14:00, 15:30〜19:00",
    "noteKo": "해외에서 온 방문자 진료를 공식 한국어 페이지로 안내합니다. 초진 상담료 1,650엔, 재진 990엔. 진료는 일본어 기준입니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9F%E3%83%A9%E3%82%A4%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E3%80%92812-0027%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E4%B8%8B%E5%B7%9D%E7%AB%AF%E7%94%BA3-1%20%E5%8D%9A%E5%A4%9A%E3%83%AA%E3%83%90%E3%83%AC%E3%82%A4%E3%83%B31F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 33.595295,
    "lng": 130.405487
@@ -1027,25 +1037,29 @@
      "yen": 12500,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 3125
+     "perPenYen": 3125,
+     "stale": true
     },
     "5": {
      "yen": 22800,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 5700
+     "perPenYen": 5700,
+     "stale": true
     },
     "7.5": {
      "yen": 32300,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 8075
+     "perPenYen": 8075,
+     "stale": true
     },
     "10": {
      "yen": 40500,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 10125
+     "perPenYen": 10125,
+     "stale": true
     }
    },
    "consultYen": 0,
@@ -1075,10 +1089,11 @@
    "hours": "9:30〜18:00 (불규칙 휴진)",
    "noteKo": "문진표는 한국어를 지원하고 진료는 일본어와 번역 앱으로 합니다. 예약 없이 방문하면 처방받을 수 없습니다. 진찰료 0엔.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%83%87%E3%83%8A%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E3%80%92810-0041%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E5%90%8D2-1-7%20FPG%20links%20DAIMYO%204F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
-   "stale": false,
+   "checkedAt": "2026-12-01T18:55:58+09:00",
+   "stale": true,
    "lat": 33.588505,
-   "lng": 130.395706
+   "lng": 130.395706,
+   "staleNote": "2.5mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/; 5mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/; 7.5mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/; 10mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/"
   },
   {
    "id": "cococell-hakata",
@@ -1132,7 +1147,7 @@
    "hours": "10:00〜13:30, 15:00〜18:30 (불규칙 휴진)",
    "noteKo": "진료는 일본어와 번역 앱으로 합니다. 한 번 내원에 최대 12개(3개월분)까지 처방하며 한국 반입 기준 안내가 한국어로 있습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=CoCo%E3%82%BB%E3%83%AB%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E3%80%92812-0026%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E4%B8%8A%E5%B7%9D%E7%AB%AF%E7%94%BA4-221%20%E4%BD%90%E8%97%A4%E3%83%93%E3%83%AB2F",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 33.592838,
    "lng": 130.409454
@@ -1189,7 +1204,7 @@
    "hours": "월~일·공휴일 10:00〜13:30, 14:30〜19:00, 연중무휴",
    "noteKo": "외국어 안내는 공식 페이지에 없습니다. 진찰비 0엔, 약값만 냅니다. 첫 방문자는 정가에서 5,000엔 할인.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E9%A7%85%E5%89%8D%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%8D%9A%E5%A4%9A%E9%99%A2%20%E3%80%92812-0013%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B12-2-2%20%E5%8D%9A%E5%A4%9A%E6%9D%B1%E3%83%8F%E3%83%8B%E3%83%BC%E3%83%93%E3%83%AB208",
-   "checkedAt": "2026-11-28T14:11:47+09:00",
+   "checkedAt": "2026-12-01T18:55:58+09:00",
    "stale": false,
    "lat": 33.589874,
    "lng": 130.423386
@@ -1282,7 +1297,7 @@
    "note": "호텔 배송·한국어 공식 확인 못 함"
   }
  ],
- "priceCheckedAt": "2026-11-28T14:11:47+09:00",
+ "priceCheckedAt": "2026-12-01T18:55:58+09:00",
  "koreaNote": {
   "zepbound": "한국에는 젭바운드가 없어 같은 성분인 마운자로 약국 가격과 비교합니다."
  }
