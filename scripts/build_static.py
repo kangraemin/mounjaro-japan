@@ -1,16 +1,17 @@
 """검색·AI 크롤러용 정적 요약: index.html 표시 사이 오늘 가격 답, llms.txt, feed.xml을 데이터로 다시 쓴다(매일 daily.sh)."""
 import json, pathlib, re, datetime, html
+from clinic_prices import fresh
 R = pathlib.Path(__file__).resolve().parent.parent
 F = json.loads((R/'data/flights.json').read_text()); C = json.loads((R/'data/clinics.json').read_text()); S = json.loads((R/'data/stats.json').read_text())
 fx = S.get('fxFallback', 8.3671); per = S['stayYenPerPerson']/S['nights']*fx
 NAME = {'tokyo': '도쿄', 'fukuoka': '후쿠오카'}; URL = 'https://kangraemin.github.io/mounjaro-japan/'
 def pack(c, d):
     p = (c.get('pricing') or {}).get(d)
-    if not p or not p.get('yen'): return None
+    if not p or not p.get('yen') or not fresh(p, today): return None
     y = p['yen']*4 if p.get('unit') == '1pen' else p['yen']
     if p.get('includesConsult') is False and c.get('consultYen'): y += c['consultYen']
     return y
-def here(city): return [c for c in C['clinics'] if c.get('city') == city or city in (c.get('cities') or [])]
+def here(city): return [c for c in C['clinics'] if c.get('city') == city or city in (c.get('serves') or [])]
 man = lambda n: f"약 {round(n/10000)}만 원"
 today = datetime.date.today()
 lines = []; kr = C['korea']['2.5']['min']*3
@@ -28,7 +29,7 @@ for city in ('tokyo', 'fukuoka'):
     lines.append(f"{NAME[city]} 2박은 {d.month}월 {d.day}일 출발이 가장 싸고, 항공권·숙박·마운자로 2.5mg 3개월분을 합쳐 {man(tot)}입니다. "
                  + (f"항공권·숙박까지 다 넣어도 한국 약국 최저가 {man(kr)}보다 {pc}% 쌉니다." if pc > 0 else f"항공권·숙박까지 넣으면 한국 약국 최저가 {man(kr)}보다 {-pc}% 비쌉니다."))
 stamp = f"{today.year}년 {today.month}월 {today.day}일 기준"
-ans = f"{stamp}입니다. " + ' '.join(lines) + " 가장 싼 병원 가격과 네이버 항공권·스카이스캐너 왕복 최저가로 계산했습니다."
+ans = f"{stamp}입니다. " + ' '.join(lines) + " 최근 7일 안에 읽은 가격 중 호텔 택배가 안 되는 곳을 뒤로 미룬 가장 싼 병원 값과 네이버 항공권·스카이스캐너 왕복 최저가로 계산했습니다."
 h = (R/'index.html').read_text()
 lis = "".join("<li>"+html.escape(x)+"</li>" for x in re.split(r"(?<=다\.)\s+", ans))
 block = f'<!--S--><details open><summary><h3>오늘 가장 싸게 다녀오면 얼마인가요?</h3></summary><ul>{lis}</ul></details><!--/S-->'

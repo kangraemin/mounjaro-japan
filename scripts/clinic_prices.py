@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """clinics.json 의 scrape 규칙대로 병원 공식 가격표를 읽어 가격을 갱신한다. LLM 없음.
+- readAt: 그 가격을 마지막으로 실제로 읽은 날짜. 화면·요약은 최근에 읽은 가격만 총액에 쓴다.
+- scrape.raw: 태그를 지우지 않은 HTML 에서 찾는다(가격이 script 안 JSON 인 곳). scrape.holdIf: 이 정규식이 보이면
+  (예: 기간 한정으로 가격표가 안 맞는다는 공지) 읽지 못한 것으로 둔다.
 - 일반 페이지: requests(브라우저 UA, 타임아웃 20초). render:true 는 실제 Chrome(chromectl)으로 innerText.
 - 못 읽은 병원·용량은 이전 값 유지 + stale:true. 읽은 시각 checkedAt.
 - 이전 값과 50% 넘게 다르면 바꾸지 않고 stale + staleNote.
@@ -9,7 +12,6 @@
 사용: python3 scripts/clinic_prices.py [--only id,id] [--dry]
 """
 import sys, re, json, html, time, argparse, pathlib, datetime as dt
-import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "clinics.json"
@@ -29,12 +31,14 @@ def norm_html(h):
     return re.sub(r"\s+", " ", html.unescape(h)).strip()
 
 
-def fetch_http(url):
+def fetch_http(url, raw=False):
+    import requests  # build_static.py 는 requests 없는 시스템 파이썬으로 돈다
+
     r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "ja,ko;q=0.8,en;q=0.5"}, timeout=20)
     r.raise_for_status()
     if r.encoding in (None, "ISO-8859-1"):
         r.encoding = r.apparent_encoding
-    return norm_html(r.text)
+    return html.unescape(r.text) if raw else norm_html(r.text)
 
 
 def fetch_render(url, wait=8):
@@ -52,11 +56,19 @@ def fetch_render(url, wait=8):
     return re.sub(r"\s+", " ", txt).strip()
 
 
-def get_text(url, render):
-    key = (url, bool(render))
+FRESH_DAYS = 7  # index.html 의 fresh() 와 같은 기준
+
+
+def fresh(p, today):
+    r = p.get("readAt")
+    return bool(r) and (today - dt.date.fromisoformat(r)).days <= FRESH_DAYS
+
+
+def get_text(url, render, raw=False):
+    key = (url, bool(render), bool(raw))
     if key not in _cache:
         try:
-            _cache[key] = fetch_render(url) if render else fetch_http(url)
+            _cache[key] = fetch_render(url) if render else fetch_http(url, raw)
         except Exception as e:
             _cache[key] = e
     v = _cache[key]
@@ -75,8 +87,10 @@ def update_clinic(c, now):
         return None
     res = {"ok": [], "stale": []}
     try:
-        text = get_text(sc["url"], sc.get("render"))
+        text = get_text(sc["url"], sc.get("render"), sc.get("raw"))
         err = None
+        if sc.get("holdIf") and re.search(sc["holdIf"], text):
+            text, err = None, "가격표를 믿을 수 없다는 공지가 있음"
     except Exception as e:
         text, err = None, f"{type(e).__name__}: {e}"[:160]
     rate = 1.0
@@ -114,7 +128,7 @@ def update_clinic(c, now):
             continue
         if p is None:
             p = pricing[dose] = {"includesConsult": None}
-        p.update({"yen": new, "unit": "4pens", "perPenYen": round(new / 4)})
+        p.update({"yen": new, "unit": "4pens", "perPenYen": round(new / 4), "readAt": now[:10]})
         p.pop("stale", None)
         res["ok"].append(dose)
     for drug, pats in (sc.get("drugPatterns") or {}).items():
@@ -128,7 +142,7 @@ def update_clinic(c, now):
                 notes.append(f"{drug} {dose}mg {'pattern 불일치' if new is None else f'{new}엔 vs 이전 {old}엔 반영 안 함'}")
                 res["stale"].append(f"{drug}:{dose}")
                 continue
-            dp[dose] = {"yen": new, "unit": "4pens", "includesConsult": True}
+            dp[dose] = {"yen": new, "unit": "4pens", "includesConsult": True, "readAt": now[:10]}
             res["ok"].append(f"{drug}:{dose}")
     c["checkedAt"] = now
     c["stale"] = bool(res["stale"])

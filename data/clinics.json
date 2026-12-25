@@ -8,29 +8,33 @@
    "city": "tokyo",
    "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
    "pricing": {
-    "2.5": {
-     "yen": 17600,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4400
-    },
     "5": {
      "yen": 25920,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 6480
-    },
-    "7.5": {
-     "yen": 35200,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 8800
+     "perPenYen": 6480,
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 43600,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 10900
+     "perPenYen": 10900,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 17600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4400,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 35200,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8800,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -48,10 +52,10 @@
     "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
     "unit": "1pen",
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg 1개 ([\\d,]+)엔",
      "5": "(?<![\\d.])5mg 1개 ([\\d,]+)엔",
-     "7.5": "7\\.5mg 1개 ([\\d,]+)엔",
-     "10": "(?<![\\d.])10mg 1개 ([\\d,]+)엔"
+     "10": "(?<![\\d.])10mg 1개 ([\\d,]+)엔",
+     "2.5": "(?<![\\d.])2\\.5mg 1개 ([\\d,]+)엔",
+     "7.5": "7\\.5mg 1개 ([\\d,]+)엔"
     }
    },
    "address": "〒104-0031 東京都中央区京橋１丁目１−９ LEO八重洲ビル８階",
@@ -59,7 +63,7 @@
    "hours": "요일별 상이(10:00〜13:00·14:30〜18:00 등, 공식 전국 클리닉 페이지) · 온라인 9:00~17:00",
    "noteKo": "호텔 배송 가능(배송비 1,650엔), 호텔이 냉장 수령을 받아 주는지 미리 확인해야 합니다. 진료비 0엔, 한국어 진료 가능. 7.5·10mg은 재고가 없을 수 있습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AD%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%89%8D%E9%99%A2%20%E3%80%92104-0031%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BA%AC%E6%A9%8B%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%E2%88%92%EF%BC%99%20LEO%E5%85%AB%E9%87%8D%E6%B4%B2%E3%83%93%E3%83%AB%EF%BC%98%E9%9A%8E",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 35.679001,
    "lng": 139.771317
@@ -71,36 +75,36 @@
    "city": "tokyo",
    "url": "https://japannetclinic.com/",
    "pricing": {
-    "2.5": {
-     "yen": 15563,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 3891,
-     "stale": true
-    },
     "5": {
-     "yen": 33111,
+     "yen": 29800,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 8278,
-     "stale": true
-    },
-    "7.5": {
-     "yen": 38610,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 9652,
-     "stale": true
+     "perPenYen": 7450,
+     "readAt": "2026-12-25"
     },
     "10": {
-     "yen": 42570,
+     "yen": 38313,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 10642,
-     "stale": true
+     "perPenYen": 9578,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 14006,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 3502,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 34749,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 8687,
+     "readAt": "2026-12-25"
     }
    },
-   "consultYen": 3630,
+   "consultYen": 4829,
    "deliveryYen": 3300,
    "hotelDelivery": true,
    "deliveryDays": "도쿄도 내 수령 3일 전·그 외 7일 전까지 입금",
@@ -117,20 +121,20 @@
    "scrape": {
     "url": "https://japannetclinic.com/",
     "unit": "12pens",
+    "raw": true,
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg ¥([\\d,]+) ¥",
-     "5": "(?<![\\d.])5mg ¥([\\d,]+) ¥",
-     "7.5": "7\\.5mg ¥([\\d,]+) ¥",
-     "10": "(?<![\\d.])10mg ¥([\\d,]+) ¥"
+     "5": "\"5\":\\{\"hotel\":\\{\"initial\":\\{\"medicine\":(\\d+)",
+     "10": "\"10\":\\{\"hotel\":\\{\"initial\":\\{\"medicine\":(\\d+)",
+     "2.5": "\"2\\.5\":\\{\"hotel\":\\{\"initial\":\\{\"medicine\":(\\d+)",
+     "7.5": "\"7\\.5\":\\{\"hotel\":\\{\"initial\":\\{\"medicine\":(\\d+)"
     }
    },
-   "noteKo": "한국인 대표원장이 직접 진료. 약값은 3개월분만 공개돼 3으로 나눈 4주분 값입니다. 별도로 초진료 3,630엔, 영문처방전 7,370엔, 호텔 배송 3,300엔이 붙습니다.",
+   "noteKo": "한국인 대표원장이 직접 진료. 약값은 3개월분(12펜) 견적을 3으로 나눈 4주분 값입니다. 별도로 진찰료 4,829엔, 영문처방전 4,829엔, 호텔 배송 3,300엔이 붙습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3%E3%83%8D%E3%83%83%E3%83%88%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%28BeautyOn%20Clinic%20Ginza%29%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A78-9-7%20HULIC%20%26%20New%20GINZA%208%2011F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
-   "stale": true,
+   "checkedAt": "2026-12-25T11:29:58+09:00",
+   "stale": false,
    "lat": 35.667793,
-   "lng": 139.761993,
-   "staleNote": "2.5mg pattern 불일치; 5mg pattern 불일치; 7.5mg pattern 불일치; 10mg pattern 불일치"
+   "lng": 139.761993
   },
   {
    "id": "tokyo-silk",
@@ -139,57 +143,57 @@
    "city": "tokyo",
    "url": "https://tokyosilkclinic.com/menu/909/",
    "pricing": {
-    "2.5": {
-     "yen": 9980,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 2495,
-     "stale": true
-    },
     "5": {
-     "yen": 15980,
+     "yen": 21000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 3995,
-     "stale": true
-    },
-    "7.5": {
-     "yen": 23980,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 5995,
-     "stale": true
+     "perPenYen": 5250,
+     "readAt": "2026-12-25"
     },
     "10": {
-     "yen": 29500,
+     "yen": 34600,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 7375,
-     "stale": true
-    },
-    "12.5": {
-     "yen": 35000,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 8750,
-     "stale": true
+     "perPenYen": 8650,
+     "readAt": "2026-12-25"
     },
     "15": {
-     "yen": 44000,
+     "yen": 51400,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 11000,
-     "stale": true
+     "perPenYen": 12850,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 10300,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 2575,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 31400,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 7850,
+     "readAt": "2026-12-25"
+    },
+    "12.5": {
+     "yen": 42400,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10600,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
    "deliveryYen": 0,
-   "hotelDelivery": true,
-   "deliveryDays": "야마토 쿨택배, 체크인 날짜 지정 가능",
+   "hotelDelivery": false,
+   "deliveryDays": "온라인 진료 마운자로 신규 신청 중단, 내원 처방",
    "korean": false,
    "foreignerOk": true,
-   "remote": true,
-   "remoteHow": "온라인 진료(진료는 일본어·영어, 번역 앱 사용 가능)",
+   "remote": false,
+   "remoteHow": null,
    "koreanLevel": "한국어 페이지만",
    "englishRx": "영문 증명서 5,500엔(한국 등 추가서류국 8,800엔)",
    "booking": "온라인 진료·신주쿠·간다 웹 예약(KireiPass) · 공식 LINE(한국어 문의 가능, 번역 확인) https://tokyosilkclinic.com/",
@@ -200,21 +204,20 @@
     "url": "https://tokyosilkclinic.com/menu/909/",
     "unit": "4pens",
     "pattern": {
-     "2.5": "オンライン処方 マンジャロ 1ヶ月分処方 2\\.5mg 4本 ￥([\\d,]+)",
-     "5": "オンライン処方 マンジャロ 1ヶ月分処方.*?(?<![\\d.])5mg 4本 ￥([\\d,]+)",
-     "7.5": "オンライン処方 マンジャロ 1ヶ月分処方.*?7\\.5mg 4本 ￥([\\d,]+)",
-     "10": "オンライン処方 マンジャロ 1ヶ月分処方.*?(?<![\\d.])10mg 4本 ￥([\\d,]+)",
-     "12.5": "オンライン処方 マンジャロ 1ヶ月分処方.*?12\\.5mg 4本 ￥([\\d,]+)",
-     "15": "オンライン処方 マンジャロ 1ヶ月分処方.*?(?<![\\d.])15mg 4本 ￥([\\d,]+)"
+     "5": "3〜5 ?ヶ月分 6 ?ヶ月分〜 .*?(?<![\\d.])5mg ¥[\\d,]+ ¥([\\d,]+)",
+     "10": "3〜5 ?ヶ月分 6 ?ヶ月分〜 .*?(?<![\\d.])10mg ¥[\\d,]+ ¥([\\d,]+)",
+     "15": "3〜5 ?ヶ月分 6 ?ヶ月分〜 .*?(?<![\\d.])15mg ¥[\\d,]+ ¥([\\d,]+)",
+     "2.5": "3〜5 ?ヶ月分 6 ?ヶ月分〜 .*?(?<![\\d.])2\\.5mg ¥[\\d,]+ ¥([\\d,]+)",
+     "7.5": "3〜5 ?ヶ月分 6 ?ヶ月分〜 .*?(?<![\\d.])7\\.5mg ¥[\\d,]+ ¥([\\d,]+)",
+     "12.5": "3〜5 ?ヶ月分 6 ?ヶ月分〜 .*?(?<![\\d.])12\\.5mg ¥[\\d,]+ ¥([\\d,]+)"
     }
    },
-   "noteKo": "온라인 가격에 진료비·배송비 포함. 호텔 배송 안내는 한국어 안내 페이지(병원 도메인 아님)에 있습니다. 진료는 일본어·영어이고 11/24에 온라인 예약이 멈췄다는 외부 정보는 확인하지 못했습니다.",
+   "noteKo": "온라인 진료 마운자로는 새 신청을 받지 않아 신주쿠·간다에 방문해야 합니다. 가격은 3~5개월분을 살 때의 1개월분 값입니다. 진료는 일본어·영어입니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%AB%E3%82%AF%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E6%96%B0%E5%AE%BF%E9%99%A2%E3%83%BB%E7%A5%9E%E7%94%B0%E9%99%A2%20%E3%80%92160-0022%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%96%B0%E5%AE%BF1%E4%B8%81%E7%9B%AE16-16%20%E3%83%86%E3%82%A7%E3%82%A2%E3%82%AB%E3%83%86%E3%83%AA%E3%83%BC%E3%83%8A202",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
-   "stale": true,
+   "checkedAt": "2026-12-25T11:29:58+09:00",
+   "stale": false,
    "lat": 35.689465,
-   "lng": 139.711029,
-   "staleNote": "2.5mg pattern 불일치; 5mg pattern 불일치; 7.5mg pattern 불일치; 10mg pattern 불일치; 12.5mg pattern 불일치; 15mg pattern 불일치"
+   "lng": 139.711029
   },
   {
    "id": "korean-minyoung-ginza",
@@ -223,36 +226,36 @@
    "city": "tokyo",
    "url": "https://korea-m.clinic/ko-mounjaro/",
    "pricing": {
-    "2.5": {
-     "yen": 8000,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 2000,
-     "stale": true
-    },
     "5": {
-     "yen": 14000,
+     "yen": 23200,
      "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 3500,
-     "stale": true
+     "includesConsult": false,
+     "perPenYen": 5800,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 11000,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 2750,
+     "readAt": "2026-12-25"
     },
     "7.5": {
-     "yen": 22000,
+     "yen": 33000,
      "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 5500,
-     "stale": true
+     "includesConsult": false,
+     "perPenYen": 8250,
+     "readAt": "2026-12-25"
     }
    },
-   "consultYen": 0,
+   "consultYen": 5500,
    "deliveryYen": null,
    "hotelDelivery": false,
    "deliveryDays": "2026-11-27부터 배송 신규 접수 중단, 클리닉 방문 수령만",
    "korean": true,
    "foreignerOk": true,
-   "remote": true,
-   "remoteHow": "카카오톡 영상 진료(약 5분), 일본 주소 불필요",
+   "remote": false,
+   "remoteHow": null,
    "koreanLevel": "의사 한국어",
    "englishRx": "영문 처방 서류 5,500엔(한국 반입 시 필수)",
    "booking": "카카오톡 ID Korea-minyoung · LINE",
@@ -263,51 +266,21 @@
     "url": "https://korea-m.clinic/ko-mounjaro/",
     "unit": "4pens",
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg 처음 시작 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
-     "5": "(?<![\\d.])2\\.5mg 처음 시작 1주분.*?(?<![\\d.])5mg 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
-     "7.5": "(?<![\\d.])2\\.5mg 처음 시작 1주분.*?7\\.5mg 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)"
-    },
-    "drugPatterns": {
-     "zepbound": {
-      "2.5": "(?<![\\d.])2\\.5mg 1개월 4주분\\(4개\\) 처음 시작 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
-      "5": "(?<![\\d.])5mg 1개월 4주분\\(4개\\) 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)",
-      "7.5": "7\\.5mg 1개월 4주분\\(4개\\) 1주분 ¥[\\d,]+ 세금 별도 ¥[\\d,]+ ¥([\\d,]+)"
-     }
+     "5": "PRICE · 마운자로.*?(?<![\\d.])5mg 1개월분 \\(4개\\) ([\\d,]+)엔",
+     "2.5": "PRICE · 마운자로.*?(?<![\\d.])2\\.5mg 1개월분 \\(4개\\) ([\\d,]+)엔",
+     "7.5": "PRICE · 마운자로.*?(?<![\\d.])7\\.5mg 1개월분 \\(4개\\) ([\\d,]+)엔"
     }
    },
-   "noteKo": "11월 27일부터 젭바운드(마운자로와 같은 성분)를 먼저 처방하고 마운자로는 재고가 있을 때만 줍니다. 긴자 클리닉 방문 수령만 됩니다.",
+   "noteKo": "2026년 12월부터 긴자 클리닉 대면 진료와 방문 수령만 됩니다. 진찰료는 2027년 1월 1일부터 5,500엔이며 영문 처방 서류 5,500엔은 별도입니다. 젭바운드 값은 공개하지 않습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%9F%93%E5%9B%BD%E3%81%BF%E3%81%AB%E3%82%87%E3%82%93%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E9%8A%80%E5%BA%A7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A74-3-9%20%E5%A4%A9%E8%B3%9E%E5%A0%82%E3%83%93%E3%83%AB8%E3%83%BB9%E9%9A%8E",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
-   "stale": true,
-   "drugs": {
-    "zepbound": {
-     "2.5": {
-      "yen": 13300,
-      "unit": "4pens",
-      "includesConsult": true,
-      "stale": true
-     },
-     "5": {
-      "yen": 23400,
-      "unit": "4pens",
-      "includesConsult": true,
-      "stale": true
-     },
-     "7.5": {
-      "yen": 32600,
-      "unit": "4pens",
-      "includesConsult": true,
-      "stale": true
-     }
-    }
-   },
+   "checkedAt": "2026-12-25T11:43:44+09:00",
+   "stale": false,
    "drugNote": {
-    "mounjaro": "재고 있을 때만",
-    "zepbound": "먼저 처방"
+    "mounjaro": "재고 확인 필요",
+    "zepbound": "가격은 진료 후 안내"
    },
    "lat": 35.671978,
-   "lng": 139.764328,
-   "staleNote": "2.5mg pattern 불일치; 5mg pattern 불일치; 7.5mg pattern 불일치; zepbound 2.5mg pattern 불일치; zepbound 5mg pattern 불일치; zepbound 7.5mg pattern 불일치"
+   "lng": 139.764328
   },
   {
    "id": "hani-clinic",
@@ -320,33 +293,37 @@
    ],
    "url": "https://hani-clinic.com/pricing",
    "pricing": {
-    "2.5": {
-     "yen": 19822,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4956,
-     "derived": "₩187,000×0.106"
-    },
     "5": {
      "yen": 34874,
      "unit": "4pens",
      "includesConsult": true,
      "perPenYen": 8718,
-     "derived": "₩658,000(60일분)÷2×0.106"
-    },
-    "7.5": {
-     "yen": 49396,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 12349,
-     "derived": "₩932,000(60일분)÷2×0.106"
+     "derived": "₩658,000(60일분)÷2×0.106",
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 62010,
      "unit": "4pens",
      "includesConsult": true,
      "perPenYen": 15502,
-     "derived": "₩1,170,000(60일분)÷2×0.106"
+     "derived": "₩1,170,000(60일분)÷2×0.106",
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 19822,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4956,
+     "derived": "₩187,000×0.106",
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 49396,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 12349,
+     "derived": "₩932,000(60일분)÷2×0.106",
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -371,27 +348,27 @@
     "rate_re": "1원 = ([\\d.]+)엔",
     "unit": "4pens",
     "pattern": {
-     "2.5": {
-      "re": "2\\.5mg ₩([\\d,]+)",
-      "unit": "30days"
-     },
      "5": {
       "re": "(?<![\\d.])5mg - ₩([\\d,]+)",
       "unit": "8pens"
      },
-     "7.5": {
-      "re": "7\\.5mg - ₩([\\d,]+)",
-      "unit": "8pens"
-     },
      "10": {
       "re": "(?<![\\d.])10mg - ₩([\\d,]+)",
+      "unit": "8pens"
+     },
+     "2.5": {
+      "re": "2\\.5mg ₩([\\d,]+)",
+      "unit": "30days"
+     },
+     "7.5": {
+      "re": "7\\.5mg - ₩([\\d,]+)",
       "unit": "8pens"
      }
     }
    },
    "noteKo": "원화로만 가격을 보여 주고 엔화 결제입니다. 엔화는 공식 환산율 1원=0.106엔으로 계산한 값입니다. 5mg 이상은 60일분 가격을 절반으로 나눴습니다. 진료·배송 포함.",
    "mapUrl": null,
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false
   },
   {
@@ -399,68 +376,65 @@
    "name": "폰타나 클리닉 (텐진)",
    "nameJa": "FONTANA CLINIC 天神",
    "city": "fukuoka",
-   "url": "https://fontana-clinic.jp/kr/",
+   "url": "https://fontana-clinic.jp/kr-clinic-visit-guide/",
    "pricing": {
-    "2.5": {
-     "yen": 15800,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 3950,
-     "stale": true
-    },
     "5": {
      "yen": 25400,
      "unit": "4pens",
      "includesConsult": true,
      "perPenYen": 6350,
-     "stale": true
-    },
-    "7.5": {
-     "yen": 40600,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 10150,
-     "stale": true
+     "stale": true,
+     "readAt": "2026-12-06"
     },
     "10": {
      "yen": 48900,
      "unit": "4pens",
      "includesConsult": true,
      "perPenYen": 12225,
-     "stale": true
+     "stale": true,
+     "readAt": "2026-12-06"
+    },
+    "2.5": {
+     "yen": 15800,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 3950,
+     "stale": true,
+     "readAt": "2026-12-06"
+    },
+    "7.5": {
+     "yen": 40600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10150,
+     "stale": true,
+     "readAt": "2026-12-06"
     }
    },
    "consultYen": 0,
-   "deliveryYen": 2500,
-   "hotelDelivery": true,
-   "deliveryDays": "온라인 진료 후 호텔 등 지정 장소로 배송(일정은 예약 시 안내)",
+   "deliveryYen": null,
+   "hotelDelivery": false,
+   "deliveryDays": "대면 진료만 안내(택배 안내 없음)",
    "korean": true,
    "foreignerOk": true,
-   "remote": true,
-   "remoteHow": "온라인 진료(스마트폰), 한국에서 사전 예약 가능",
+   "remote": false,
+   "remoteHow": null,
    "koreanLevel": "직원·상담 한국어",
-   "englishRx": "일본어·영어 병기 처방전: 온라인 진료·배송 2,500엔에 포함, 대면 시 별도 3,000엔",
-   "booking": "카카오톡 ID fontanaclinic · 온라인 예약 https://fontana-clinic.jp/kr/",
+   "englishRx": "처방전 발급 비용은 진료 전에 병원에 확인",
+   "booking": "카카오톡 ID fontanaclinic · 온라인 예약 안내 https://fontana-clinic.jp/kr-visit-reservation-guide/",
    "address": "〒810-0021 福岡市中央区今泉1-18-23 CASA FONTANA 2F",
    "station": "니시테츠 후쿠오카(텐진)역 남쪽 출구 도보 7분",
    "hours": "공식 한국어 페이지에 시간 표기 없음(예약 화면에서 확인)",
-   "scrape": {
-    "url": "https://fontana-clinic.jp/kr/",
-    "unit": "1month",
-    "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg ¥([\\d,]+)",
-     "5": "5\\.0mg ¥([\\d,]+)",
-     "7.5": "7\\.5mg ¥([\\d,]+)",
-     "10": "(?<![\\d.])10mg ¥([\\d,]+)"
-    }
-   },
-   "noteKo": "진료비 무료, 온라인 진료 시 배송·처방전 비용 2,500엔. 한국어 직원이 매일 근무하고 카톡으로 상담합니다. 온라인 예약이 자주 마감됩니다.",
+   "noteKo": "2026년 12월 25일 확인: 공식 마운자로 가격표가 내려갔습니다. 지금은 직접 방문하는 대면 진료만 안내합니다. 아래 가격은 예전 값입니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=FONTANA%20CLINIC%20%E5%A4%A9%E7%A5%9E%20%E3%80%92810-0021%20%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23%20CASA%20FONTANA%202F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": true,
    "lat": 33.585072,
    "lng": 130.397873,
-   "staleNote": "2.5mg HTTPError: 404 Client Error: Not Found for url: https://fontana-clinic.jp/kr/; 5mg HTTPError: 404 Client Error: Not Found for url: https://fontana-clinic.jp/kr/; 7.5mg HTTPError: 404 Client Error: Not Found for url: https://fontana-clinic.jp/kr/; 10mg HTTPError: 404 Client Error: Not Found for url: https://fontana-clinic.jp/kr/"
+   "staleNote": "2026-12-25 공식 사이트에서 마운자로 가격표를 찾지 못함(/kr/, /price/ 확인). 가격표가 다시 올라오면 scrape 규칙 추가",
+   "drugNote": {
+    "mounjaro": "가격표 내려감, 병원에 확인"
+   }
   },
   {
    "id": "hiro-clinic-hakata",
@@ -469,29 +443,33 @@
    "city": "fukuoka",
    "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
    "pricing": {
-    "2.5": {
-     "yen": 17600,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4400
-    },
     "5": {
      "yen": 25920,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 6480
-    },
-    "7.5": {
-     "yen": 35200,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 8800
+     "perPenYen": 6480,
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 43600,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 10900
+     "perPenYen": 10900,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 17600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4400,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 35200,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8800,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -509,10 +487,10 @@
     "url": "https://www.hiro-clinic.or.jp/diet/ko/price/",
     "unit": "1pen",
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg 1개 ([\\d,]+)엔",
      "5": "(?<![\\d.])5mg 1개 ([\\d,]+)엔",
-     "7.5": "7\\.5mg 1개 ([\\d,]+)엔",
-     "10": "(?<![\\d.])10mg 1개 ([\\d,]+)엔"
+     "10": "(?<![\\d.])10mg 1개 ([\\d,]+)엔",
+     "2.5": "(?<![\\d.])2\\.5mg 1개 ([\\d,]+)엔",
+     "7.5": "7\\.5mg 1개 ([\\d,]+)엔"
     }
    },
    "address": "〒812-0013 福岡県福岡市博多区博多駅東２丁目１６−１９ OAK博多ビル501",
@@ -520,7 +498,7 @@
    "hours": "요일별 상이(화·수 휴진, 공식 전국 클리닉 페이지) · 온라인 9:00~17:00",
    "noteKo": "도쿄 히로클리닉과 같은 가격표입니다. 하카타역 앞 원은 영어 진료도 가능합니다. 호텔 배송비 1,650엔, 클리닉 수령은 무료.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AD%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E9%99%A2%20%E3%80%92812-0013%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B1%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%96%E2%88%92%EF%BC%91%EF%BC%99%20OAK%E5%8D%9A%E5%A4%9A%E3%83%93%E3%83%AB501",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 33.589268,
    "lng": 130.425995
@@ -536,44 +514,47 @@
    ],
    "url": "https://kabukuri-cl.com/g8v0ca/",
    "pricing": {
-    "2.5": {
-     "yen": 11980,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 2995,
-     "stale": true
-    },
     "5": {
-     "yen": 22480,
+     "yen": 36980,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 5620,
-     "stale": true
-    },
-    "7.5": {
-     "yen": 31980,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 7995,
-     "stale": true
+     "perPenYen": 9245,
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 58480,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 14620
-    },
-    "12.5": {
-     "yen": 65480,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 16370
+     "perPenYen": 14620,
+     "readAt": "2026-12-25"
     },
     "15": {
      "yen": 69480,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 17370
+     "perPenYen": 17370,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 23980,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 5995,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 48980,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 12245,
+     "readAt": "2026-12-25"
+    },
+    "12.5": {
+     "yen": 65480,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 16370,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -594,22 +575,21 @@
     "url": "https://kabukuri-cl.com/g8v0ca/",
     "unit": "4pens",
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg ([\\d,]+)엔／5mg",
      "5": "(?<![\\d.])／5mg ([\\d,]+)엔",
-     "7.5": "7\\.5mg ([\\d,]+)엔／10mg",
      "10": "／10mg ([\\d,]+)엔／12\\.5mg",
-     "12.5": "12\\.5mg ([\\d,]+)엔／15mg",
-     "15": "／15mg ([\\d,]+)엔"
+     "15": "／15mg ([\\d,]+)엔",
+     "2.5": "(?<![\\d.])2\\.5mg ([\\d,]+)엔／5mg",
+     "7.5": "7\\.5mg ([\\d,]+)엔／10mg",
+     "12.5": "12\\.5mg ([\\d,]+)엔／15mg"
     }
    },
    "noteKo": "진찰료·약값·배송비 포함 1회 결제 가격입니다. 진찰은 간단한 한국어·영어로 합니다. 호텔이 냉장 택배를 받아 주는지 확인해야 합니다. 영문 처방서 안내는 페이지에 없습니다.",
    "mapUrl": null,
-   "checkedAt": "2026-12-25T03:30:03+09:00",
-   "stale": true,
+   "checkedAt": "2026-12-25T11:29:58+09:00",
+   "stale": false,
    "drugNote": {
     "mounjaro": "약 이름 표기 없음"
-   },
-   "staleNote": "2.5mg 23980엔 vs 이전 11980엔 (100% 차이) 반영 안 함; 5mg 36980엔 vs 이전 22480엔 (65% 차이) 반영 안 함; 7.5mg 48980엔 vs 이전 31980엔 (53% 차이) 반영 안 함"
+   }
   },
   {
    "id": "mbc-fukuoka",
@@ -618,29 +598,33 @@
    "city": "fukuoka",
    "url": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
    "pricing": {
-    "2.5": {
-     "yen": 16500,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4125
-    },
     "5": {
      "yen": 27000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 6750
-    },
-    "7.5": {
-     "yen": 37400,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 9350
+     "perPenYen": 6750,
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 44000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 11000
+     "perPenYen": 11000,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 16500,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4125,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 37400,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 9350,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -661,15 +645,15 @@
     "url": "https://www.mbcf.jp/treatmentmenu/glp-1-%e3%83%a1%e3%83%87%e3%82%a3%e3%82%ab%e3%83%ab%e3%83%80%e3%82%a4%e3%82%a8%e3%83%83%e3%83%88%e3%80%80%e3%80%80%ef%bc%9c%e3%82%aa%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%b3%e8%a8%ba%e7%99%82%e5%af%be/",
     "unit": "4pens",
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
      "5": "(?<![\\d.])5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
-     "7.5": "7\\.5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
-     "10": "(?<![\\d.])10mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円"
+     "10": "(?<![\\d.])10mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
+     "2.5": "(?<![\\d.])2\\.5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円",
+     "7.5": "7\\.5mg.*?1か月分（4本） [\\d,]+円 ([\\d,]+)円"
     }
    },
    "noteKo": "공식 페이지에 호텔 배송 명시는 없고 일본 국내 쿨편(송료 별도)만 있어 LINE으로 사전 확인이 필요합니다. 진료비 무료, 일본어 대응.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E7%BE%8E%E5%AE%B9%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E7%A6%8F%E5%B2%A1%20%28LIZNE%29%20%E3%80%92810-0041%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E5%90%8D%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%94%E2%88%92%EF%BC%98%20%E3%83%90%E3%83%AB%E3%83%93%E3%82%BE%E3%83%B393%206F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 33.587379,
    "lng": 130.396194
@@ -680,23 +664,26 @@
    "city": "fukuoka",
    "url": "https://gracia-clinic.com/price-fukuoka/3084/",
    "pricing": {
-    "2.5": {
-     "yen": 27500,
-     "unit": "4pens",
-     "includesConsult": null,
-     "perPenYen": 6875
-    },
     "5": {
      "yen": 49000,
      "unit": "4pens",
      "includesConsult": null,
-     "perPenYen": 12250
+     "perPenYen": 12250,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 27500,
+     "unit": "4pens",
+     "includesConsult": null,
+     "perPenYen": 6875,
+     "readAt": "2026-12-25"
     },
     "7.5": {
      "yen": 61000,
      "unit": "4pens",
      "includesConsult": null,
-     "perPenYen": 15250
+     "perPenYen": 15250,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": null,
@@ -720,13 +707,13 @@
     "url": "https://gracia-clinic.com/price-fukuoka/3084/",
     "unit": "4pens",
     "pattern": {
-     "2.5": "マンジャロ 1本 1ヶ月分\\(4本\\) 2\\.5mg ￥[\\d,]+ ￥([\\d,]+)",
      "5": "マンジャロ 1本.*?(?<![\\d.])5mg ￥[\\d,]+ ￥([\\d,]+)",
+     "2.5": "マンジャロ 1本 1ヶ月分\\(4本\\) 2\\.5mg ￥[\\d,]+ ￥([\\d,]+)",
      "7.5": "マンジャロ 1本.*?7\\.5mg ¥[\\d,]+ ¥([\\d,]+)"
     }
    },
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%82%B7%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E7%A6%8F%E5%B2%A1%E9%99%A2%20%28%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%98%A5%E5%90%89%29%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%98%A5%E5%90%893-5-7",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 33.589321,
    "lng": 130.407913
@@ -738,33 +725,37 @@
    "city": "tokyo",
    "url": "https://pertica-c.com/ko/mounjaro.html",
    "pricing": {
-    "2.5": {
-     "yen": 16800,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 4200,
-     "stale": true
-    },
     "5": {
      "yen": 29800,
      "unit": "4pens",
      "includesConsult": false,
      "perPenYen": 7450,
-     "stale": true
-    },
-    "7.5": {
-     "yen": 41800,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 10450,
-     "stale": true
+     "stale": true,
+     "readAt": "2026-12-13"
     },
     "10": {
      "yen": 52800,
      "unit": "4pens",
      "includesConsult": false,
      "perPenYen": 13200,
-     "stale": true
+     "stale": true,
+     "readAt": "2026-12-13"
+    },
+    "2.5": {
+     "yen": 16800,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 4200,
+     "stale": true,
+     "readAt": "2026-12-13"
+    },
+    "7.5": {
+     "yen": 41800,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 10450,
+     "stale": true,
+     "readAt": "2026-12-13"
     }
    },
    "consultYen": 2200,
@@ -783,22 +774,23 @@
     "unit": "4pens",
     "render": false,
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg [\\d,]+엔 \\([^)]*\\) [\\d,]+엔 \\([^)]*\\) ([\\d,]+)엔",
-     "5": "(?<![\\d.])5mg [\\d,]+엔 \\([^)]*\\) [\\d,]+엔 \\([^)]*\\) ([\\d,]+)엔",
-     "7.5": "7\\.5mg [\\d,]+엔 \\([^)]*\\) [\\d,]+엔 \\([^)]*\\) ([\\d,]+)엔",
-     "10": "(?<![\\d.])10mg [\\d,]+엔 \\([^)]*\\) [\\d,]+엔 \\([^)]*\\) ([\\d,]+)엔"
-    }
+     "5": "일본 마운자로\\(스시자로\\) 가격.*?(?<![\\d.])5mg ([\\d,]+)엔 / 1개월",
+     "10": "일본 마운자로\\(스시자로\\) 가격.*?(?<![\\d.])10mg ([\\d,]+)엔 / 1개월",
+     "2.5": "일본 마운자로\\(스시자로\\) 가격.*?(?<![\\d.])2\\.5mg ([\\d,]+)엔 / 1개월",
+     "7.5": "일본 마운자로\\(스시자로\\) 가격.*?(?<![\\d.])7\\.5mg ([\\d,]+)엔 / 1개월"
+    },
+    "holdIf": "연말연시에는 마운자로 요금이 평소와 달라요"
    },
    "address": "〒104-0061 東京都中央区銀座6丁目2-3 Daiwa銀座ビル アネックス2F",
    "station": "긴자역 도보 2분",
    "hours": "10:30〜19:30 (마지막 접수 19:00), 1월 1일 외 연중무휴",
    "noteKo": "표의 가격은 대면 1개월분(4펜), 진료비 별도. 온라인 진료는 초진 2,200엔과 냉장 택배 2,200엔이 붙고 3개월분 묶음이 더 저렴합니다. LINE 한국어 상담 가능.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pertica%20Clinica%20%26%20Labca%20Ginza%20%E3%80%92104-0061%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A76%E4%B8%81%E7%9B%AE2-3%20Daiwa%E9%8A%80%E5%BA%A7%E3%83%93%E3%83%AB%20%E3%82%A2%E3%83%8D%E3%83%83%E3%82%AF%E3%82%B92F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": true,
    "lat": 35.671917,
    "lng": 139.761139,
-   "staleNote": "2.5mg pattern 불일치; 5mg pattern 불일치; 7.5mg pattern 불일치; 10mg pattern 불일치"
+   "staleNote": "5mg 가격표를 믿을 수 없다는 공지가 있음; 10mg 가격표를 믿을 수 없다는 공지가 있음; 2.5mg 가격표를 믿을 수 없다는 공지가 있음; 7.5mg 가격표를 믿을 수 없다는 공지가 있음"
   },
   {
    "id": "almond-ichigaya",
@@ -807,29 +799,33 @@
    "city": "tokyo",
    "url": "https://almond.clinic/mounjaro-kr/",
    "pricing": {
-    "2.5": {
-     "yen": 16500,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4125
-    },
     "5": {
      "yen": 28000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 7000
-    },
-    "7.5": {
-     "yen": 40000,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 10000
+     "perPenYen": 7000,
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 49000,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 12250
+     "perPenYen": 12250,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 16500,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4125,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 40000,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 10000,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -848,10 +844,10 @@
     "unit": "1month",
     "render": false,
     "pattern": {
-     "2.5": "마운자로\\(Mounjaro\\) 2\\.5mg ([\\d,]+)엔",
      "5": "(?<![\\d.])5mg ([\\d,]+)엔 /",
-     "7.5": "7\\.5mg ([\\d,]+)엔",
-     "10": "(?<![\\d.])10mg ([\\d,]+)엔"
+     "10": "(?<![\\d.])10mg ([\\d,]+)엔",
+     "2.5": "마운자로\\(Mounjaro\\) 2\\.5mg ([\\d,]+)엔",
+     "7.5": "7\\.5mg ([\\d,]+)엔"
     }
    },
    "address": "〒162-0844 東京都新宿区市谷八幡町11-1 市ヶ谷八幡町ビル 4F",
@@ -859,7 +855,7 @@
    "hours": "10:00〜18:00, 수요일 휴진",
    "noteKo": "진찰료 0엔, 한국어 통역 직원이 진료일마다 있습니다. 카카오톡·LINE 상담 가능. 3개월분 묶음 가격은 공식 페이지 참고.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%BC%E3%83%A2%E3%83%B3%E3%83%89%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%B8%82%E3%83%B6%E8%B0%B7%20%E3%80%92162-0844%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%B8%82%E8%B0%B7%E5%85%AB%E5%B9%A1%E7%94%BA11-1%20%E5%B8%82%E3%83%B6%E8%B0%B7%E5%85%AB%E5%B9%A1%E7%94%BA%E3%83%93%E3%83%AB%204F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 35.692486,
    "lng": 139.734192
@@ -871,33 +867,33 @@
    "city": "tokyo",
    "url": "https://shibuya-hifuka.jp/mounjaro/ko/",
    "pricing": {
-    "2.5": {
-     "yen": 9460,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 2365,
-     "stale": true
-    },
     "5": {
-     "yen": 24420,
+     "yen": 28380,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 6105,
-     "stale": true
-    },
-    "7.5": {
-     "yen": 32780,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 8195,
-     "stale": true
+     "perPenYen": 7095,
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 40480,
      "unit": "4pens",
      "includesConsult": false,
      "perPenYen": 10120,
-     "stale": true
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 14080,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 3520,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 32780,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 8195,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 1100,
@@ -916,22 +912,21 @@
     "unit": "4pens",
     "render": false,
     "pattern": {
-     "2.5": "2\\.5mg 2개월째까지 ￥[\\d,]+ 세금 포함 ￥([\\d,]+)",
-     "5": "(?<![\\d.])5mg 2개월째까지 ￥[\\d,]+ 세금 포함 ￥([\\d,]+)",
-     "7.5": "7\\.5mg — ￥[\\d,]+ 세금 포함 ￥([\\d,]+)",
-     "10": "(?<![\\d.])10mg — ￥[\\d,]+ 세금 포함 ￥([\\d,]+)"
+     "5": "마운자로 약값\\(1개월·4개\\).*?(?<![\\d.])5mg ￥ ?[\\d,]+ 세금 포함 ￥([\\d,]+)",
+     "10": "마운자로 약값\\(1개월·4개\\).*?(?<![\\d.])10mg ￥ ?[\\d,]+ 세금 포함 ￥([\\d,]+)",
+     "2.5": "마운자로 약값\\(1개월·4개\\).*?(?<![\\d.])2\\.5mg ￥ ?[\\d,]+ 세금 포함 ￥([\\d,]+)",
+     "7.5": "마운자로 약값\\(1개월·4개\\).*?(?<![\\d.])7\\.5mg ￥ ?[\\d,]+ 세금 포함 ￥([\\d,]+)"
     }
    },
    "address": "〒150-0031 東京都渋谷区桜丘町25-18 NT渋谷ビル3F",
    "station": "시부야역 인근(공식 페이지에 도보 시간 표기 없음)",
    "hours": "월·수·목·금 11:00〜13:30, 15:00〜19:30 / 토·일 9:00〜12:30, 14:00〜17:30",
-   "noteKo": "한국어는 페이지 번역뿐이고 진료는 일본어 또는 간단한 영어입니다. 2.5mg 9,460엔과 5mg 24,420엔은 1~2개월째 가격이고 대량 구매 가격은 더 낮습니다.",
+   "noteKo": "한국어는 페이지 번역뿐이고 진료는 일본어 또는 간단한 영어입니다. 가격은 1개월분(4개) 세금 포함 값이며 진찰료와 배송료는 별도입니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E9%A7%85%E5%89%8D%E3%81%8A%E3%81%8A%E3%81%97%E3%81%BE%E7%9A%AE%E8%86%9A%E7%A7%91%20%E3%80%92150-0031%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%A1%9C%E4%B8%98%E7%94%BA25-18%20NT%E6%B8%8B%E8%B0%B7%E3%83%93%E3%83%AB3F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
-   "stale": true,
+   "checkedAt": "2026-12-25T11:29:58+09:00",
+   "stale": false,
    "lat": 35.656971,
-   "lng": 139.70047,
-   "staleNote": "2.5mg pattern 불일치; 5mg pattern 불일치; 7.5mg pattern 불일치; 10mg pattern 불일치"
+   "lng": 139.70047
   },
   {
    "id": "eastcl-shinjuku",
@@ -940,23 +935,26 @@
    "city": "tokyo",
    "url": "https://www.eastcl.com/shinjuku/medical-diet/",
    "pricing": {
-    "2.5": {
-     "yen": 19200,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4800
-    },
     "5": {
      "yen": 37800,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 9450
+     "perPenYen": 9450,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 19200,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4800,
+     "readAt": "2026-12-25"
     },
     "7.5": {
      "yen": 68200,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 17050
+     "perPenYen": 17050,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -975,8 +973,8 @@
     "unit": "4pens",
     "render": false,
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg 4キット ([\\d,]+)円",
      "5": "(?<![\\d.])5mg 4キット ([\\d,]+)円",
+     "2.5": "(?<![\\d.])2\\.5mg 4キット ([\\d,]+)円",
      "7.5": "7\\.5mg 4キット ([\\d,]+)円"
     }
    },
@@ -985,7 +983,7 @@
    "hours": "월~금 10:00〜13:30, 14:30〜20:00 / 토·일·공휴일 10:00〜13:30, 14:30〜19:00, 연중무휴",
    "noteKo": "외국어 안내는 공식 페이지에 없습니다. 진찰비 0엔, 약값만 냅니다. 첫 방문자는 정가에서 5,000엔 할인.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E9%A7%85%E5%89%8D%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E9%99%A2%20%E3%80%92160-0023%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF1-12-1%20%E9%AB%98%E5%80%89%E7%AC%AC%E4%B8%80%E3%83%93%E3%83%AB4F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 35.689949,
    "lng": 139.697449
@@ -997,29 +995,33 @@
    "city": "fukuoka",
    "url": "https://miraimedical.com/treatment/online/diet/kr/",
    "pricing": {
-    "2.5": {
-     "yen": 12000,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 3000
-    },
     "5": {
      "yen": 22000,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 5500
-    },
-    "7.5": {
-     "yen": 30000,
-     "unit": "4pens",
-     "includesConsult": false,
-     "perPenYen": 7500
+     "perPenYen": 5500,
+     "readAt": "2026-12-25"
     },
     "10": {
      "yen": 38000,
      "unit": "4pens",
      "includesConsult": false,
-     "perPenYen": 9500
+     "perPenYen": 9500,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 12000,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 3000,
+     "readAt": "2026-12-25"
+    },
+    "7.5": {
+     "yen": 30000,
+     "unit": "4pens",
+     "includesConsult": false,
+     "perPenYen": 7500,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 1650,
@@ -1038,10 +1040,10 @@
     "unit": "4pens",
     "render": false,
     "pattern": {
-     "2.5": "마운자로 2\\.5mg 4펜\\(1개월분\\) ([\\d,]+)円",
      "5": "마운자로 5mg 4펜\\(1개월분\\) ([\\d,]+)円",
-     "7.5": "마운자로 7\\.5mg 4펜\\(1개월분\\) ([\\d,]+)円",
-     "10": "마운자로 10mg 4펜\\(1개월분\\) ([\\d,]+)円"
+     "10": "마운자로 10mg 4펜\\(1개월분\\) ([\\d,]+)円",
+     "2.5": "마운자로 2\\.5mg 4펜\\(1개월분\\) ([\\d,]+)円",
+     "7.5": "마운자로 7\\.5mg 4펜\\(1개월분\\) ([\\d,]+)円"
     }
    },
    "address": "〒812-0027 福岡県福岡市博多区下川端町3-1 博多リバレイン1F",
@@ -1049,7 +1051,7 @@
    "hours": "10:00〜14:00, 15:30〜19:00",
    "noteKo": "해외에서 온 방문자 진료를 공식 한국어 페이지로 안내합니다. 초진 상담료 1,650엔, 재진 990엔. 진료는 일본어 기준입니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9F%E3%83%A9%E3%82%A4%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E3%80%92812-0027%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E4%B8%8B%E5%B7%9D%E7%AB%AF%E7%94%BA3-1%20%E5%8D%9A%E5%A4%9A%E3%83%AA%E3%83%90%E3%83%AC%E3%82%A4%E3%83%B31F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 33.595295,
    "lng": 130.405487
@@ -1059,35 +1061,39 @@
    "name": "모데나 클리닉 후쿠오카 텐진",
    "nameJa": "モデナクリニック",
    "city": "fukuoka",
-   "url": "https://modena-clinic.com/mounjaro-kr/",
+   "url": "https://modena-clinic.com/price/",
    "pricing": {
-    "2.5": {
-     "yen": 12500,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 3125,
-     "stale": true
-    },
     "5": {
      "yen": 22800,
      "unit": "4pens",
      "includesConsult": true,
      "perPenYen": 5700,
-     "stale": true
-    },
-    "7.5": {
-     "yen": 32300,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 8075,
-     "stale": true
+     "stale": true,
+     "readAt": "2026-11-28"
     },
     "10": {
      "yen": 40500,
      "unit": "4pens",
      "includesConsult": true,
      "perPenYen": 10125,
-     "stale": true
+     "stale": true,
+     "readAt": "2026-11-28"
+    },
+    "2.5": {
+     "yen": 12500,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 3125,
+     "stale": true,
+     "readAt": "2026-11-28"
+    },
+    "7.5": {
+     "yen": 32300,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 8075,
+     "stale": true,
+     "readAt": "2026-11-28"
     }
    },
    "consultYen": 0,
@@ -1098,30 +1104,22 @@
    "hotelDelivery": false,
    "remote": false,
    "remoteHow": null,
-   "koreanLevel": "한국어 페이지만",
+   "koreanLevel": "없음",
    "englishRx": "영문 처방 내용 확인서 무료(여권 확인 후)",
    "booking": "공식 LINE(@883segwo)으로만 예약 · 웹·전화 예약 중단",
-   "scrape": {
-    "url": "https://modena-clinic.com/mounjaro-kr/",
-    "unit": "4pens",
-    "render": false,
-    "pattern": {
-     "2.5": "2\\.5mg 4펜[（(]1개월[）)] ¥([\\d,]+)",
-     "5": "(?<![\\d.])5mg 4펜[（(]1개월[）)] ¥([\\d,]+)",
-     "7.5": "7\\.5mg 4펜[（(]1개월[）)] ¥([\\d,]+)",
-     "10": "(?<![\\d.])10mg 4펜[（(]1개월[）)] ¥([\\d,]+)"
-    }
-   },
    "address": "〒810-0041 福岡県福岡市中央区大名2-1-7 FPG links DAIMYO 4F",
    "station": "텐진·다이묘(공식 페이지에 역 표기 없음)",
    "hours": "9:30〜18:00 (불규칙 휴진)",
-   "noteKo": "문진표는 한국어를 지원하고 진료는 일본어와 번역 앱으로 합니다. 예약 없이 방문하면 처방받을 수 없습니다. 진찰료 0엔.",
+   "noteKo": "2026년 12월 25일 확인: 공식 마운자로 안내 페이지와 가격이 내려갔습니다. 지금 처방하는지 병원에 먼저 확인하세요. 아래 가격은 예전 값입니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%83%87%E3%83%8A%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E3%80%92810-0041%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E5%90%8D2-1-7%20FPG%20links%20DAIMYO%204F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": true,
    "lat": 33.588505,
    "lng": 130.395706,
-   "staleNote": "2.5mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/; 5mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/; 7.5mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/; 10mg HTTPError: 404 Client Error: Not Found for url: https://modena-clinic.com/mounjaro-kr/"
+   "staleNote": "2026-12-25 공식 사이트에서 마운자로 페이지를 찾지 못함(/mounjaro-kr/ 404, /price/와 사이트맵에 없음). 가격표가 다시 올라오면 scrape 규칙 추가",
+   "drugNote": {
+    "mounjaro": "가격표 내려감, 병원에 확인"
+   }
   },
   {
    "id": "cococell-hakata",
@@ -1130,23 +1128,26 @@
    "city": "fukuoka",
    "url": "https://cococell-clinic.or.jp/mounjaro-ko/",
    "pricing": {
-    "2.5": {
-     "yen": 17600,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4400
-    },
     "5": {
      "yen": 29700,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 7425
+     "perPenYen": 7425,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 17600,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4400,
+     "readAt": "2026-12-25"
     },
     "7.5": {
      "yen": 39600,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 9900
+     "perPenYen": 9900,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -1165,8 +1166,8 @@
     "unit": "4pens",
     "render": false,
     "pattern": {
-     "2.5": "마운자로 2\\.5mg 4개\\(4주분\\) ¥([\\d,]+)",
      "5": "마운자로 5mg 4개\\(4주분\\) ¥([\\d,]+)",
+     "2.5": "마운자로 2\\.5mg 4개\\(4주분\\) ¥([\\d,]+)",
      "7.5": "마운자로 7\\.5mg 4개\\(4주분\\) ¥([\\d,]+)"
     }
    },
@@ -1175,7 +1176,7 @@
    "hours": "10:00〜13:30, 15:00〜18:30 (불규칙 휴진)",
    "noteKo": "진료는 일본어와 번역 앱으로 합니다. 한 번 내원에 최대 12개(3개월분)까지 처방하며 한국 반입 기준 안내가 한국어로 있습니다.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=CoCo%E3%82%BB%E3%83%AB%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AB%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%20%E3%80%92812-0026%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E4%B8%8A%E5%B7%9D%E7%AB%AF%E7%94%BA4-221%20%E4%BD%90%E8%97%A4%E3%83%93%E3%83%AB2F",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 33.592838,
    "lng": 130.409454
@@ -1187,23 +1188,26 @@
    "city": "fukuoka",
    "url": "https://www.eastcl.com/hakata/medical-diet/",
    "pricing": {
-    "2.5": {
-     "yen": 19200,
-     "unit": "4pens",
-     "includesConsult": true,
-     "perPenYen": 4800
-    },
     "5": {
      "yen": 37800,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 9450
+     "perPenYen": 9450,
+     "readAt": "2026-12-25"
+    },
+    "2.5": {
+     "yen": 19200,
+     "unit": "4pens",
+     "includesConsult": true,
+     "perPenYen": 4800,
+     "readAt": "2026-12-25"
     },
     "7.5": {
      "yen": 68200,
      "unit": "4pens",
      "includesConsult": true,
-     "perPenYen": 17050
+     "perPenYen": 17050,
+     "readAt": "2026-12-25"
     }
    },
    "consultYen": 0,
@@ -1222,8 +1226,8 @@
     "unit": "4pens",
     "render": false,
     "pattern": {
-     "2.5": "(?<![\\d.])2\\.5mg 4キット ([\\d,]+)円",
      "5": "(?<![\\d.])5mg 4キット ([\\d,]+)円",
+     "2.5": "(?<![\\d.])2\\.5mg 4キット ([\\d,]+)円",
      "7.5": "7\\.5mg 4キット ([\\d,]+)円"
     }
    },
@@ -1232,23 +1236,13 @@
    "hours": "월~일·공휴일 10:00〜13:30, 14:30〜19:00, 연중무휴",
    "noteKo": "외국어 안내는 공식 페이지에 없습니다. 진찰비 0엔, 약값만 냅니다. 첫 방문자는 정가에서 5,000엔 할인.",
    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E9%A7%85%E5%89%8D%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF%E5%8D%9A%E5%A4%9A%E9%99%A2%20%E3%80%92812-0013%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B12-2-2%20%E5%8D%9A%E5%A4%9A%E6%9D%B1%E3%83%8F%E3%83%8B%E3%83%BC%E3%83%93%E3%83%AB208",
-   "checkedAt": "2026-12-25T03:30:03+09:00",
+   "checkedAt": "2026-12-25T11:29:58+09:00",
    "stale": false,
    "lat": 33.589874,
    "lng": 130.423386
   }
  ],
  "korea": {
-  "2.5": {
-   "min": 272000,
-   "max": 350000,
-   "unit": "4pens",
-   "src": [
-    "https://doctornow.co.kr/content/magazine/35248cf7505d4411a1fc4d9a8173ada9",
-    "https://weekly.khan.co.kr/article/202611140838001"
-   ],
-   "note": "min=닥터나우 최저가(2026-09-08 게재, 11-12 검수, 진료비 별도 약 5,000원), max=언론 보도 '4주분 약 28만~35만 원'. 병원·약국별로 다름"
-  },
   "5": {
    "min": 360000,
    "max": 400000,
@@ -1259,7 +1253,7 @@
    ],
    "note": "min=닥터나우 최저가, max=뱅크샐러드 서울 평균 약 40만 원(2차 출처, 시점 미확인)"
   },
-  "7.5": {
+  "10": {
    "min": 510000,
    "max": null,
    "unit": "4pens",
@@ -1268,7 +1262,27 @@
    ],
    "note": "닥터나우 최저가. 최대값 확인 못 함"
   },
-  "10": {
+  "15": {
+   "min": 704730,
+   "max": null,
+   "unit": "4pens",
+   "label": "평균가",
+   "src": [
+    "https://www.make2t.kr/2026/10/mounjaro-price-korea-dose-monthly-cost.html"
+   ],
+   "note": "같은 자료 평균가 704,730원. 표시 최저가 560,000원은 자료 스스로 이례적 수치라고 해서 쓰지 않음"
+  },
+  "2.5": {
+   "min": 272000,
+   "max": 350000,
+   "unit": "4pens",
+   "src": [
+    "https://doctornow.co.kr/content/magazine/35248cf7505d4411a1fc4d9a8173ada9",
+    "https://weekly.khan.co.kr/article/202611140838001"
+   ],
+   "note": "min=닥터나우 최저가(2026-09-08 게재, 11-12 검수, 진료비 별도 약 5,000원), max=언론 보도 '4주분 약 28만~35만 원'. 병원·약국별로 다름"
+  },
+  "7.5": {
    "min": 510000,
    "max": null,
    "unit": "4pens",
@@ -1285,16 +1299,6 @@
     "https://www.make2t.kr/2026/10/mounjaro-price-korea-dose-monthly-cost.html"
    ],
    "note": "2026-10-09 공개 가격비교 자료(등록 약국 2,333곳): 공개 최저가 674,000원, 평균가 705,100원"
-  },
-  "15": {
-   "min": 704730,
-   "max": null,
-   "unit": "4pens",
-   "label": "평균가",
-   "src": [
-    "https://www.make2t.kr/2026/10/mounjaro-price-korea-dose-monthly-cost.html"
-   ],
-   "note": "같은 자료 평균가 704,730원. 표시 최저가 560,000원은 자료 스스로 이례적 수치라고 해서 쓰지 않음"
   }
  },
  "rules": {
@@ -1325,7 +1329,7 @@
    "note": "호텔 배송·한국어 공식 확인 못 함"
   }
  ],
- "priceCheckedAt": "2026-12-25T03:30:03+09:00",
+ "priceCheckedAt": "2026-12-25T11:43:44+09:00",
  "koreaNote": {
   "zepbound": "한국에는 젭바운드가 없어 같은 성분인 마운자로 약국 가격과 비교합니다."
  }
